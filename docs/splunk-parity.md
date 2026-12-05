@@ -1,6 +1,6 @@
 # Reproduce the Splunk checkpoint
 
-The record in eval/results/parity.json must be re-created after any change to a query or fixture. The shared session query and the daily view changed after the last recorded run, and a check of the searches that read raw CloudTrail was added, so run the command below with `--raw` and commit the new record.
+The record in eval/results/parity.json comes from a run on 4 December 2026 that covers all ten searches and, through `--raw`, the ten searches that read raw CloudTrail. Re-run the command below after any change to a query or fixture.
 
 Install Python 3.11+ and Docker with Linux containers. From the repository root run `python -m pip install -e ".[dev]"`. The harness uses a pinned official Splunk Enterprise image and a temporary instance. It binds the management API only to a random loopback port, generates an ephemeral password and removes its own volumes afterward.
 

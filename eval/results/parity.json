@@ -90,6 +90,10 @@
         [
           "slowattack",
           "slowattack-000,slowattack-001,slowattack-002,slowattack-003,slowattack-004,slowattack-005,slowattack-006"
+        ],
+        [
+          "stolenkey",
+          "stolenkey-000,stolenkey-001,stolenkey-002,stolenkey-003"
         ]
       ],
       "negative_control_rejected": true
@@ -107,5 +111,69 @@
       ],
       "negative_control_rejected": true
     }
+  },
+  "cloudtrail_raw": {
+    "rows": {
+      "canary_tripwire": [
+        [
+          "111122223333/AKIAEXAMPLECANARY001",
+          "now-00048"
+        ]
+      ],
+      "correlation": [
+        [
+          "111122223333/AKIAEXAMPLECANARY001",
+          "now-00048"
+        ],
+        [
+          "111122223333/AKIAEXAMPLEDANA00001",
+          "now-00031,now-00032,now-00033,now-00034,now-00035,now-00036,now-00037,now-00038,now-00039,now-00040,now-00041,now-00042,now-00043,now-00044,now-00045,now-attack-last"
+        ]
+      ],
+      "error_pivot_cadence": [
+        [
+          "111122223333/AKIAEXAMPLEDANA00001",
+          "now-00031,now-00032,now-00033,now-00034,now-00035,now-00036,now-00037,now-00038,now-00039,now-00040,now-00041,now-00042,now-00043,now-00044,now-00045,now-attack-last"
+        ]
+      ],
+      "machine_cadence_session": [
+        [
+          "111122223333/AKIAEXAMPLEDANA00001",
+          "now-00031,now-00032,now-00033,now-00034,now-00035,now-00036,now-00037,now-00038,now-00039,now-00040,now-00041,now-00042,now-00043,now-00044,now-00045,now-attack-last"
+        ]
+      ],
+      "novel_service_fanout": [
+        [
+          "111122223333/AKIAEXAMPLEDANA00001",
+          "now-00031,now-00032,now-00033,now-00034,now-00035,now-00036,now-00037,now-00038,now-00039,now-00040,now-00041,now-00042,now-00043,now-00044,now-00045,now-attack-last"
+        ]
+      ],
+      "pooled_key_egress_abuse": [
+        [
+          "111122223333/AKIAEXAMPLEDANA00001",
+          "now-00031,now-00032,now-00033,now-00034,now-00035,now-00036,now-00037,now-00038,now-00039,now-00040,now-00041,now-00042,now-00043,now-00044,now-00045,now-attack-last"
+        ]
+      ],
+      "self_label_fingerprint": [
+        [
+          "111122223333/ASIAEXAMPLEOPSLABEL1",
+          "now-00049"
+        ]
+      ],
+      "sensitive_first_use": [
+        [
+          "111122223333/AKIAEXAMPLEDANA00001",
+          "now-00031,now-00032,now-00033,now-00034,now-00035,now-00036,now-00037,now-00038,now-00039,now-00040,now-00041,now-00042,now-00043,now-00044,now-00045,now-attack-last"
+        ]
+      ],
+      "slow_correlation": [
+        [
+          "111122223333/AKIAEXAMPLEDANA00001",
+          "now-00031,now-00032,now-00033,now-00034,now-00035,now-00036,now-00037,now-00038,now-00039,now-00040,now-00041,now-00042,now-00043,now-00044,now-00045,now-attack-last,now-ev-00000,now-ev-00001,now-ev-00002,now-ev-00003"
+        ]
+      ],
+      "unfamiliar_model_use": []
+    },
+    "negative_control_rejected": true
   }
 }

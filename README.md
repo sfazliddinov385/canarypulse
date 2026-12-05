@@ -47,7 +47,7 @@ These numbers come from a test on 8.1 million made-up log events across 20 prete
 - Shared keys are tested, but only at the volume of a small company: about three sessions a day on each engineer key. A busier key gives the daily view more chances to raise a false alarm.
 - An earlier version of this test failed its own false-alarm limit (1.04 a day against a limit of 1.0). The rules and the test were fixed and re-run on accounts never seen before. The failed run is recorded in the [test method](eval/README.md).
 - On [one hour of real logs](eval/results/public.json) the rate limit fired on a real Terraform account. Most CanaryPulse rules could not run there, because they need 30 days of history.
-- The Splunk check uses small test files, not a full log index. The queries changed in this version, so the saved Splunk result is out of date until the check is run again. [Status](docs/spec-checkpoints.md)
+- The Splunk check uses small test files, not a full log index.
 - The tarpit is measured against a script on one machine. Nobody knows how a real attacker reacts to it.
 - The AI agent timing test is one short run on one machine.
 - It can say an account is behaving oddly. It cannot prove an AI agent is behind it.
@@ -114,7 +114,7 @@ More commands: `canarypulse --help`.
 ## How it was checked
 
 - **Tests.** 58 automated tests cover the signals, the response rules, the tarpit and the data generator.
-- **Splunk.** An earlier version of all ten queries was run in a real Splunk container and gave the same rows as the SQL version. The queries have changed since, and a check of the searches that read raw CloudTrail was added. Both need a new run. [How to run it](docs/splunk-parity.md) · [Saved result](eval/results/parity.json)
+- **Splunk.** All ten queries were run in a real Splunk container and gave the same rows as the SQL version. A broken copy of each was correctly rejected. The ten searches that read raw CloudTrail records were checked the same way and matched the Python importer. [How to run it](docs/splunk-parity.md) · [Saved result](eval/results/parity.json)
 - **Fair scoring.** The test data never tells a signal the answer. Attacks and normal jobs are built from the same list of real AWS call names, and a test enforces this. The final numbers come from 10 accounts that were never looked at while the rules were being designed. Four earlier sets were looked at and thrown out, including one that failed. [Details](eval/README.md)
 - **Repeatable.** Running the full test twice gives the same numbers.
 - **Response rules.** Random inputs are thrown at the policy to confirm it never auto-locks a protected account. Four incomplete response plans are each shown to leave the attacker a way in. Install OPA 1.23.0 and Regal 0.43.0, then run `python scripts/check_policy.py`.

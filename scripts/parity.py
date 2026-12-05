@@ -7,6 +7,7 @@ import os
 import secrets
 import ssl
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.parse
@@ -26,7 +27,11 @@ from canarypulse.detect.engine import (
     store_events,
 )
 from canarypulse.ingest.loader import write_lookups
-from eval.datasets.raw_fixture import INVENTORY, reference
+
+# The eval folder is not an installed package. Make it importable when this file is run as
+# `python scripts/parity.py` from any folder.
+sys.path.insert(0, str(ROOT))
+from eval.datasets.raw_fixture import INVENTORY, reference  # noqa: E402
 
 LOOKUP_DIR = "/opt/splunk/etc/apps/search/lookups"
 
