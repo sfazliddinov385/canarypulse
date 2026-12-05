@@ -1,0 +1,30 @@
+[
+  {
+    "name": "registered-use",
+    "actor": "local-decoy",
+    "positive": true,
+    "events": [
+      {
+        "canary": 1
+      }
+    ]
+  },
+  {
+    "name": "scanner-read",
+    "actor": "scanner",
+    "positive": false,
+    "events": [
+      {
+        "api": "ReadConfig"
+      }
+    ]
+  },
+  {
+    "name": "new-ci",
+    "actor": "new-ci",
+    "positive": false,
+    "events": [
+      {}
+    ]
+  }
+]

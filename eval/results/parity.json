@@ -1,0 +1,72 @@
+{
+  "splunk_version": "10.0.1",
+  "checks": {
+    "canary_tripwire": {
+      "rows": [
+        [
+          "local-decoy",
+          "local-decoy-000"
+        ]
+      ],
+      "negative_control_rejected": true
+    },
+    "correlation": {
+      "rows": [
+        [
+          "combined",
+          "combined-000,combined-001,combined-002"
+        ],
+        [
+          "trip",
+          "trip-000"
+        ]
+      ],
+      "negative_control_rejected": true
+    },
+    "error_pivot_cadence": {
+      "rows": [
+        [
+          "changing",
+          "changing-000,changing-001,changing-002,changing-003,changing-004,changing-005,changing-006"
+        ]
+      ],
+      "negative_control_rejected": true
+    },
+    "machine_cadence_session": {
+      "rows": [
+        [
+          "ordered-stages",
+          "ordered-stages-000,ordered-stages-001,ordered-stages-002,ordered-stages-003,ordered-stages-004,ordered-stages-005,ordered-stages-006,ordered-stages-007,ordered-stages-008,ordered-stages-009,ordered-stages-010,ordered-stages-011,ordered-stages-012,ordered-stages-013,ordered-stages-014"
+        ]
+      ],
+      "negative_control_rejected": true
+    },
+    "novel_service_fanout": {
+      "rows": [
+        [
+          "unusual",
+          "unusual-000,unusual-001,unusual-002"
+        ]
+      ],
+      "negative_control_rejected": true
+    },
+    "pooled_key_egress_abuse": {
+      "rows": [
+        [
+          "gateway",
+          "gateway-000,gateway-001,gateway-002,gateway-003"
+        ]
+      ],
+      "negative_control_rejected": true
+    },
+    "self_label_fingerprint": {
+      "rows": [
+        [
+          "anchor",
+          "anchor-000"
+        ]
+      ],
+      "negative_control_rejected": true
+    }
+  }
+}

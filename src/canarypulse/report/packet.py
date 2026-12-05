@@ -1,0 +1,98 @@
+import json
+from pathlib import Path
+
+import duckdb
+
+from canarypulse.detect.engine import detector_names, query_rows, store_events
+
+
+def packet(events):
+    evidence = {}
+    for event in events:
+        previous = evidence.get(event.event_id)
+        if previous is not None:
+            if previous.model_dump(exclude={"ingest_time"}) != event.model_dump(
+                exclude={"ingest_time"}
+            ):
+                raise ValueError(f"Conflicting content for event ID {event.event_id}")
+            if previous.ingest_time <= event.ingest_time:
+                continue
+        evidence[event.event_id] = event
+    events = list(evidence.values())
+    with duckdb.connect() as db:
+        store_events(db, events)
+        rules = {name: query_rows(db, name) for name in detector_names()}
+    alerts = []
+    for actor, ids in rules["correlation"]:
+        keys = ids.split(",")
+        group = [evidence[key] for key in keys]
+        keyset = set(keys)
+        signals = [
+            name
+            for name, rows in rules.items()
+            if name != "correlation"
+            and any(a == actor and set(s.split(",")) <= keyset for a, s in rows)
+        ]
+        reduced = all(e.change_window for e in group) or (
+            not any(e.warm for e in group) and "canary_tripwire" not in signals
+        )
+        alerts.append(
+            dict(
+                actor=actor,
+                role=group[0].role_arn,
+                severity="medium" if reduced else "high",
+                evidence_ids=keys,
+                signals=signals,
+                first_event=min(e.event_time for e in group),
+                last_event=max(e.event_time for e in group),
+                all_evidence_arrived=max(e.ingest_time for e in group),
+            )
+        )
+    return dict(
+        records=len(events),
+        alerts=alerts,
+        evidence={
+            key: evidence[key].model_dump() for item in alerts for key in item["evidence_ids"]
+        },
+        signals={name: len(rows) for name, rows in rules.items()},
+        mode="retrospective evidence review",
+    )
+
+
+def write_packet(report, directory):
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "case.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    text = [
+        "# CanaryPulse case packet",
+        "",
+        f"Observations: {report['records']}  |  Correlated alerts: {len(report['alerts'])}",
+        "",
+    ]
+    for item in report["alerts"]:
+        text.extend(
+            [
+                f"## {item['actor']}",
+                "",
+                f"Role: {item['role']}",
+                f"Severity: {item['severity']}",
+                "Signals: " + ", ".join(item["signals"]),
+                "",
+                "Evidence IDs",
+                "",
+                *["- " + key for key in item["evidence_ids"]],
+                "",
+            ]
+        )
+    if "plan" in report:
+        text.extend(
+            [
+                "## Response proposal",
+                "",
+                f"Decision: {report['plan']['decision']}",
+                *["- " + action for action in report["plan"]["actions"]],
+                "",
+                "Entry closure: " + report["plan"]["close_entry"],
+            ]
+        )
+    (directory / "case.md").write_text("\n".join(text) + "\n", encoding="utf-8")

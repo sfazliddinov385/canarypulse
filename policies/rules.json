@@ -1,0 +1,30 @@
+{
+  "invalid": {
+    "decision": "block",
+    "reason": "input fails validation or incident time bounds"
+  },
+  "protected": {
+    "decision": "block",
+    "reason": "direct action on a protected identity requires a human"
+  },
+  "unknown": {
+    "decision": "needs_approval",
+    "reason": "inventory has no established owner or protection tier"
+  },
+  "canary": {
+    "decision": "auto_allow",
+    "reason": "trusted registry identifies a decoy"
+  },
+  "artifact": {
+    "decision": "auto_allow",
+    "reason": "evidence links artifact creation to the incident actor and time window"
+  },
+  "preapproved": {
+    "decision": "auto_allow",
+    "reason": "standard user key has a recorded owner authorization"
+  },
+  "review": {
+    "decision": "needs_approval",
+    "reason": "owner review is required"
+  }
+}

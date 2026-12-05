@@ -1,0 +1,60 @@
+"""Normalize raw CloudTrail records without treating a changing session as a new role."""
+
+import hashlib
+import json
+from datetime import datetime
+
+from .models import Event
+
+
+def normalize(record, ingest_time):
+    identity = record.get("userIdentity") or {}
+    issuer = ((identity.get("sessionContext") or {}).get("sessionIssuer") or {}).get("arn")
+    arn = identity.get("arn") or ""
+    event_id = record["eventID"]
+    account = identity.get("accountId") or record.get("recipientAccountId") or "unknown"
+    role = issuer or arn
+    if not issuer and ":assumed-role/" in arn:
+        base = arn.rsplit("/", 1)[0]
+        role = base.replace(":sts:", ":iam:").replace(":assumed-role/", ":role/")
+    principal = identity.get("principalId")
+    if identity.get("type") == "AssumedRole" or issuer:
+        fallback = (
+            arn
+            if ":assumed-role/" in arn
+            else (f"{role}/{principal}" if principal and ":" in principal else None)
+        )
+    else:
+        fallback = arn or principal
+    actor = identity.get("accessKeyId") or fallback or f"unattributed/{event_id}"
+    if not role:
+        role = f"{account}/{principal or event_id}"
+    ts = int(datetime.fromisoformat(record["eventTime"].replace("Z", "+00:00")).timestamp() * 1000)
+    code = record.get("errorCode") or ""
+    api = record["eventName"]
+    if api == "GetCallerIdentity":
+        stage = "identity"
+    elif api.startswith("Describe"):
+        stage = "discovery"
+    elif api.startswith(("List", "Get")):
+        stage = "enumeration"
+    elif record.get("readOnly") is False or record.get("readOnly") == "false":
+        stage = "write"
+    else:
+        stage = "other"
+    args = json.dumps(record.get("requestParameters"), sort_keys=True, separators=(",", ":"))
+    return Event(
+        event_id=event_id,
+        event_time=ts,
+        ingest_time=ingest_time,
+        actor=f"{account}/{actor}",
+        role_arn=role,
+        service=record["eventSource"],
+        api=api,
+        source_ip=record.get("sourceIPAddress") or "",
+        user_agent=record.get("userAgent") or "",
+        subject_name=arn,
+        stage=stage,
+        denied=int("AccessDenied" in code or "Unauthorized" in code),
+        arg_hash=hashlib.sha256(args.encode()).hexdigest()[:20],
+    )

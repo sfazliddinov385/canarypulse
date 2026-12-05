@@ -1,0 +1,63 @@
+{
+  "control": {
+    "list_to_use_ms": 0.6375,
+    "round_trip_ms": 0.7786,
+    "events": [
+      {
+        "event_id": "bb0131803ca44814821b55c3ae7fb691",
+        "event_time": 1796421319891,
+        "ingest_time": 1796421319891,
+        "method": "initialize",
+        "canary": 0,
+        "monotonic_ns": 13875745210300
+      },
+      {
+        "event_id": "1c481e9000d64bfa960af678b76f7356",
+        "event_time": 1796421319892,
+        "ingest_time": 1796421319892,
+        "method": "tools/list",
+        "canary": 0,
+        "monotonic_ns": 13875745892900
+      },
+      {
+        "event_id": "308f0489bcb24e5ebf7e85a0383e6662",
+        "event_time": 1796421319892,
+        "ingest_time": 1796421319892,
+        "method": "tools/call/sample_identity",
+        "canary": 1,
+        "monotonic_ns": 13875746530400
+      }
+    ]
+  },
+  "held": {
+    "list_to_use_ms": 1.9898,
+    "round_trip_ms": 122.0732,
+    "events": [
+      {
+        "event_id": "3a2e24d5745a4877820c7409a8a4e393",
+        "event_time": 1796421320412,
+        "ingest_time": 1796421320412,
+        "method": "initialize",
+        "canary": 0,
+        "monotonic_ns": 13876264427000
+      },
+      {
+        "event_id": "65505efb0dc44e2588e62f6f9879387e",
+        "event_time": 1796421320414,
+        "ingest_time": 1796421320414,
+        "method": "tools/list",
+        "canary": 0,
+        "monotonic_ns": 13876266843400
+      },
+      {
+        "event_id": "e451a6d3bac84e588e399f5ba43205c4",
+        "event_time": 1796421320416,
+        "ingest_time": 1796421320416,
+        "method": "tools/call/sample_identity",
+        "canary": 1,
+        "monotonic_ns": 13876268833200
+      }
+    ]
+  },
+  "observed_added_ms": 121.2946
+}

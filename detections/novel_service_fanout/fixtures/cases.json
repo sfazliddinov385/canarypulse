@@ -1,0 +1,77 @@
+[
+  {
+    "name": "cross-service novelty",
+    "actor": "unusual",
+    "positive": true,
+    "events": [
+      {
+        "service": "s3",
+        "api": "List0",
+        "warm": 1,
+        "novel": 1
+      },
+      {
+        "service": "iam",
+        "api": "List1",
+        "warm": 1,
+        "novel": 1
+      },
+      {
+        "service": "ec2",
+        "api": "List2",
+        "warm": 1,
+        "novel": 1
+      }
+    ]
+  },
+  {
+    "name": "cold pipeline",
+    "actor": "cold",
+    "positive": false,
+    "events": [
+      {
+        "service": "s3",
+        "api": "List0",
+        "warm": 0,
+        "novel": 1
+      },
+      {
+        "service": "iam",
+        "api": "List1",
+        "warm": 0,
+        "novel": 1
+      },
+      {
+        "service": "ec2",
+        "api": "List2",
+        "warm": 0,
+        "novel": 1
+      }
+    ]
+  },
+  {
+    "name": "known terraform operations",
+    "actor": "terraform",
+    "positive": false,
+    "events": [
+      {
+        "service": "s3",
+        "api": "List0",
+        "warm": 1,
+        "novel": 0
+      },
+      {
+        "service": "iam",
+        "api": "List1",
+        "warm": 1,
+        "novel": 0
+      },
+      {
+        "service": "ec2",
+        "api": "List2",
+        "warm": 1,
+        "novel": 0
+      }
+    ]
+  }
+]

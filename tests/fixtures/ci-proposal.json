@@ -1,0 +1,12 @@
+{
+  "disabled": [
+    "entry",
+    "primary",
+    "extra-key",
+    "cron"
+  ],
+  "cutoffs": {
+    "prod_cicd": 30
+  },
+  "now": 30
+}

@@ -1,0 +1,40 @@
+import pytest
+from hypothesis import given
+from hypothesis import strategies as st
+
+from canarypulse.containment.policy import decide, example
+
+
+@pytest.mark.parametrize("tier", ["prod_cicd", "break_glass"])
+@given(subject=st.sampled_from(["user_key", "artifact", "canary", "role"]), pre=st.booleans())
+def test_protected_overrides_flags(tier, subject, pre):
+    assert decide(example(tier=tier, subject=subject, preapproved=pre))["decision"] == "block"
+
+
+@given(field=st.sampled_from(sorted(example())))
+def test_missing_field_blocks(field):
+    item = example()
+    del item[field]
+    assert decide(item)["decision"] == "block"
+
+
+@given(extra=st.text(min_size=1).filter(lambda s: s not in example()))
+def test_unrecognized_fields_block(extra):
+    assert decide({**example(), extra: True})["decision"] == "block"
+
+
+@given(
+    tier=st.sampled_from(["standard", "unknown", "prod_cicd", "break_glass"]),
+    subject=st.sampled_from(["user_key", "artifact", "role", "canary"]),
+    when=st.integers(0, 100),
+)
+def test_losing_evidence_never_authorizes(tier, subject, when):
+    item = example(tier=tier, subject=subject, created_at=when, artifact_creator="session-a")
+    before = decide(item)["decision"]
+    after = decide({**item, "evidence": []})["decision"]
+    assert before == "auto_allow" or after != "auto_allow"
+
+
+@given(pre=st.booleans(), n=st.integers(min_value=0, max_value=100))
+def test_registered_valid_standard_canary(pre, n):
+    assert decide(example(preapproved=pre, created_at=n))["decision"] == "auto_allow"

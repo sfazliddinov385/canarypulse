@@ -1,0 +1,3 @@
+@sessions@
+| where fingerprint=1
+| table actor evidence

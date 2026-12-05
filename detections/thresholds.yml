@@ -1,0 +1,26 @@
+version: 1
+idle_ms: 300000
+rate_window_ms: 60000
+rate_count: 55
+cloud_fast_ms: 2000
+owned_fast_ms: 950
+pause_ms: 8000
+pivot_ms: 12000
+novel_services: 3
+novel_ratio: 0.5
+min_denied: 3
+pivot_apis: 3
+pivot_ratio: 0.4
+min_events: 12
+fast_ratio: 0.25
+max_span_ms: 900000
+min_networks: 3
+label_pattern: '(^|[^a-z0-9])(artex-|pentest-|probe[-_ ])i[0-9]+([^a-z0-9]|$)'
+poll_ms: 60000
+owned_poll_ms: 1000
+gate_machine_recall: 0.4
+gate_false_alerts_per_day: 1.0
+tuning_candidates:
+  - {novel_ratio: 0.6, pivot_ratio: 0.5, fast_ratio: 0.3}
+  - {novel_ratio: 0.75, pivot_ratio: 0.65, fast_ratio: 0.45}
+  - {novel_ratio: 0.5, pivot_ratio: 0.4, fast_ratio: 0.25}

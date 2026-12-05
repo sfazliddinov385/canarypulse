@@ -1,0 +1,32 @@
+[
+  {
+    "name": "anchor",
+    "actor": "anchor",
+    "positive": true,
+    "events": [
+      {
+        "subject_name": "artex-i72"
+      }
+    ]
+  },
+  {
+    "name": "i18n",
+    "actor": "i18n",
+    "positive": false,
+    "events": [
+      {
+        "subject_name": "i18n-i386"
+      }
+    ]
+  },
+  {
+    "name": "team",
+    "actor": "team",
+    "positive": false,
+    "events": [
+      {
+        "subject_name": "pentest-team"
+      }
+    ]
+  }
+]

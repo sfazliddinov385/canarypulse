@@ -1,0 +1,3 @@
+@sessions@
+| where pooled=1
+| table actor evidence

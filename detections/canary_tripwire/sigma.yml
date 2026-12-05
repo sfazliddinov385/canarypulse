@@ -1,0 +1,15 @@
+title: Registered Canary Identifier Presented
+id: 9655a31f-cfd2-4134-bde1-33aaa923dd19
+status: experimental
+logsource:
+  product: canarypulse
+  service: normalized
+detection:
+  selection:
+    canary: 1
+  condition: selection
+falsepositives:
+  - Authorized validation and secret scanners
+level: high
+tags:
+  - attack.t1078.004

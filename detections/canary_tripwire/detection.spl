@@ -1,0 +1,3 @@
+| where canary=1
+| rename event_id AS evidence
+| table actor evidence

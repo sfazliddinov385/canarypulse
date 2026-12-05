@@ -1,0 +1,18 @@
+name: Splunk parity
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SPLUNK_START_ARGS: ${{ vars.SPLUNK_START_ARGS }}
+      SPLUNK_GENERAL_TERMS: ${{ vars.SPLUNK_GENERAL_TERMS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e ".[dev]"
+      - run: python scripts/parity.py --negative-control

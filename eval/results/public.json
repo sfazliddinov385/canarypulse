@@ -1,0 +1,52 @@
+{
+  "revision": "282ddc739c551822584515f10fc7849d1f736bba",
+  "license": "Apache-2.0",
+  "traces": [
+    {
+      "file": "T1530/aws_exfil_high_no_getobject/cloudtrail.json",
+      "sha256": "c71e5bf5d092955415d3a94f446681a1bc55a66f0d765b2cf9b3718edbf7461b",
+      "events": 100,
+      "actors": 1,
+      "hits": {
+        "canary_tripwire": 0,
+        "correlation": 0,
+        "error_pivot_cadence": 0,
+        "machine_cadence_session": 0,
+        "novel_service_fanout": 0,
+        "pooled_key_egress_abuse": 0,
+        "self_label_fingerprint": 0
+      }
+    },
+    {
+      "file": "T1087.004/aws_invoke_model_access_denied/cloudtrail.json",
+      "sha256": "8da5f22e842c0c8cad3213028beffb8893e1de186ae07012c5b262390b98c112",
+      "events": 1,
+      "actors": 1,
+      "hits": {
+        "canary_tripwire": 0,
+        "correlation": 0,
+        "error_pivot_cadence": 0,
+        "machine_cadence_session": 0,
+        "novel_service_fanout": 0,
+        "pooled_key_egress_abuse": 0,
+        "self_label_fingerprint": 0
+      }
+    },
+    {
+      "file": "T1078/aws_createaccesskey/aws_cloudtrail_events.json",
+      "sha256": "88c3aadd3cd9afc4db25fecd488b7eced3b1e0160f1f20592c043b327e853a8e",
+      "events": 60,
+      "actors": 27,
+      "hits": {
+        "canary_tripwire": 0,
+        "correlation": 0,
+        "error_pivot_cadence": 0,
+        "machine_cadence_session": 0,
+        "novel_service_fanout": 0,
+        "pooled_key_egress_abuse": 0,
+        "self_label_fingerprint": 0
+      }
+    }
+  ],
+  "limitations": "No historical role baseline, original ingest times, gateway or canary registry. Counts describe coverage on the supplied rows."
+}

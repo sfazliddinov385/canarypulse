@@ -1,0 +1,248 @@
+[
+  {
+    "name": "ordered-stages",
+    "actor": "ordered-stages",
+    "positive": true,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "stage": "discovery",
+        "api": "Action0"
+      },
+      {
+        "event_time": 1704067201000,
+        "stage": "identity",
+        "api": "Action1"
+      },
+      {
+        "event_time": 1704067202000,
+        "stage": "enumeration",
+        "api": "Action2"
+      },
+      {
+        "event_time": 1704067203000,
+        "stage": "write",
+        "api": "Action3"
+      },
+      {
+        "event_time": 1704067204000,
+        "stage": "write",
+        "api": "Action4"
+      },
+      {
+        "event_time": 1704067205000,
+        "stage": "write",
+        "api": "Action5"
+      },
+      {
+        "event_time": 1704067216000,
+        "stage": "write",
+        "api": "Action6"
+      },
+      {
+        "event_time": 1704067217000,
+        "stage": "write",
+        "api": "Action7"
+      },
+      {
+        "event_time": 1704067218000,
+        "stage": "write",
+        "api": "Action8"
+      },
+      {
+        "event_time": 1704067219000,
+        "stage": "write",
+        "api": "Action9"
+      },
+      {
+        "event_time": 1704067220000,
+        "stage": "write",
+        "api": "Action10"
+      },
+      {
+        "event_time": 1704067221000,
+        "stage": "write",
+        "api": "Action11"
+      },
+      {
+        "event_time": 1704067222000,
+        "stage": "write",
+        "api": "Action12"
+      },
+      {
+        "event_time": 1704067223000,
+        "stage": "write",
+        "api": "Action13"
+      },
+      {
+        "event_time": 1704067224000,
+        "stage": "write",
+        "api": "Action14"
+      }
+    ]
+  },
+  {
+    "name": "controller",
+    "actor": "controller",
+    "positive": false,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "stage": "discovery",
+        "api": "Action0"
+      },
+      {
+        "event_time": 1704067201000,
+        "stage": "discovery",
+        "api": "Action1"
+      },
+      {
+        "event_time": 1704067202000,
+        "stage": "discovery",
+        "api": "Action2"
+      },
+      {
+        "event_time": 1704067203000,
+        "stage": "discovery",
+        "api": "Action3"
+      },
+      {
+        "event_time": 1704067204000,
+        "stage": "discovery",
+        "api": "Action4"
+      },
+      {
+        "event_time": 1704067205000,
+        "stage": "discovery",
+        "api": "Action5"
+      },
+      {
+        "event_time": 1704067216000,
+        "stage": "discovery",
+        "api": "Action6"
+      },
+      {
+        "event_time": 1704067217000,
+        "stage": "discovery",
+        "api": "Action7"
+      },
+      {
+        "event_time": 1704067218000,
+        "stage": "discovery",
+        "api": "Action8"
+      },
+      {
+        "event_time": 1704067219000,
+        "stage": "discovery",
+        "api": "Action9"
+      },
+      {
+        "event_time": 1704067220000,
+        "stage": "discovery",
+        "api": "Action10"
+      },
+      {
+        "event_time": 1704067221000,
+        "stage": "discovery",
+        "api": "Action11"
+      },
+      {
+        "event_time": 1704067222000,
+        "stage": "discovery",
+        "api": "Action12"
+      },
+      {
+        "event_time": 1704067223000,
+        "stage": "discovery",
+        "api": "Action13"
+      },
+      {
+        "event_time": 1704067224000,
+        "stage": "discovery",
+        "api": "Action14"
+      }
+    ]
+  },
+  {
+    "name": "deploy",
+    "actor": "deploy",
+    "positive": false,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "stage": "discovery",
+        "api": "Action0"
+      },
+      {
+        "event_time": 1704067201000,
+        "stage": "identity",
+        "api": "Action1"
+      },
+      {
+        "event_time": 1704067202000,
+        "stage": "enumeration",
+        "api": "Action2"
+      },
+      {
+        "event_time": 1704067203000,
+        "stage": "write",
+        "api": "Action3"
+      },
+      {
+        "event_time": 1704067204000,
+        "stage": "write",
+        "api": "Action4"
+      },
+      {
+        "event_time": 1704067205000,
+        "stage": "write",
+        "api": "Action5"
+      },
+      {
+        "event_time": 1704067206000,
+        "stage": "write",
+        "api": "Action6"
+      },
+      {
+        "event_time": 1704067207000,
+        "stage": "write",
+        "api": "Action7"
+      },
+      {
+        "event_time": 1704067208000,
+        "stage": "write",
+        "api": "Action8"
+      },
+      {
+        "event_time": 1704067209000,
+        "stage": "write",
+        "api": "Action9"
+      },
+      {
+        "event_time": 1704067210000,
+        "stage": "write",
+        "api": "Action10"
+      },
+      {
+        "event_time": 1704067211000,
+        "stage": "write",
+        "api": "Action11"
+      },
+      {
+        "event_time": 1704067212000,
+        "stage": "write",
+        "api": "Action12"
+      },
+      {
+        "event_time": 1704067213000,
+        "stage": "write",
+        "api": "Action13"
+      },
+      {
+        "event_time": 1704067214000,
+        "stage": "write",
+        "api": "Action14"
+      }
+    ]
+  }
+]

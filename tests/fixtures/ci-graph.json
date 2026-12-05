@@ -1,0 +1,174 @@
+{
+  "nodes": [
+    {
+      "id": "external",
+      "kind": "source",
+      "issued": 0,
+      "expires": 0,
+      "role": "",
+      "ci_job": ""
+    },
+    {
+      "id": "proxy-a",
+      "kind": "network",
+      "issued": 0,
+      "expires": 0,
+      "role": "",
+      "ci_job": ""
+    },
+    {
+      "id": "proxy-b",
+      "kind": "network",
+      "issued": 0,
+      "expires": 0,
+      "role": "",
+      "ci_job": ""
+    },
+    {
+      "id": "entry",
+      "kind": "entry_vector",
+      "issued": 0,
+      "expires": 0,
+      "role": "",
+      "ci_job": ""
+    },
+    {
+      "id": "reentry",
+      "kind": "reentry",
+      "issued": 0,
+      "expires": 0,
+      "role": "",
+      "ci_job": ""
+    },
+    {
+      "id": "primary",
+      "kind": "credential",
+      "issued": 0,
+      "expires": 0,
+      "role": "",
+      "ci_job": ""
+    },
+    {
+      "id": "extra-key",
+      "kind": "persistence_artifact",
+      "issued": 0,
+      "expires": 0,
+      "role": "",
+      "ci_job": ""
+    },
+    {
+      "id": "cron",
+      "kind": "persistence_artifact",
+      "issued": 0,
+      "expires": 0,
+      "role": "",
+      "ci_job": ""
+    },
+    {
+      "id": "live",
+      "kind": "session",
+      "issued": 12,
+      "expires": 100,
+      "role": "prod_cicd",
+      "ci_job": ""
+    },
+    {
+      "id": "ci-01",
+      "kind": "session",
+      "issued": 13,
+      "expires": 100,
+      "role": "prod_cicd",
+      "ci_job": "deploy-one"
+    },
+    {
+      "id": "ci-02",
+      "kind": "session",
+      "issued": 15,
+      "expires": 120,
+      "role": "prod_cicd",
+      "ci_job": "deploy-two"
+    },
+    {
+      "id": "bucket",
+      "kind": "resource",
+      "issued": 0,
+      "expires": 0,
+      "role": "",
+      "ci_job": ""
+    }
+  ],
+  "edges": [
+    [
+      "external",
+      "proxy-a"
+    ],
+    [
+      "external",
+      "proxy-b"
+    ],
+    [
+      "proxy-a",
+      "entry"
+    ],
+    [
+      "proxy-a",
+      "primary"
+    ],
+    [
+      "proxy-a",
+      "live"
+    ],
+    [
+      "proxy-a",
+      "extra-key"
+    ],
+    [
+      "proxy-a",
+      "cron"
+    ],
+    [
+      "proxy-b",
+      "entry"
+    ],
+    [
+      "proxy-b",
+      "primary"
+    ],
+    [
+      "proxy-b",
+      "live"
+    ],
+    [
+      "proxy-b",
+      "extra-key"
+    ],
+    [
+      "proxy-b",
+      "cron"
+    ],
+    [
+      "entry",
+      "reentry"
+    ],
+    [
+      "reentry",
+      "bucket"
+    ],
+    [
+      "primary",
+      "bucket"
+    ],
+    [
+      "live",
+      "bucket"
+    ],
+    [
+      "extra-key",
+      "bucket"
+    ],
+    [
+      "cron",
+      "bucket"
+    ]
+  ]
+}

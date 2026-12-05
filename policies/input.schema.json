@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "required": [
+    "subject",
+    "tier",
+    "registered",
+    "preapproved",
+    "approved_by",
+    "approved_at",
+    "artifact_creator",
+    "incident_actor",
+    "created_at",
+    "incident_start",
+    "incident_end",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "subject": {
+      "enum": [
+        "canary",
+        "user_key",
+        "artifact",
+        "role"
+      ]
+    },
+    "tier": {
+      "enum": [
+        "standard",
+        "unknown",
+        "prod_cicd",
+        "break_glass"
+      ]
+    },
+    "registered": {
+      "type": "boolean"
+    },
+    "preapproved": {
+      "type": "boolean"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approved_at": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "artifact_creator": {
+      "type": "string"
+    },
+    "incident_actor": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "incident_start": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "incident_end": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    }
+  }
+}

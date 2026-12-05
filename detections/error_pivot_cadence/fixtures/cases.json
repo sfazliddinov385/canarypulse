@@ -1,0 +1,128 @@
+[
+  {
+    "name": "changing denied requests",
+    "actor": "changing",
+    "positive": true,
+    "events": [
+      {
+        "api": "Describe0",
+        "denied": 1,
+        "arg_hash": "arg0"
+      },
+      {
+        "api": "Describe1",
+        "denied": 1,
+        "arg_hash": "arg1"
+      },
+      {
+        "api": "Describe2",
+        "denied": 1,
+        "arg_hash": "arg2"
+      },
+      {
+        "api": "Describe0",
+        "denied": 1,
+        "arg_hash": "arg3"
+      },
+      {
+        "api": "Describe1",
+        "denied": 1,
+        "arg_hash": "arg4"
+      },
+      {
+        "api": "Describe2",
+        "denied": 1,
+        "arg_hash": "arg5"
+      },
+      {
+        "api": "Describe0",
+        "denied": 1,
+        "arg_hash": "arg6"
+      }
+    ]
+  },
+  {
+    "name": "retry storm",
+    "actor": "retry",
+    "positive": false,
+    "events": [
+      {
+        "api": "Describe",
+        "denied": 1,
+        "arg_hash": "same"
+      },
+      {
+        "api": "Describe",
+        "denied": 1,
+        "arg_hash": "same"
+      },
+      {
+        "api": "Describe",
+        "denied": 1,
+        "arg_hash": "same"
+      },
+      {
+        "api": "Describe",
+        "denied": 1,
+        "arg_hash": "same"
+      },
+      {
+        "api": "Describe",
+        "denied": 1,
+        "arg_hash": "same"
+      },
+      {
+        "api": "Describe",
+        "denied": 1,
+        "arg_hash": "same"
+      },
+      {
+        "api": "Describe",
+        "denied": 1,
+        "arg_hash": "same"
+      }
+    ]
+  },
+  {
+    "name": "successful scanner",
+    "actor": "scanner",
+    "positive": false,
+    "events": [
+      {
+        "api": "Describe0",
+        "denied": 0,
+        "arg_hash": "arg0"
+      },
+      {
+        "api": "Describe1",
+        "denied": 0,
+        "arg_hash": "arg1"
+      },
+      {
+        "api": "Describe2",
+        "denied": 0,
+        "arg_hash": "arg2"
+      },
+      {
+        "api": "Describe0",
+        "denied": 0,
+        "arg_hash": "arg3"
+      },
+      {
+        "api": "Describe1",
+        "denied": 0,
+        "arg_hash": "arg4"
+      },
+      {
+        "api": "Describe2",
+        "denied": 0,
+        "arg_hash": "arg5"
+      },
+      {
+        "api": "Describe0",
+        "denied": 0,
+        "arg_hash": "arg6"
+      }
+    ]
+  }
+]

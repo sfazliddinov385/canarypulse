@@ -1,0 +1,7 @@
+# Canary modes
+
+The default sensor binds a random port on 127.0.0.1. The MCP subset offers three argument-free demo tools. Clock and service status are ordinary traffic. The registered sample-identity tool emits a canary event. The pinned AWS and gateway paths recognize a registered identifier from the request and return a denial. Fake local identifiers produce evidence only when a request reaches this sensor. The local sensor records identifier presentation, without verifying an AWS signature.
+
+For an optional live monitor, use a dedicated monitored AWS account. The Terraform example scopes the provider to the named account and provisions a decoy user with an explicit deny. Provision a key separately into your own secret store to keep its secret out of Terraform state. Register its access key ID with the read-only loader. Confirm observable events in the intended account, Region, and event category using an authorized test. CloudTrail coverage, trail costs and cross-account denials vary. GetCallerIdentity has special authorization behavior. Review the identity and logging configuration before making a claim about coverage. The live mode is a deployment recipe and was not provisioned for the local evaluation.
+
+The tarpit has two delay slots, four holds per minute for the loopback source and a one-second duration cap per call. Server-side timing, request counts and a no-delay control are available from the demo. Legitimate scanners may trigger a registered identifier. Keep their evidence and lower severity using trusted allow-list or change context.

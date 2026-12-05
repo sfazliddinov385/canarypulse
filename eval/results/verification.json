@@ -1,0 +1,101 @@
+{
+  "key_only": {
+    "verified": false,
+    "remaining_witness_paths": [
+      [
+        "external",
+        "proxy-a",
+        "live",
+        "bucket"
+      ]
+    ],
+    "ci_jobs_interrupted": 0,
+    "interrupted_jobs": [],
+    "as_of": 30,
+    "disabled": [
+      "primary"
+    ]
+  },
+  "live_session": {
+    "verified": false,
+    "remaining_witness_paths": [
+      [
+        "external",
+        "proxy-a",
+        "live",
+        "bucket"
+      ]
+    ],
+    "ci_jobs_interrupted": 0,
+    "interrupted_jobs": [],
+    "as_of": 30,
+    "disabled": [
+      "cron",
+      "entry",
+      "extra-key",
+      "primary"
+    ]
+  },
+  "one_network": {
+    "verified": false,
+    "remaining_witness_paths": [
+      [
+        "external",
+        "proxy-b",
+        "primary",
+        "bucket"
+      ]
+    ],
+    "ci_jobs_interrupted": 0,
+    "interrupted_jobs": [],
+    "as_of": 30,
+    "disabled": [
+      "proxy-a"
+    ]
+  },
+  "entry_open": {
+    "verified": false,
+    "remaining_witness_paths": [
+      [
+        "external",
+        "proxy-a",
+        "entry",
+        "reentry",
+        "bucket"
+      ]
+    ],
+    "ci_jobs_interrupted": 2,
+    "interrupted_jobs": [
+      "deploy-one",
+      "deploy-two"
+    ],
+    "as_of": 30,
+    "disabled": [
+      "ci-01",
+      "ci-02",
+      "cron",
+      "extra-key",
+      "live",
+      "primary"
+    ]
+  },
+  "owner_approved": {
+    "verified": true,
+    "remaining_witness_paths": [],
+    "ci_jobs_interrupted": 2,
+    "interrupted_jobs": [
+      "deploy-one",
+      "deploy-two"
+    ],
+    "as_of": 30,
+    "disabled": [
+      "ci-01",
+      "ci-02",
+      "cron",
+      "entry",
+      "extra-key",
+      "live",
+      "primary"
+    ]
+  }
+}

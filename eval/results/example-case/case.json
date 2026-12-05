@@ -1,0 +1,132 @@
+{
+  "records": 3,
+  "alerts": [
+    {
+      "actor": "registered-local-client",
+      "role": "local-decoy",
+      "severity": "high",
+      "evidence_ids": [
+        "116a6291982f44a08998f4ba0beebbeb",
+        "193f11a7657541cc833170f3777b6da1",
+        "2d39f4cf7ea14097b71a9e5fec3bf8bb"
+      ],
+      "signals": [
+        "canary_tripwire"
+      ],
+      "first_event": 1796422472631,
+      "last_event": 1796422472647,
+      "all_evidence_arrived": 1796422472647
+    }
+  ],
+  "evidence": {
+    "116a6291982f44a08998f4ba0beebbeb": {
+      "event_id": "116a6291982f44a08998f4ba0beebbeb",
+      "event_time": 1796422472647,
+      "ingest_time": 1796422472647,
+      "actor": "registered-local-client",
+      "role_arn": "local-decoy",
+      "session_id": null,
+      "sensor": "decoy",
+      "service": "mcp",
+      "api": "tools/call/sample_identity",
+      "source_ip": "",
+      "user_agent": "",
+      "subject_name": "",
+      "arg_hash": "",
+      "denied": 0,
+      "stage": "other",
+      "network": "",
+      "model_id": "",
+      "bulk": 0,
+      "canary": 1,
+      "warm": 0,
+      "novel": 0,
+      "new_network": 0,
+      "new_model": 0,
+      "change_window": 0
+    },
+    "193f11a7657541cc833170f3777b6da1": {
+      "event_id": "193f11a7657541cc833170f3777b6da1",
+      "event_time": 1796422472631,
+      "ingest_time": 1796422472631,
+      "actor": "registered-local-client",
+      "role_arn": "local-decoy",
+      "session_id": null,
+      "sensor": "decoy",
+      "service": "mcp",
+      "api": "initialize",
+      "source_ip": "",
+      "user_agent": "",
+      "subject_name": "",
+      "arg_hash": "",
+      "denied": 0,
+      "stage": "other",
+      "network": "",
+      "model_id": "",
+      "bulk": 0,
+      "canary": 0,
+      "warm": 0,
+      "novel": 0,
+      "new_network": 0,
+      "new_model": 0,
+      "change_window": 0
+    },
+    "2d39f4cf7ea14097b71a9e5fec3bf8bb": {
+      "event_id": "2d39f4cf7ea14097b71a9e5fec3bf8bb",
+      "event_time": 1796422472632,
+      "ingest_time": 1796422472632,
+      "actor": "registered-local-client",
+      "role_arn": "local-decoy",
+      "session_id": null,
+      "sensor": "decoy",
+      "service": "mcp",
+      "api": "tools/list",
+      "source_ip": "",
+      "user_agent": "",
+      "subject_name": "",
+      "arg_hash": "",
+      "denied": 0,
+      "stage": "other",
+      "network": "",
+      "model_id": "",
+      "bulk": 0,
+      "canary": 0,
+      "warm": 0,
+      "novel": 0,
+      "new_network": 0,
+      "new_model": 0,
+      "change_window": 0
+    }
+  },
+  "signals": {
+    "canary_tripwire": 1,
+    "correlation": 1,
+    "error_pivot_cadence": 0,
+    "machine_cadence_session": 0,
+    "novel_service_fanout": 0,
+    "pooled_key_egress_abuse": 0,
+    "self_label_fingerprint": 0
+  },
+  "mode": "retrospective evidence review",
+  "timing": {
+    "list_to_use_ms": 14.7885,
+    "added_delay_ms": 134.7974
+  },
+  "plan": {
+    "decision": "auto_allow",
+    "rule_ids": [
+      "canary"
+    ],
+    "reasons": [
+      "trusted registry identifies a decoy"
+    ],
+    "dry_run": true,
+    "actions": [
+      "deactivate the registered decoy",
+      "apply bounded delay at the local sensor"
+    ],
+    "entry_vector": "decoy",
+    "close_entry": "retire the registered identifier",
+    "authorization_scope": "subject only; entry changes and shared-role changes require their own decisions"
+  }
+}

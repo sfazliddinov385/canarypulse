@@ -1,0 +1,50 @@
+name: CanaryPulse checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check .
+      - run: python -m pytest -q
+      - run: python scripts/check_bait.py
+      - run: python -m eval.reproduce --quick
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: open-policy-agent/setup-opa@v2
+        with:
+          version: v1.23.0
+      - name: Install checksum-pinned Regal
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --silent --show-error --output regal https://github.com/open-policy-agent/regal/releases/download/v0.43.0/regal_Linux_x86_64
+          echo '5e7d030064e307d54e6ffa3d85b8d9052d3d40b7afa10262c86c886f8a76559d  regal' | sha256sum --check
+          chmod +x regal
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: python -m pip install -e ".[dev]"
+      - run: python scripts/check_policy.py
+  evaluation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m eval.reproduce --out .local/reproduction
+      - name: Check committed metrics
+        run: python -c "from pathlib import Path; import json; load=lambda p:json.loads(Path(p).read_text()); assert load('.local/reproduction/evaluation.json') == load('eval/results/evaluation.json')"

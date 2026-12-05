@@ -1,0 +1,708 @@
+{
+  "mode": "full",
+  "events": 2301774,
+  "benign_events": 2256000,
+  "tune_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "held_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "days_per_seed": 30,
+  "held_benign_sessions": 15000,
+  "held_incidents": 600,
+  "threshold_trials": [
+    {
+      "thresholds": {
+        "novel_ratio": 0.6,
+        "pivot_ratio": 0.5,
+        "fast_ratio": 0.3
+      },
+      "recall": 0.5183333333333333,
+      "false_alerts": 0,
+      "rate": 0.0
+    },
+    {
+      "thresholds": {
+        "novel_ratio": 0.75,
+        "pivot_ratio": 0.65,
+        "fast_ratio": 0.45
+      },
+      "recall": 0.5066666666666667,
+      "false_alerts": 0,
+      "rate": 0.0
+    },
+    {
+      "thresholds": {
+        "novel_ratio": 0.5,
+        "pivot_ratio": 0.4,
+        "fast_ratio": 0.25
+      },
+      "recall": 0.535,
+      "false_alerts": 111,
+      "rate": 0.37
+    }
+  ],
+  "selected": {
+    "novel_ratio": 0.5,
+    "pivot_ratio": 0.4,
+    "fast_ratio": 0.25
+  },
+  "metrics": {
+    "canary_tripwire": {
+      "hits": 150,
+      "total": 600,
+      "recall": 0.25,
+      "ci95": [
+        0.21701603993423324,
+        0.28616492672987215
+      ],
+      "false_alerts": 0,
+      "false_alerts_per_day": 0.0,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 0,
+        "debug_permissions": 0,
+        "sdk_retry": 0,
+        "incident_responder": 0,
+        "region_failover": 0
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "decoy": {
+          "n": 150,
+          "median": 12.411999999999999,
+          "p95": 3226.698
+        },
+        "gateway": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        }
+      },
+      "actions_before_detection": {
+        "n": 150,
+        "median": 2.0,
+        "p95": 7
+      }
+    },
+    "novel_service_fanout": {
+      "hits": 32,
+      "total": 600,
+      "recall": 0.05333333333333334,
+      "ci95": [
+        0.03802886791437883,
+        0.07432112585882264
+      ],
+      "false_alerts": 300,
+      "false_alerts_per_day": 1.0,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 300,
+        "debug_permissions": 0,
+        "sdk_retry": 0,
+        "incident_responder": 0,
+        "region_failover": 0
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 19,
+          "median": 372.0,
+          "p95": 708.0
+        },
+        "decoy": {
+          "n": 6,
+          "median": 9.4205,
+          "p95": 90.643
+        },
+        "gateway": {
+          "n": 7,
+          "median": 52.833,
+          "p95": 528.311
+        }
+      },
+      "actions_before_detection": {
+        "n": 32,
+        "median": 23.0,
+        "p95": 45
+      }
+    },
+    "error_pivot_cadence": {
+      "hits": 275,
+      "total": 600,
+      "recall": 0.4583333333333333,
+      "ci95": [
+        0.4188553820891988,
+        0.4983414456881521
+      ],
+      "false_alerts": 6150,
+      "false_alerts_per_day": 20.5,
+      "false_by_family": {
+        "terraform": 177,
+        "ci_oidc": 25,
+        "controller": 0,
+        "posture_scanner": 1418,
+        "new_pipeline": 817,
+        "terraform_new_module": 510,
+        "debug_permissions": 1500,
+        "sdk_retry": 0,
+        "incident_responder": 999,
+        "region_failover": 704
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 123,
+          "median": 337.0,
+          "p95": 525.0
+        },
+        "decoy": {
+          "n": 78,
+          "median": 17.6875,
+          "p95": 123.635
+        },
+        "gateway": {
+          "n": 74,
+          "median": 14.563500000000001,
+          "p95": 105.976
+        }
+      },
+      "actions_before_detection": {
+        "n": 275,
+        "median": 19,
+        "p95": 53
+      }
+    },
+    "machine_cadence_session": {
+      "hits": 196,
+      "total": 600,
+      "recall": 0.32666666666666666,
+      "ci95": [
+        0.290345363989162,
+        0.3651934395646177
+      ],
+      "false_alerts": 0,
+      "false_alerts_per_day": 0.0,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 0,
+        "debug_permissions": 0,
+        "sdk_retry": 0,
+        "incident_responder": 0,
+        "region_failover": 0
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 99,
+          "median": 333.0,
+          "p95": 1040.0
+        },
+        "decoy": {
+          "n": 47,
+          "median": 31.525,
+          "p95": 606.597
+        },
+        "gateway": {
+          "n": 50,
+          "median": 34.5185,
+          "p95": 678.756
+        }
+      },
+      "actions_before_detection": {
+        "n": 196,
+        "median": 32.0,
+        "p95": 94
+      }
+    },
+    "pooled_key_egress_abuse": {
+      "hits": 5,
+      "total": 600,
+      "recall": 0.008333333333333333,
+      "ci95": [
+        0.0035645513465728095,
+        0.019358016426167593
+      ],
+      "false_alerts": 0,
+      "false_alerts_per_day": 0.0,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 0,
+        "debug_permissions": 0,
+        "sdk_retry": 0,
+        "incident_responder": 0,
+        "region_failover": 0
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "decoy": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "gateway": {
+          "n": 5,
+          "median": 11.976,
+          "p95": 366.311
+        }
+      },
+      "actions_before_detection": {
+        "n": 5,
+        "median": 3,
+        "p95": 4
+      }
+    },
+    "self_label_fingerprint": {
+      "hits": 304,
+      "total": 600,
+      "recall": 0.5066666666666667,
+      "ci95": [
+        0.46674691211223174,
+        0.5465015954433922
+      ],
+      "false_alerts": 0,
+      "false_alerts_per_day": 0.0,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 0,
+        "debug_permissions": 0,
+        "sdk_retry": 0,
+        "incident_responder": 0,
+        "region_failover": 0
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 150,
+          "median": 202.0,
+          "p95": 450.0
+        },
+        "decoy": {
+          "n": 72,
+          "median": 0.5725,
+          "p95": 0.964
+        },
+        "gateway": {
+          "n": 82,
+          "median": 0.4155,
+          "p95": 0.882
+        }
+      },
+      "actions_before_detection": {
+        "n": 304,
+        "median": 1.0,
+        "p95": 36
+      }
+    },
+    "combined": {
+      "hits": 335,
+      "total": 600,
+      "recall": 0.5583333333333333,
+      "ci95": [
+        0.5183519591152465,
+        0.5975724819964624
+      ],
+      "false_alerts": 100,
+      "false_alerts_per_day": 0.3333333333333333,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 100,
+        "debug_permissions": 0,
+        "sdk_retry": 0,
+        "incident_responder": 0,
+        "region_failover": 0
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 118,
+          "median": 336.5,
+          "p95": 715.0
+        },
+        "decoy": {
+          "n": 150,
+          "median": 12.411999999999999,
+          "p95": 3226.698
+        },
+        "gateway": {
+          "n": 67,
+          "median": 26.09,
+          "p95": 528.311
+        }
+      },
+      "actions_before_detection": {
+        "n": 335,
+        "median": 8,
+        "p95": 53
+      }
+    },
+    "naive": {
+      "hits": 0,
+      "total": 600,
+      "recall": 0.0,
+      "ci95": [
+        0,
+        0.006361933328210577
+      ],
+      "false_alerts": 11989,
+      "false_alerts_per_day": 39.96333333333333,
+      "false_by_family": {
+        "terraform": 1500,
+        "ci_oidc": 1500,
+        "controller": 1500,
+        "posture_scanner": 1500,
+        "new_pipeline": 1489,
+        "terraform_new_module": 1500,
+        "debug_permissions": 0,
+        "sdk_retry": 1500,
+        "incident_responder": 0,
+        "region_failover": 1500
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "decoy": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "gateway": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        }
+      },
+      "actions_before_detection": {
+        "n": 0,
+        "median": null,
+        "p95": null
+      }
+    },
+    "without_canary_tripwire": {
+      "hits": 253,
+      "total": 600,
+      "recall": 0.4216666666666667,
+      "ci95": [
+        0.38277346880846685,
+        0.4615565674129529
+      ],
+      "false_alerts": 100,
+      "false_alerts_per_day": 0.3333333333333333,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 100,
+        "debug_permissions": 0,
+        "sdk_retry": 0,
+        "incident_responder": 0,
+        "region_failover": 0
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 118,
+          "median": 336.5,
+          "p95": 715.0
+        },
+        "decoy": {
+          "n": 68,
+          "median": 30.0245,
+          "p95": 558.112
+        },
+        "gateway": {
+          "n": 67,
+          "median": 26.09,
+          "p95": 528.311
+        }
+      },
+      "actions_before_detection": {
+        "n": 253,
+        "median": 26,
+        "p95": 72
+      }
+    },
+    "without_novel_service_fanout": {
+      "hits": 328,
+      "total": 600,
+      "recall": 0.5466666666666666,
+      "ci95": [
+        0.5066618855559611,
+        0.5860776673334057
+      ],
+      "false_alerts": 0,
+      "false_alerts_per_day": 0.0,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 0,
+        "debug_permissions": 0,
+        "sdk_retry": 0,
+        "incident_responder": 0,
+        "region_failover": 0
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 112,
+          "median": 334.0,
+          "p95": 733.0
+        },
+        "decoy": {
+          "n": 150,
+          "median": 12.411999999999999,
+          "p95": 3226.698
+        },
+        "gateway": {
+          "n": 66,
+          "median": 26.2035,
+          "p95": 541.146
+        }
+      },
+      "actions_before_detection": {
+        "n": 328,
+        "median": 9.0,
+        "p95": 54
+      }
+    },
+    "without_error_pivot_cadence": {
+      "hits": 247,
+      "total": 600,
+      "recall": 0.4116666666666667,
+      "ci95": [
+        0.3729710472070691,
+        0.45148622768091495
+      ],
+      "false_alerts": 0,
+      "false_alerts_per_day": 0.0,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 0,
+        "debug_permissions": 0,
+        "sdk_retry": 0,
+        "incident_responder": 0,
+        "region_failover": 0
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 68,
+          "median": 330.0,
+          "p95": 945.0
+        },
+        "decoy": {
+          "n": 150,
+          "median": 12.411999999999999,
+          "p95": 3226.698
+        },
+        "gateway": {
+          "n": 29,
+          "median": 40.267,
+          "p95": 682.386
+        }
+      },
+      "actions_before_detection": {
+        "n": 247,
+        "median": 2,
+        "p95": 75
+      }
+    },
+    "without_machine_cadence_session": {
+      "hits": 276,
+      "total": 600,
+      "recall": 0.46,
+      "ci95": [
+        0.4205006222063539,
+        0.5000083324599032
+      ],
+      "false_alerts": 100,
+      "false_alerts_per_day": 0.3333333333333333,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 100,
+        "debug_permissions": 0,
+        "sdk_retry": 0,
+        "incident_responder": 0,
+        "region_failover": 0
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 82,
+          "median": 344.5,
+          "p95": 535.0
+        },
+        "decoy": {
+          "n": 150,
+          "median": 12.411999999999999,
+          "p95": 3226.698
+        },
+        "gateway": {
+          "n": 44,
+          "median": 19.6045,
+          "p95": 116.361
+        }
+      },
+      "actions_before_detection": {
+        "n": 276,
+        "median": 3.5,
+        "p95": 45
+      }
+    },
+    "without_pooled_key_egress_abuse": {
+      "hits": 334,
+      "total": 600,
+      "recall": 0.5566666666666666,
+      "ci95": [
+        0.5166806044415179,
+        0.595931709781285
+      ],
+      "false_alerts": 100,
+      "false_alerts_per_day": 0.3333333333333333,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 100,
+        "debug_permissions": 0,
+        "sdk_retry": 0,
+        "incident_responder": 0,
+        "region_failover": 0
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 118,
+          "median": 336.5,
+          "p95": 715.0
+        },
+        "decoy": {
+          "n": 150,
+          "median": 12.411999999999999,
+          "p95": 3226.698
+        },
+        "gateway": {
+          "n": 66,
+          "median": 26.875,
+          "p95": 541.146
+        }
+      },
+      "actions_before_detection": {
+        "n": 334,
+        "median": 9.0,
+        "p95": 53
+      }
+    },
+    "without_self_label_fingerprint": {
+      "hits": 282,
+      "total": 600,
+      "recall": 0.47,
+      "ci95": [
+        0.4303813865284319,
+        0.5100003294712607
+      ],
+      "false_alerts": 100,
+      "false_alerts_per_day": 0.3333333333333333,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 100,
+        "debug_permissions": 0,
+        "sdk_retry": 0,
+        "incident_responder": 0,
+        "region_failover": 0
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 80,
+          "median": 354.5,
+          "p95": 955.0
+        },
+        "decoy": {
+          "n": 150,
+          "median": 12.411999999999999,
+          "p95": 3226.698
+        },
+        "gateway": {
+          "n": 52,
+          "median": 33.2855,
+          "p95": 676.194
+        }
+      },
+      "actions_before_detection": {
+        "n": 282,
+        "median": 4.0,
+        "p95": 87
+      }
+    }
+  },
+  "machine_recall": 0.9330543933054394,
+  "machine_sessions": 239,
+  "gates": {
+    "machine": true,
+    "benign_rate": true,
+    "protected_jobs": true
+  }
+}

@@ -1,0 +1,73 @@
+[
+  {
+    "name": "combined",
+    "actor": "combined",
+    "positive": true,
+    "events": [
+      {
+        "service": "s3",
+        "api": "List0",
+        "warm": 1,
+        "novel": 1,
+        "subject_name": "artex-i72"
+      },
+      {
+        "service": "iam",
+        "api": "List1",
+        "warm": 1,
+        "novel": 1,
+        "subject_name": "artex-i72"
+      },
+      {
+        "service": "ec2",
+        "api": "List2",
+        "warm": 1,
+        "novel": 1,
+        "subject_name": "artex-i72"
+      }
+    ]
+  },
+  {
+    "name": "single",
+    "actor": "single",
+    "positive": false,
+    "events": [
+      {
+        "service": "s3",
+        "api": "List0",
+        "warm": 1,
+        "novel": 1
+      },
+      {
+        "service": "iam",
+        "api": "List1",
+        "warm": 1,
+        "novel": 1
+      },
+      {
+        "service": "ec2",
+        "api": "List2",
+        "warm": 1,
+        "novel": 1
+      }
+    ]
+  },
+  {
+    "name": "ci",
+    "actor": "ci",
+    "positive": false,
+    "events": [
+      {}
+    ]
+  },
+  {
+    "name": "trip",
+    "actor": "trip",
+    "positive": true,
+    "events": [
+      {
+        "canary": 1
+      }
+    ]
+  }
+]

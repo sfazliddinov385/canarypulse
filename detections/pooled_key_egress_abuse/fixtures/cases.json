@@ -1,0 +1,107 @@
+[
+  {
+    "name": "gateway",
+    "actor": "gateway",
+    "positive": true,
+    "events": [
+      {
+        "sensor": "gateway",
+        "network": "a",
+        "warm": 1,
+        "new_network": 1,
+        "new_model": 1
+      },
+      {
+        "sensor": "gateway",
+        "network": "b",
+        "warm": 1,
+        "new_network": 1,
+        "new_model": 1
+      },
+      {
+        "sensor": "gateway",
+        "network": "c",
+        "warm": 1,
+        "new_network": 1,
+        "new_model": 1
+      },
+      {
+        "sensor": "gateway",
+        "network": "d",
+        "warm": 1,
+        "new_network": 1,
+        "new_model": 1
+      }
+    ]
+  },
+  {
+    "name": "roaming",
+    "actor": "roaming",
+    "positive": false,
+    "events": [
+      {
+        "sensor": "gateway",
+        "network": "a",
+        "warm": 1,
+        "new_network": 0,
+        "new_model": 1
+      },
+      {
+        "sensor": "gateway",
+        "network": "b",
+        "warm": 1,
+        "new_network": 0,
+        "new_model": 1
+      },
+      {
+        "sensor": "gateway",
+        "network": "c",
+        "warm": 1,
+        "new_network": 0,
+        "new_model": 1
+      },
+      {
+        "sensor": "gateway",
+        "network": "d",
+        "warm": 1,
+        "new_network": 0,
+        "new_model": 1
+      }
+    ]
+  },
+  {
+    "name": "failover",
+    "actor": "failover",
+    "positive": false,
+    "events": [
+      {
+        "sensor": "gateway",
+        "network": "a",
+        "warm": 1,
+        "new_network": 1,
+        "new_model": 0
+      },
+      {
+        "sensor": "gateway",
+        "network": "b",
+        "warm": 1,
+        "new_network": 1,
+        "new_model": 0
+      },
+      {
+        "sensor": "gateway",
+        "network": "c",
+        "warm": 1,
+        "new_network": 1,
+        "new_model": 0
+      },
+      {
+        "sensor": "gateway",
+        "network": "d",
+        "warm": 1,
+        "new_network": 1,
+        "new_model": 0
+      }
+    ]
+  }
+]

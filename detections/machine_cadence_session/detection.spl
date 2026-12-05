@@ -1,0 +1,3 @@
+@sessions@
+| where cadence=1
+| table actor evidence
