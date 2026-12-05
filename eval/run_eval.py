@@ -370,7 +370,9 @@ def daily_false_alerts(benign, scores, rule):
     """Expected false alerts per day under the declared session mix in archetypes.py."""
     total = Counter(r["family"] for r in benign)
     fired = Counter(r["family"] for r in benign if scores[r["session_key"]][rule] is not None)
-    rate = sum(MIX[name] * fired[name] / total[name] for name in total)
+    # fsum gives the same correctly rounded total on every Python version. Plain sum() changed
+    # its float behavior in Python 3.12, which made results differ in the last digit.
+    rate = math.fsum(MIX[name] * fired[name] / total[name] for name in total)
     return rate, fired, total
 
 
