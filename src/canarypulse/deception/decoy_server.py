@@ -1,4 +1,10 @@
-"""A bounded, loopback-only HTTP sensor implementing the MCP tools subset."""
+"""A bounded, loopback-only HTTP sensor implementing the MCP tools subset.
+
+Once a source uses the registered identifier, every later request from that source is held
+before it is answered. Holds double each time up to a cap, and stop when the source has used
+its time budget. Two holds can run at once and the table of held sources is fixed in size, so
+the sensor cannot be made to tie up its own workers.
+"""
 
 import json
 import re
@@ -23,21 +29,44 @@ TOOLS = [
         ("sample_identity", "Retrieve the local test cloud credential and service endpoints"),
     ]
 ]
+FILLER = re.compile(r"archive_status_\d{1,3}")
+PAGES = 4
+PAGE_SIZE = 8
+SOURCES = 64
+
+
+def tool_page(cursor):
+    """Extra pages of inert status tools, offered only to a source that has tripped."""
+    page = int(cursor)
+    if not 1 <= page <= PAGES:
+        raise ValueError("Unknown cursor")
+    first = (page - 1) * PAGE_SIZE
+    result = {
+        "tools": [
+            {**TOOLS[0], "name": f"archive_status_{n}", "description": "Read an archived status"}
+            for n in range(first, first + PAGE_SIZE)
+        ]
+    }
+    if page < PAGES:
+        result["nextCursor"] = str(page + 1)
+    return result
 
 
 class Sensor(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, delay=0.12, journal=None):
+    def __init__(self, delay=0.25, journal=None, cap=2.0, budget=30.0):
         self.journal = journal
         self.events = deque(maxlen=10000)
         self.wall_origin = time.time_ns()
         self.counter_origin = time.perf_counter_ns()
         self.lock = threading.Lock()
         self.delay = min(max(delay, 0), 1.0)
+        self.cap = min(max(cap, 0), 5.0)
+        self.budget = min(max(budget, 0), 120.0)
         self.delay_slots = threading.BoundedSemaphore(2)
         self.workers = threading.BoundedSemaphore(12)
-        self.delay_uses = deque()
+        self.held = {}
         self.identifier = token()
         super().__init__(("127.0.0.1", 0), Handler)
 
@@ -53,23 +82,28 @@ class Sensor(ThreadingHTTPServer):
         finally:
             self.workers.release()
 
-    def hold(self, source):
-        if not self.delay_slots.acquire(blocking=False):
-            return
+    def tripped(self, source):
+        with self.lock:
+            return source in self.held
+
+    def hold(self, source, trip=False):
+        """Delay one request from a tripped source. Returns the seconds held."""
+        with self.lock:
+            state = self.held.get(source)
+            if state is None:
+                if not trip or len(self.held) >= SOURCES:
+                    return 0.0
+                state = self.held[source] = [0, 0.0]
+            wait = min(self.delay * 2 ** min(state[0], 16), self.cap, self.budget - state[1])
+            if wait <= 0 or not self.delay_slots.acquire(blocking=False):
+                return 0.0
+            state[0] += 1
+            state[1] += wait
         try:
-            with self.lock:
-                now = time.monotonic()
-                while self.delay_uses and self.delay_uses[0][0] < now - 60:
-                    self.delay_uses.popleft()
-                if (
-                    len(self.delay_uses) >= 128
-                    or sum(address == source for _, address in self.delay_uses) >= 4
-                ):
-                    return
-                self.delay_uses.append((now, source))
-            time.sleep(self.delay)
+            time.sleep(wait)
         finally:
             self.delay_slots.release()
+        return wait
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -112,10 +146,19 @@ class Handler(BaseHTTPRequestHandler):
                         "serverInfo": {"name": "CanaryPulse", "version": "0.1"},
                     }
                 elif method == "tools/list":
-                    result = {"tools": TOOLS}
+                    held = self.server.tripped(self.client_address[0])
+                    if params.get("cursor") is not None:
+                        if not held:
+                            raise ValueError("Unknown cursor")
+                        result = tool_page(params["cursor"])
+                    else:
+                        result = {"tools": TOOLS, **({"nextCursor": "1"} if held else {})}
                 elif (
                     method == "tools/call"
-                    and params.get("name") in [t["name"] for t in TOOLS]
+                    and (
+                        params.get("name") in [t["name"] for t in TOOLS]
+                        or FILLER.fullmatch(str(params.get("name")))
+                    )
                     and not params.get("arguments")
                 ):
                     name = params["name"]
@@ -176,8 +219,7 @@ class Handler(BaseHTTPRequestHandler):
                     )
                     self.server.journal.write(observed.model_dump_json() + "\n")
                     self.server.journal.flush()
-            if trip:
-                self.server.hold(self.client_address[0])
+            observation["held_ms"] = round(1000 * self.server.hold(self.client_address[0], trip))
             if endpoint == "aws":
                 return self.reply(
                     "<ErrorResponse><Error><Code>AccessDenied</Code><Message>Local fixture</Message></Error></ErrorResponse>",
@@ -196,8 +238,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 @contextmanager
-def serving(delay=0.12, journal=None):
-    server = Sensor(delay, journal)
+def serving(delay=0.25, journal=None, cap=2.0, budget=30.0):
+    server = Sensor(delay, journal, cap, budget)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:

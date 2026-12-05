@@ -238,5 +238,97 @@
         "novel": 0
       }
     ]
+  },
+  {
+    "actor": "stolenkey",
+    "positive": true,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "ingest_time": 1704067500000,
+        "warm": 1,
+        "service": "s3",
+        "api": "ListBuckets",
+        "novel": 0,
+        "network": "office"
+      },
+      {
+        "event_time": 1704068400000,
+        "ingest_time": 1704068700000,
+        "warm": 1,
+        "service": "s3",
+        "api": "GetObject",
+        "novel": 0,
+        "network": "office"
+      },
+      {
+        "event_time": 1704078000000,
+        "ingest_time": 1704078300000,
+        "warm": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity",
+        "novel": 0,
+        "network": "net-a",
+        "new_network": 1
+      },
+      {
+        "event_time": 1704084000000,
+        "ingest_time": 1704084300000,
+        "warm": 1,
+        "service": "secretsmanager",
+        "api": "GetSecretValue",
+        "novel": 1,
+        "sensitive": 1,
+        "network": "net-b",
+        "new_network": 1
+      }
+    ]
+  },
+  {
+    "actor": "traveldebug",
+    "positive": false,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "ingest_time": 1704067500000,
+        "warm": 1,
+        "service": "s3",
+        "api": "ListBuckets",
+        "novel": 0,
+        "network": "hotel",
+        "new_network": 1
+      },
+      {
+        "event_time": 1704068400000,
+        "ingest_time": 1704068700000,
+        "warm": 1,
+        "service": "s3",
+        "api": "GetObject",
+        "novel": 0,
+        "network": "airport",
+        "new_network": 1
+      },
+      {
+        "event_time": 1704078000000,
+        "ingest_time": 1704078300000,
+        "warm": 1,
+        "service": "iam",
+        "api": "GetAccountAuthorizationDetails",
+        "novel": 1,
+        "sensitive": 1,
+        "network": "office"
+      },
+      {
+        "event_time": 1704079200000,
+        "ingest_time": 1704079500000,
+        "warm": 1,
+        "service": "iam",
+        "api": "CreateAccessKey",
+        "novel": 1,
+        "sensitive": 1,
+        "stage": "write",
+        "network": "office"
+      }
+    ]
   }
 ]

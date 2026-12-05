@@ -9,7 +9,7 @@ from random import Random
 
 from canarypulse.ingest.models import Event
 from canarypulse.ingest.normalize import sensitive_for, stage_for
-from eval.benign.archetypes import NETS
+from eval.benign.archetypes import NETS, credential_for
 from eval.catalog import CATALOG
 from eval.lag_model import arrival
 
@@ -97,12 +97,14 @@ def cloud_plan(rng, breadth, persistence, count):
     return plan
 
 
-def incident(index, seed, start, actor, roles):
+def incident(index, seed, start, tag, roles):
     rng = Random(7919 * seed + index)
     # Shift the entry by one every nine incidents so entry and pace are not tied together.
     entry = ENTRIES[(index // len(DELAYS) + index + seed) % len(ENTRIES)]
     role = rng.choice(roles[ENTRY_KIND[entry]])
     source = "gateway" if entry == "gateway" else "cloudtrail"
+    # A stolen engineer key or gateway key is the same credential its owner keeps using.
+    actor = credential_for(seed, role, tag)
     profile = "published" if index % 11 == 0 else "fixed"
     pace = DELAYS[(index + seed) % len(DELAYS)]
     count = 94 if profile == "published" else rng.randint(20, 90)
@@ -145,7 +147,7 @@ def incident(index, seed, start, actor, roles):
         observed = ts // 1000 * 1000 if source == "cloudtrail" else ts
         net = nets[i % len(nets)]
         event = Event(
-            event_id=f"{actor}.{i:03}",
+            event_id=f"{tag}.{i:03}",
             actor=actor,
             role_arn=role.arn,
             sensor=source,
@@ -181,8 +183,8 @@ def incident(index, seed, start, actor, roles):
         at = events[min(len(events) - 1, rng.randint(1, 6))].event_time + rng.randrange(900)
         bait = [
             Event(
-                event_id=f"{actor}.bait{n}",
-                actor=f"{actor}-bait",
+                event_id=f"{tag}.bait{n}",
+                actor=f"{tag}-bait",
                 role_arn="decoy/registered",
                 sensor="decoy",
                 event_time=at + n * rng.randint(150, 9000),

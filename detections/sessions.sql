@@ -27,6 +27,9 @@ WITH ordered AS (
     count(DISTINCT CASE WHEN new_network=1 AND network<>'' THEN network END) AS networks,
     max(CASE WHEN sensor='gateway' AND (new_model=1 OR bulk=1) THEN 1 ELSE 0 END) AS gateway_hit,
     count_if(sensitive=1 AND novel=1) AS sensitive_new,
+    count(DISTINCT CASE WHEN novel=1 AND new_network=1 THEN operation END) AS far_apis,
+    count_if(sensitive=1 AND novel=1 AND new_network=1) AS far_sensitive,
+    max(CASE WHEN sensor='gateway' AND (new_model=1 OR bulk=1) AND new_network=1 THEN 1 ELSE 0 END) AS far_gateway,
     max(CASE WHEN regexp_matches(lower(subject_name||' '||user_agent),'{label_pattern}')
       THEN 1 ELSE 0 END) AS fingerprint, max(canary) AS trip,
     max(change_window) AS change_window, min(change_window) AS change_all,
@@ -39,6 +42,7 @@ WITH ordered AS (
       AND span_ms<={max_span_ms} AS INT) AS cadence,
     CAST(warm=1 AND networks>={min_networks} AS INT) AS pooled,
     CAST(warm=1 AND gateway_hit=1 AS INT) AS model_hit,
-    CAST(warm=1 AND sensitive_new>={min_sensitive} AS INT) AS sensitive_hit
+    CAST(warm=1 AND sensitive_new>={min_sensitive} AS INT) AS sensitive_hit,
+    CAST(warm=1 AND networks>={min_networks} AND (far_apis>={novel_min} OR far_sensitive>={min_sensitive} OR far_gateway=1 OR fingerprint=1) AS INT) AS linked
   FROM features
 )

@@ -22,23 +22,17 @@ def summary(report):
     found = report["incidents"]
 
     def row(name, rule):
-        timing = report["metrics"][rule]["detection_seconds"]
-
-        def latency(source):
-            x = timing[source]["median"]
-            return "—" if x is None else f"{x:.0f} s"
-
         return (
-            f"| {name} | {pct(found['machine_pace'][rule])} | {pct(found['all'][rule])} "
-            f"| {report['metrics'][rule]['false_alerts_per_day']:.2f} "
-            f"| {latency('cloudtrail')} | {latency('gateway')} | {latency('decoy')} |"
+            f"| {name} | {pct(found['machine_pace'][rule])} | {pct(found['slow_pace'][rule])} "
+            f"| {pct(found['all'][rule])} "
+            f"| {report['metrics'][rule]['false_alerts_per_day']:.2f} |"
         )
 
     return "\n".join(
         [
-            "| Rule | Machine-pace incidents found (95% Wilson interval) | All incidents found "
-            "| False pages/day | CloudTrail median | Gateway median | Decoy median |",
-            "| --- | --- | --- | ---: | ---: | ---: | ---: |",
+            "| Rule | Machine-pace incidents found (95% Wilson interval) | Slow incidents found "
+            "| All incidents found | False pages/day |",
+            "| --- | --- | --- | --- | ---: |",
             row("Combined", "combined"),
             row("Rate only (tuned)", "naive"),
             row("Rate only (55/min reference)", "naive_reference"),
@@ -53,11 +47,11 @@ def readme_block(report):
     def cell(c):
         return f"{c['hits']} of {c['total']} ({c['recall']:.0%})"
 
-    def wait(rule, source):
-        x = report["metrics"][rule]["detection_seconds"][source]["median"]
+    def wait(pace):
+        x = found["time_to_page"][pace]["median"]
         if x is None:
             return "n/a"
-        return f"{x / 60:.0f} min" if x >= 90 else f"{x:.0f} s"
+        return f"{x / 3600:.1f} hours" if x >= 5400 else f"{x / 60:.0f} minutes"
 
     rows = [
         ("CanaryPulse (all rules together)", "combined"),
@@ -79,11 +73,13 @@ def readme_block(report):
         f"across 20 pretend cloud accounts, 30 days each. The rules were tuned on 10 accounts and "
         f"scored on 10 others that were never used for tuning, which held "
         f"{report['held_incidents']} planted attacks and {report['held_benign_sessions']:,} normal "
-        f"sessions. A fast attack leaves 2 seconds or less between actions, or copies the timing "
-        f"AWS published for a real case. A slow attack waits a minute or more between actions. "
-        f"False alarms per day assumes the daily workload of a small company. "
-        f"For attacks seen in CloudTrail, the typical time to an alert is "
-        f"{wait('combined', 'cloudtrail')}, most of which is AWS delivering its logs."
+        f"sessions. In two of every three attacks the attacker uses a long-lived key that its "
+        f"real owner also uses that day. A fast attack leaves 2 seconds or less between actions, "
+        f"or copies the timing AWS published for a real case. A slow attack waits a minute or more "
+        f"between actions. False alarms per day assumes the daily workload of a small company. "
+        f"A fast attack that is caught is typically flagged {wait('machine_pace')} after it "
+        f"starts, most of which is AWS delivering its logs. A slow one takes about "
+        f"{wait('slow_pace')}, because its evidence builds up over the day."
     )
     return "\n".join(table) + "\n\n" + note
 
@@ -127,6 +123,10 @@ def report_tables(report, out):
         lines.append(f"| Retries after a denial: {flag} | {pct(cell)} |")
     for flag, cell in found["by_inside"].items():
         lines.append(f"| Runs from inside the victim's own network: {flag} | {pct(cell)} |")
+    for flag, cell in found["by_shared"].items():
+        lines.append(
+            f"| Stolen key is a long-lived key its owner also uses: {flag} | {pct(cell)} |"
+        )
     lines.append(f"| Medium pace (5 to 15 s) | {pct(found['medium_pace']['combined'])} |")
     lines.append(f"| Slow pace (60 s or more) | {pct(found['slow_pace']['combined'])} |")
     lines += [
@@ -144,7 +144,7 @@ def report_tables(report, out):
         cell = found["all"]["without_" + name]
         lines.append(f"| {name} | {cell['hits']} | {base - cell['hits']} |")
     cell = found["all"]["session_only"]
-    lines.append(f"| the 24-hour view | {cell['hits']} | {base - cell['hits']} |")
+    lines.append(f"| the daily view | {cell['hits']} | {base - cell['hits']} |")
     lines += [
         "",
         "## Legitimate jobs that paged",
@@ -177,6 +177,22 @@ def report_tables(report, out):
         "A single signal is a hunting lead. Only a registered canary or two agreeing signals page.",
         "",
         "## Detection and response",
+        "",
+        "Time from the intruder's first action to the first page, for incidents that were found. "
+        "The daily view is re-run once an hour.",
+        "",
+        "| Pace | Incidents found | Median | 90th percentile |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for name, values in found["time_to_page"].items():
+        if values["n"]:
+            lines.append(
+                f"| {name.replace('_', ' ')} | {values['n']} | {values['median'] / 60:.0f} min "
+                f"| {values['p90'] / 60:.0f} min |"
+            )
+    lines += [
+        "",
+        "Per sensor and per credential session:",
         "",
         "| Sensor | Detected sessions | Median detection | P95 detection |",
         "| --- | ---: | ---: | ---: |",

@@ -1,3 +1,3 @@
 @sessions:day@
-| where fanout+pooled+fingerprint+model_hit+sensitive_hit>={agreement}
+| where linked=1 OR fanout+fingerprint+model_hit+sensitive_hit>={agreement}
 | table actor evidence

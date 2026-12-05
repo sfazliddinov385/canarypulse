@@ -1,0 +1,23 @@
+| dedup eventID
+| rename "userIdentity.accessKeyId" AS cp_key, "userIdentity.arn" AS cp_arn, "userIdentity.sessionContext.sessionIssuer.arn" AS cp_issuer, "userIdentity.principalId" AS cp_principal, "userIdentity.accountId" AS cp_account, "userIdentity.type" AS cp_type, "resources{{}}.ARN" AS cp_resource_arns, "resources{{}}.resourceName" AS cp_resource_names
+| eval event_id=eventID, event_time=round(strptime(replace(eventTime,"Z$","+0000"),"%Y-%m-%dT%H:%M:%S%z")*1000), api=eventName, service=eventSource, sensor="cloudtrail", source_ip=coalesce(sourceIPAddress,""), user_agent=coalesce(userAgent,"")
+| eval cp_account=coalesce(cp_account,recipientAccountId,"unknown"), cp_assumed=if(like(coalesce(cp_arn,""),"%:assumed-role/%"),1,0)
+| eval cp_role=case(isnotnull(cp_issuer),cp_issuer, cp_assumed=1,replace(replace(replace(cp_arn,"/[^/]*$",""),":sts:",":iam:"),":assumed-role/",":role/"), true(),coalesce(cp_arn,""))
+| eval cp_fallback=if(coalesce(cp_type,"")="AssumedRole" OR isnotnull(cp_issuer), case(cp_assumed=1,cp_arn, like(coalesce(cp_principal,""),"%:%"),cp_role."/".cp_principal), coalesce(cp_arn,cp_principal))
+| eval actor=cp_account."/".coalesce(cp_key,cp_fallback,"unattributed/".event_id), role_arn=if(cp_role="",cp_account."/".coalesce(cp_principal,event_id),cp_role)
+| eval cp_read_only=lower(coalesce(readOnly,"")), stage=case(api="GetCallerIdentity","identity", match(api,"^Describe"),"discovery", match(api,"^(List|Get)"),"enumeration", cp_read_only="false","write", cp_read_only="" AND match(api,"^({write_prefixes})"),"write", true(),"other")
+| eval cp_operation=mvindex(split(service,"."),0).".".api
+| eval sensitive=if(in(cp_operation,{sensitive_list}),1,0), denied=if(match(coalesce(errorCode,""),"AccessDenied|Unauthorized"),1,0)
+| eval arg_hash=substr(sha256(coalesce(json_extract(_raw,"requestParameters"),"null")),1,20)
+| eval subject_name=mvjoin(mvappend(cp_arn,cp_resource_arns,cp_resource_names,'requestParameters.roleSessionName','requestParameters.roleName','requestParameters.userName','requestParameters.bucketName','requestParameters.functionName','requestParameters.policyName','requestParameters.groupName')," ")
+| eval network=if(match(source_ip,"^\d+\.\d+\.\d+\.\d+$"),replace(source_ip,"\.\d+$",".0/24"),source_ip)
+| eval cp_k1="canary_key", cp_k2="canary_arn", cp_k3="change_role", cp_k4="change_agent", cp_api="api|".service."|".api, cp_network="network|".network
+| lookup canarypulse_inventory.csv kind AS cp_k1 value AS cp_key OUTPUT flag AS cp_canary_key
+| lookup canarypulse_inventory.csv kind AS cp_k2 value AS cp_arn OUTPUT flag AS cp_canary_arn
+| lookup canarypulse_inventory.csv kind AS cp_k3 value AS role_arn OUTPUT flag AS cp_change_role
+| lookup canarypulse_inventory.csv kind AS cp_k4 value AS user_agent OUTPUT flag AS cp_change_agent
+| lookup canarypulse_roles.csv role_arn OUTPUT warm AS cp_warm paced_role AS cp_paced
+| lookup canarypulse_history.csv role_arn history_key AS cp_api OUTPUT familiar AS cp_api_known
+| lookup canarypulse_history.csv role_arn history_key AS cp_network OUTPUT familiar AS cp_network_known
+| eval warm=if(cp_warm=1,1,0), canary=if(isnotnull(cp_canary_key) OR isnotnull(cp_canary_arn),1,0), change_window=if(isnotnull(cp_change_role) OR isnotnull(cp_change_agent),1,0), new_model=0, bulk=0
+| eval paced_role=if(warm=1 AND cp_paced=1,1,0), novel=if(warm=1 AND isnull(cp_api_known),1,0), new_network=if(warm=1 AND len(network)>0 AND isnull(cp_network_known),1,0)

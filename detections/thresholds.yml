@@ -6,14 +6,14 @@ rate_count: 15
 cloud_fast_ms: 2000
 owned_fast_ms: 950
 pause_ms: 8000
-pivot_ms: 16000
+pivot_ms: 8000
 novel_services: 3
-novel_min: 6
+novel_min: 4
 novel_ratio: 0.4
-min_denied: 2
+min_denied: 4
 pivot_apis: 3
-pivot_ratio: 0.65
-min_events: 15
+pivot_ratio: 0.5
+min_events: 12
 min_recon_kinds: 2
 fast_ratio: 0.2
 max_span_ms: 900000
@@ -23,6 +23,7 @@ label_pattern: '(^|[^a-z0-9])(artex-|pentest-|probe[-_ ])i[0-9]+([^a-z0-9]|$)'
 poll_ms: 60000
 owned_poll_ms: 1000
 gate_machine_recall: 0.4
+tuning_false_alerts_per_day: 0.8
 gate_false_alerts_per_day: 1.0
 gate_protected_page_rate: 0.001
 # Contract constants (idle split, CloudTrail clock, service minima and votes) come from the spec.

@@ -40,7 +40,10 @@ def packet(events):
                 and any(a == actor and set(s.split(",")) <= keyset for a, s in rows)
             ]
             cold = not any(e.warm for e in group)
-            reduced = all(e.change_window for e in group) or cold
+            # A registered canary pages whatever the role's history. Behavior alone on a cold
+            # role, or wholly inside registered change, is a lead.
+            tripped = any(e.canary for e in group)
+            reduced = (all(e.change_window for e in group) or cold) and not tripped
             alerts.append(
                 dict(
                     actor=actor,

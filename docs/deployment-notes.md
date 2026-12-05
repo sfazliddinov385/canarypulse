@@ -10,4 +10,10 @@ From the module directory, `terraform init`, `terraform plan` and `terraform app
 
 The local acceptance test uses Terraform's mock AWS provider. It exercises provisioning and inventory wiring without creating AWS resources. The local demonstration uses both endpoint-pinned bait and the MCP tool. No external account is required for either mode.
 
-The tarpit has two delay slots, four holds per minute for the loopback source and a one-second duration cap per call. Server-side timing, request counts and a no-delay control are available from the demo. Legitimate scanners may trigger a registered identifier. Keep their evidence and lower severity using trusted allow-list or change context.
+## Tarpit
+
+Once a source uses the registered identifier, every later request from that source is held before it is answered, whichever path it calls. The first hold is 0.25 s and each one doubles, up to 2 s per request, until that source has been held for 30 s in total. After that its requests are answered at once. A source that has tripped is also offered four extra pages of inert status tools when it lists tools, so a client that follows every cursor spends more held requests.
+
+The limits exist so the sensor cannot be turned against itself. Two holds can run at a time; a third request is answered at once and spends no budget. The table of held sources stops at 64 entries. `canarypulse serve` takes `--delay`, `--cap` and `--budget`, and clamps them to 1 s, 5 s and 120 s.
+
+`python -m canarypulse.deception.scripted_client --out eval/results/local-sensor.json` runs one scripted client against a sensor with no holds and one with holds (0.25 s first hold, 1 s cap, 4 s budget) and records both. In the saved run the held client spent 4.0 s longer over six held requests, and the server's own count of held time was 4,000 ms. This is a loopback measurement of the sensor. It says nothing about how a real intruder reacts to being slowed. Legitimate scanners may trigger a registered identifier. Keep their evidence and lower severity using trusted allow-list or change context.

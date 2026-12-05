@@ -1,95 +1,226 @@
 {
+  "settings": {
+    "first_hold_ms": 250.0,
+    "cap_ms": 1000.0,
+    "budget_ms": 4000.0
+  },
   "control": {
-    "list_to_use_ms": 0.713,
-    "round_trip_ms": 0.72,
+    "list_to_use_ms": 1.146351,
+    "round_trip_ms": 0.794379,
+    "after_trip_round_trips_ms": [
+      0.79,
+      2.95,
+      2.89,
+      7.98,
+      0.59,
+      0.4,
+      0.93,
+      0.51
+    ],
+    "after_trip_total_ms": 17.04,
+    "tools_listed_after_trip": 35,
     "events": [
       {
-        "event_id": "36eb1962c5564ac5afe8ac8a4c0f3f26",
-        "event_time": 1796423109164,
-        "ingest_time": 1796423109164,
+        "event_id": "f161b70063544b67b417cf6877b6c85f",
+        "event_time": 1796437205503,
+        "ingest_time": 1796437205503,
         "method": "initialize",
         "canary": 0,
-        "monotonic_ns": 15665016778100
+        "monotonic_ns": 1780935653655,
+        "held_ms": 0
       },
       {
-        "event_id": "1d76a7432cd949b2975c3a2ba6d1763f",
-        "event_time": 1796423109165,
-        "ingest_time": 1796423109165,
+        "event_id": "2dc68d5dd4254bf18170aa26fd0d12e4",
+        "event_time": 1796437205512,
+        "ingest_time": 1796437205512,
         "method": "tools/list",
         "canary": 0,
-        "monotonic_ns": 15665017553600
+        "monotonic_ns": 1780944251353,
+        "held_ms": 0
       },
       {
-        "event_id": "bd26a8be19c74767a13c870ae51c1d9f",
-        "event_time": 1796423109165,
-        "ingest_time": 1796423109165,
+        "event_id": "5268a8d65b964e039d0488e0afeef136",
+        "event_time": 1796437205513,
+        "ingest_time": 1796437205513,
         "method": "tools/call/sample_identity",
         "canary": 1,
-        "monotonic_ns": 15665018266600
+        "monotonic_ns": 1780945397704,
+        "held_ms": 0
       },
       {
-        "event_id": "e869c82dfe5a41dfaa8c2a2bd67ea6a9",
-        "event_time": 1796423109302,
-        "ingest_time": 1796423109302,
+        "event_id": "1b3baadee33b420db85d621baf6053aa",
+        "event_time": 1796437205560,
+        "ingest_time": 1796437205560,
         "method": "aws",
         "canary": 1,
-        "monotonic_ns": 15665154632300
+        "monotonic_ns": 1780992648678,
+        "held_ms": 0
       },
       {
-        "event_id": "af394c1e1ac24187a05633f8de206c26",
-        "event_time": 1796423109303,
-        "ingest_time": 1796423109303,
+        "event_id": "7629b2a1797d4f1db02d79c1c9c3d0bc",
+        "event_time": 1796437205564,
+        "ingest_time": 1796437205564,
         "method": "gateway",
         "canary": 1,
-        "monotonic_ns": 15665156263200
+        "monotonic_ns": 1780996318652,
+        "held_ms": 0
+      },
+      {
+        "event_id": "d32952fc51ca42898ce5480bd6b255a6",
+        "event_time": 1796437205572,
+        "ingest_time": 1796437205572,
+        "method": "tools/list",
+        "canary": 0,
+        "monotonic_ns": 1781004318974,
+        "held_ms": 0
+      },
+      {
+        "event_id": "af6336f002a54880be6a0ff0ae3d6d29",
+        "event_time": 1796437205572,
+        "ingest_time": 1796437205572,
+        "method": "tools/list",
+        "canary": 0,
+        "monotonic_ns": 1781005043571,
+        "held_ms": 0
+      },
+      {
+        "event_id": "2c6c723b48744bfeaf6520a9328dbf57",
+        "event_time": 1796437205573,
+        "ingest_time": 1796437205573,
+        "method": "tools/list",
+        "canary": 0,
+        "monotonic_ns": 1781005572317,
+        "held_ms": 0
+      },
+      {
+        "event_id": "a8e226765a6542fa8e39d8e22b8f0aba",
+        "event_time": 1796437205574,
+        "ingest_time": 1796437205574,
+        "method": "tools/list",
+        "canary": 0,
+        "monotonic_ns": 1781006189351,
+        "held_ms": 0
+      },
+      {
+        "event_id": "792eb8b66cf3421fa448bbe091dd8a22",
+        "event_time": 1796437205574,
+        "ingest_time": 1796437205574,
+        "method": "tools/list",
+        "canary": 0,
+        "monotonic_ns": 1781006964161,
+        "held_ms": 0
       }
     ]
   },
   "held": {
-    "list_to_use_ms": 0.7429,
-    "round_trip_ms": 121.3358,
+    "list_to_use_ms": 0.627072,
+    "round_trip_ms": 251.149601,
+    "after_trip_round_trips_ms": [
+      251.15,
+      503.56,
+      1001.14,
+      1005.15,
+      1001.36,
+      253.01,
+      5.59,
+      3.9
+    ],
+    "after_trip_total_ms": 4024.86,
+    "tools_listed_after_trip": 35,
     "events": [
       {
-        "event_id": "d69932404bdb4ff6ba38634f9b2d5960",
-        "event_time": 1796423109833,
-        "ingest_time": 1796423109833,
+        "event_id": "c6df07aed806433e8bf489ed4618d324",
+        "event_time": 1796437206080,
+        "ingest_time": 1796437206080,
         "method": "initialize",
         "canary": 0,
-        "monotonic_ns": 15665685606000
+        "monotonic_ns": 1781512351350,
+        "held_ms": 0
       },
       {
-        "event_id": "5372ec3c2b81465bb116972496ca8127",
-        "event_time": 1796423109833,
-        "ingest_time": 1796423109833,
+        "event_id": "27eff17e76af42f7a85434e46e21b888",
+        "event_time": 1796437206080,
+        "ingest_time": 1796437206080,
         "method": "tools/list",
         "canary": 0,
-        "monotonic_ns": 15665686448000
+        "monotonic_ns": 1781513168553,
+        "held_ms": 0
       },
       {
-        "event_id": "ef5e6102aa894ae9adc5b223dafc7e94",
-        "event_time": 1796423109834,
-        "ingest_time": 1796423109834,
+        "event_id": "89fb6ff62d4c4ac38ce50b0154af0342",
+        "event_time": 1796437206081,
+        "ingest_time": 1796437206081,
         "method": "tools/call/sample_identity",
         "canary": 1,
-        "monotonic_ns": 15665687190900
+        "monotonic_ns": 1781513795625,
+        "held_ms": 250
       },
       {
-        "event_id": "163d600a7f8f482d9dd0b16760dc785c",
-        "event_time": 1796423109958,
-        "ingest_time": 1796423109958,
+        "event_id": "0eb173091f7447ce872a507c4bebbcbd",
+        "event_time": 1796437206336,
+        "ingest_time": 1796437206336,
         "method": "aws",
         "canary": 1,
-        "monotonic_ns": 15665810994200
+        "monotonic_ns": 1781768479136,
+        "held_ms": 500
       },
       {
-        "event_id": "bff464e4723b4b84899ac83536a97cd4",
-        "event_time": 1796423110080,
-        "ingest_time": 1796423110080,
+        "event_id": "27b72d044ea4418198bbcd6efc3d0289",
+        "event_time": 1796437206838,
+        "ingest_time": 1796437206838,
         "method": "gateway",
         "canary": 1,
-        "monotonic_ns": 15665932812900
+        "monotonic_ns": 1782270923366,
+        "held_ms": 1000
+      },
+      {
+        "event_id": "e6ac1842f1d2461ea88a7a1a715f6c76",
+        "event_time": 1796437207840,
+        "ingest_time": 1796437207840,
+        "method": "tools/list",
+        "canary": 0,
+        "monotonic_ns": 1783272490534,
+        "held_ms": 1000
+      },
+      {
+        "event_id": "595cf65e98904ee6b7a468a142556569",
+        "event_time": 1796437208845,
+        "ingest_time": 1796437208845,
+        "method": "tools/list",
+        "canary": 0,
+        "monotonic_ns": 1784277315875,
+        "held_ms": 1000
+      },
+      {
+        "event_id": "8bacebc406564035943deab09e487e52",
+        "event_time": 1796437209848,
+        "ingest_time": 1796437209848,
+        "method": "tools/list",
+        "canary": 0,
+        "monotonic_ns": 1785280327766,
+        "held_ms": 250
+      },
+      {
+        "event_id": "1d68ed08bd4f45e5926b6e50340d9b6a",
+        "event_time": 1796437210104,
+        "ingest_time": 1796437210104,
+        "method": "tools/list",
+        "canary": 0,
+        "monotonic_ns": 1785536254874,
+        "held_ms": 0
+      },
+      {
+        "event_id": "2286dced5b3c477aa6053fa60f9e0d0d",
+        "event_time": 1796437210107,
+        "ingest_time": 1796437210107,
+        "method": "tools/list",
+        "canary": 0,
+        "monotonic_ns": 1785540144539,
+        "held_ms": 0
       }
     ]
   },
-  "observed_added_ms": 120.61580000000001
+  "observed_added_ms": 4007.82,
+  "requests_held": 6,
+  "server_held_ms": 4000
 }

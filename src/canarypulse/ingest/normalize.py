@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from datetime import datetime
 
 from .models import Event
@@ -25,6 +26,16 @@ SENSITIVE = _sensitive_operations()
 def sensitive_for(service, api):
     """1 when the operation is on the versioned high-impact list. Shared by every generator."""
     return int(f"{service.split('.')[0]}.{api}" in SENSITIVE)
+
+
+def network_for(source_ip):
+    """Default network label for a raw trail: the /24 of an IPv4 caller, else the value itself.
+
+    A site with an address plan should replace this with its own office, VPN and runner ranges.
+    """
+    if re.fullmatch(r"\d+\.\d+\.\d+\.\d+", source_ip):
+        return source_ip.rsplit(".", 1)[0] + ".0/24"
+    return source_ip
 
 
 def stage_for(api, read_only=None):
@@ -70,7 +81,9 @@ def normalize(record, ingest_time):
     stage = stage_for(api, record.get("readOnly"))
     args = json.dumps(record.get("requestParameters"), sort_keys=True, separators=(",", ":"))
     resources = record.get("resources") or []
-    names = [r.get("ARN") or r.get("resourceName") or "" for r in resources if isinstance(r, dict)]
+    names = [
+        r.get(k) or "" for k in ("ARN", "resourceName") for r in resources if isinstance(r, dict)
+    ]
     params = record.get("requestParameters") or {}
     if isinstance(params, dict):
         names.extend(
@@ -95,6 +108,7 @@ def normalize(record, ingest_time):
         service=record["eventSource"],
         api=api,
         source_ip=record.get("sourceIPAddress") or "",
+        network=network_for(record.get("sourceIPAddress") or ""),
         user_agent=record.get("userAgent") or "",
         subject_name=" ".join(x for x in [arn, *names] if x),
         stage=stage,

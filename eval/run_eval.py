@@ -15,10 +15,17 @@ from statistics import median
 import duckdb
 
 from canarypulse import ROOT
-from canarypulse.detect.engine import config, store_events
+from canarypulse.detect.engine import config, day_view, store_events
 from canarypulse.ingest.loader import DAY, History
 from eval.attacks.families import MACHINE_PACES, incident
-from eval.benign.archetypes import WORKLOADS, benign_events, environment, warm_history
+from eval.benign.archetypes import (
+    SHARED_KINDS,
+    WORKLOADS,
+    benign_events,
+    credential_for,
+    environment,
+    warm_history,
+)
 from eval.response import response_outcome
 
 START = 1706745600000
@@ -33,14 +40,29 @@ SIGNALS = {
     "sensitive_first_use": "sensitive_hit",
 }
 VOTES = list(SIGNALS.values())[1:]
-# Signals that do not depend on speed. Two of them inside 24 hours page in the day view.
-DAY_VOTES = ["fanout", "pooled", "fingerprint", "model_hit", "sensitive_hit"]
+# Signals that do not depend on speed. In the day view two of these on one credential page.
+# Unfamiliar networks count there only when something else new came from those networks.
+DAY_VOTES = ["fanout", "fingerprint", "model_hit", "sensitive_hit"]
+LINKS = {
+    "fanout": "far_apis>={novel_min}",
+    "sensitive_hit": "far_sensitive>={min_sensitive}",
+    "model_hit": "far_gateway=1",
+    "fingerprint": "fingerprint=1",
+}
 TUNE_SEEDS = list(range(0, 10))
-# Retired held-out sets, never reported: seeds 10-19 were inspected while designing the day
-# view and the network, model and sensitive-operation signals. Seeds 20-29 then showed 7 pages
-# in 4,500 routine automation sessions, which led to the machine-paced-role rule.
-RETIRED_SEEDS = list(range(10, 30))
-HELD_SEEDS = list(range(30, 40))
+# Retired held-out sets, never reported as unseen:
+# - 10-19 were inspected while designing the day view and the network, model and
+#   sensitive-operation signals.
+# - 20-29 showed 7 pages in 4,500 routine automation sessions, which led to the
+#   machine-paced-role rule.
+# - 30-39 were scored with every session on its own credential (518 of 600 incidents found
+#   at 0.68 false pages a day). Shared long-lived keys were then added to the benchmark.
+# - 40-49 were the first shared-key run: 492 of 600 incidents at 1.04 false pages a day, over
+#   the 1.0 gate. Two causes were fixed afterwards. Jobs on shared keys were generated five a
+#   day and then reweighted, which overcounted day-view pages, so they now run at their real
+#   daily count. And thresholds were tuned right up to the gate, so tuning now stops at 0.8.
+RETIRED_SEEDS = list(range(10, 50))
+HELD_SEEDS = list(range(50, 60))
 NETWORKS = json.loads((ROOT / "eval/benign/networks.json").read_text())
 
 
@@ -84,23 +106,28 @@ def cohorts(seed, days, repeats):
             )
 
         for j, job in enumerate(WORKLOADS):
-            for rep in range(repeats):
-                actor = f"s{seed}d{day}w{j}r{rep}"
+            # Jobs on long-lived keys run at their declared daily count, so each key has a
+            # realistic day and a day-view page is counted once, with no reweighting.
+            count = round(job.per_day) if job.role_kind in SHARED_KINDS else repeats
+            for rep in range(count):
+                tag = f"s{seed}d{day}w{j}r{rep}"
                 start = (
                     cutoff
-                    + int((rep + 0.15) * DAY / (repeats + 1))
+                    + int((rep + 0.15) * DAY / (count + 1))
                     + j * 60000
                     + rng.randrange(20000)
                 )
                 role = rng.choice(roles[job.role_kind])
                 if job.name == "new_pipeline":
                     role = replace(role, arn=f"{role.arn}-new-{day}-{rep}")
-                group = list(benign_events(job, role, start, actor, rng))
+                actor = credential_for(seed, role, tag)
+                group = list(benign_events(job, role, start, actor, rng, tag))
                 collect(group, dict(kind="benign", family=job.name, source=job.sensor))
         for k in range(2):
             index = day * 2 + k
             actor = f"s{seed}d{day}i{k}"
-            start = cutoff + (6 + 8 * k) * 3600000 + rng.randrange(50000)
+            # Any time of day, so an intruder on a shared key can overlap its owner's work.
+            start = cutoff + rng.randrange(DAY - 2 * 3600000)
             group, bait, detail = incident(index, seed, start, actor, roles)
             collect(group, dict(kind="incident", family=detail["entry"], incident=actor, **detail))
             if bait:
@@ -120,16 +147,26 @@ def cohorts(seed, days, repeats):
 
 def prepare_snapshots(db, events, cfg, first):
     store_events(db, events)
-    # Duplicate only at polling instants when at least one new event arrived for that actor.
+    # Session view: replay each credential session at every polling instant at which one of its
+    # events arrived, using only what had arrived by then. Sessions are found on the full
+    # stream first so a long-lived key is not replayed in full at every poll.
     db.execute(f"""CREATE OR REPLACE TEMP TABLE observations AS
-        WITH arrivals AS (
-          SELECT *, CASE WHEN sensor='cloudtrail' THEN {cfg["poll_ms"]} ELSE {cfg["owned_poll_ms"]} END AS step
+        WITH ordered AS (
+          SELECT *, lag(event_time) OVER (PARTITION BY actor, role_arn ORDER BY event_time, event_id) AS prior
           FROM events
-        ), ticks AS (SELECT DISTINCT actor, ((ingest_time+step-1)//step)*step AS tick FROM arrivals)
-        SELECT a.* EXCLUDE(actor), a.actor || '@' || t.tick AS actor
-        FROM arrivals a JOIN ticks t ON a.actor=t.actor AND a.ingest_time<=t.tick""")
+        ), arrivals AS (
+          SELECT * EXCLUDE(prior),
+            CASE WHEN sensor='cloudtrail' THEN {cfg["poll_ms"]} ELSE {cfg["owned_poll_ms"]} END AS step,
+            sum(CASE WHEN prior IS NULL OR event_time-prior > {cfg["idle_ms"]} THEN 1 ELSE 0 END)
+              OVER (PARTITION BY actor, role_arn ORDER BY event_time, event_id ROWS UNBOUNDED PRECEDING) AS run
+          FROM ordered
+        ), ticks AS (
+          SELECT DISTINCT actor, role_arn, run, ((ingest_time+step-1)//step)*step AS tick FROM arrivals
+        )
+        SELECT a.* EXCLUDE(actor, step, run), a.actor || '@' || t.run || '@' || t.tick AS actor
+        FROM arrivals a JOIN ticks t
+          ON a.actor=t.actor AND a.role_arn=t.role_arn AND a.run=t.run AND a.ingest_time<=t.tick""")
     template = (ROOT / "detections/sessions.sql").read_text().split(", signals AS (")[0]
-    template = template.replace("FROM events WINDOW", "FROM observations WINDOW")
     # Exclude presentation strings and calculate a rolling rate over the same visible prefix.
     anchor = "SELECT *, CASE WHEN stage IN"
     if anchor not in template:
@@ -142,7 +179,8 @@ def prepare_snapshots(db, events, cfg, first):
       CASE WHEN stage IN""",
     )
     template = template.replace(
-        "string_agg(event_id,',' ORDER BY event_id) AS evidence", "max(rate) AS max_rate"
+        "string_agg(event_id,',' ORDER BY event_id) AS evidence",
+        "max(rate) AS max_rate, max(ingest_time) AS last_arrival",
     )
     # Fit time cutoffs on the same visible prefix without rescanning the raw stream for each trial.
     aggregates = []
@@ -159,50 +197,77 @@ def prepare_snapshots(db, events, cfg, first):
     template = template.replace(
         "max(rate) AS max_rate", ", ".join(["max(rate) AS max_rate", *aggregates])
     )
-    suffix = """ SELECT * EXCLUDE(actor),
-      split_part(actor,'@',1) AS actor, split_part(actor,'@',2)::BIGINT AS tick FROM features"""
-    # The day view reuses the session logic with the idle split widened to 24 hours.
-    for table, text in [
-        ("features_all", template),
-        ("features_day", template.replace("{idle_ms}", "{day_ms}")),
-    ]:
-        db.execute(
-            (f"CREATE TABLE {table} AS " if first else f"INSERT INTO {table} ")
-            + text.format_map(cfg)
-            + suffix
-        )
+    session = template.replace("FROM events WINDOW", "FROM observations WINDOW").format_map(cfg)
+    db.execute(
+        ("CREATE TABLE features_all AS " if first else "INSERT INTO features_all ")
+        + session
+        + """ SELECT * EXCLUDE(actor), split_part(actor,'@',1) AS actor,
+          split_part(actor,'@',3)::BIGINT AS tick FROM features"""
+    )
+    # Day view: each credential's calendar day so far, re-judged at every hour in which one of
+    # its events arrived. This is a search over "today" that runs once an hour.
+    db.execute(f"""CREATE OR REPLACE TEMP TABLE day_observations AS
+        WITH arrivals AS (
+          SELECT *, event_time // {DAY} AS bucket,
+            ((ingest_time + {HOUR} - 1) // {HOUR}) * {HOUR} AS tick
+          FROM events
+        ), ticks AS (SELECT DISTINCT actor, role_arn, bucket, tick FROM arrivals)
+        SELECT a.* EXCLUDE(actor, bucket, tick), a.actor || '@' || t.bucket || '@' || t.tick AS actor
+        FROM arrivals a JOIN ticks t
+          ON a.actor=t.actor AND a.role_arn=t.role_arn AND a.bucket=t.bucket AND a.ingest_time<=t.tick""")
+    day = day_view(template, "sql").replace("FROM events WINDOW", "FROM day_observations WINDOW")
+    db.execute(
+        ("CREATE TABLE features_day AS " if first else "INSERT INTO features_day ")
+        + day.format_map(cfg)
+        + """ SELECT * EXCLUDE(actor), split_part(actor,'@',1) AS actor, sid AS day,
+          split_part(actor,'@',3)::BIGINT AS tick FROM features"""
+    )
 
 
 def truth_sessions(records, idle_ms):
+    """Ground truth per credential session, the unit an alert is raised on.
+
+    Events from every job and incident on one credential are merged in time order and split
+    on the idle gap. A session is an incident session when it holds any incident event, even
+    if most of it is the owner's own work.
+    """
+    by_actor = defaultdict(list)
+    for index, record in enumerate(records):
+        for moment in record["times"]:
+            by_actor[record["actor"]].append((moment, index))
     sessions = []
-    for record in records:
-        times = record["times"]
-        boundaries = (
-            [0]
-            + [i for i in range(1, len(times)) if times[i] - times[i - 1] > idle_ms]
-            + [len(times)]
-        )
-        for begin, end in zip(boundaries, boundaries[1:]):
-            group = times[begin:end]
-            measured = {}
-            if "observed_context" in record:
-                context = record["observed_context"][begin:end]
-                measured = {
-                    "observed_networks": len({n for n, _ in context if n}),
-                    "observed_baseline_overlap": sum(familiar for _, familiar in context)
-                    / len(context),
-                }
+    for actor, points in by_actor.items():
+        points.sort()
+        begin = 0
+        for i in range(1, len(points) + 1):
+            if i < len(points) and points[i][0] - points[i - 1][0] <= idle_ms:
+                continue
+            chunk, begin = points[begin:i], i
+            members = [records[ix] for ix in dict.fromkeys(ix for _, ix in chunk)]
+            attacks = [r for r in members if r["kind"] == "incident"]
+            lead = attacks[0] if attacks else members[0]
             sessions.append(
                 {
-                    **{k: v for k, v in record.items() if k != "observed_context"},
-                    **measured,
-                    "start": group[0],
-                    "end": group[-1],
-                    "times": group,
-                    "session_key": (record["actor"], group[0]),
+                    **{k: v for k, v in lead.items() if k not in ("observed_context", "times")},
+                    "kind": "incident" if attacks else "benign",
+                    "incident_ids": [r.get("incident", r["actor"]) for r in attacks],
+                    # First moment the intruder acted in this session. Only the scorer uses it.
+                    "attack_start": min(
+                        (m for m, ix in chunk if records[ix]["kind"] == "incident"), default=None
+                    ),
+                    "shared_with_owner": bool(attacks) and len(attacks) < len(members),
+                    "start": chunk[0][0],
+                    "end": chunk[-1][0],
+                    "times": [moment for moment, _ in chunk],
+                    "session_key": (actor, chunk[0][0]),
                 }
             )
     return sessions
+
+
+HOUR = 3600000
+TRUTH = {}
+ATTACK = {}
 
 
 def attach_truth(db, truth):
@@ -220,15 +285,25 @@ def attach_truth(db, truth):
                    FROM read_json(?,format='newline_delimited',columns={actor:'VARCHAR',start:'BIGINT','end':'BIGINT',seed:'INTEGER'})""",
             [str(path)],
         )
-    for source, scored in [("features_all", "scored_features"), ("features_day", "scored_day")]:
-        db.execute(f"""CREATE TABLE {scored} AS
-            SELECT f.*,t.start_ms,t.seed FROM {source} f JOIN truth_windows t
-            ON f.actor=t.actor AND f.first_event BETWEEN t.start_ms AND t.end_ms""")
-        counts = db.execute(
-            f"SELECT (SELECT count(*) FROM {source}),(SELECT count(*) FROM {scored})"
-        ).fetchone()
-        if counts[0] != counts[1]:
-            raise ValueError("A visible session failed unique ground-truth attribution")
+    db.execute("""CREATE TABLE scored_features AS
+        SELECT f.*,t.start_ms,t.seed FROM features_all f JOIN truth_windows t
+        ON f.actor=t.actor AND f.first_event BETWEEN t.start_ms AND t.end_ms""")
+    counts = db.execute(
+        "SELECT (SELECT count(*) FROM features_all),(SELECT count(*) FROM scored_features)"
+    ).fetchone()
+    if counts[0] != counts[1]:
+        raise ValueError("A visible session failed unique ground-truth attribution")
+    db.execute("""CREATE TABLE scored_day AS
+        SELECT f.*, s.seed FROM features_day f
+        JOIN (SELECT DISTINCT actor, seed FROM truth_windows) s ON f.actor=s.actor""")
+    TRUTH.clear()
+    ATTACK.clear()
+    for row in sorted(truth, key=lambda r: r["start"]):
+        TRUTH.setdefault(row["actor"], []).append(
+            (row["start"], row["end"], row["session_key"], row["attack_start"])
+        )
+        if row["attack_start"] is not None:
+            ATTACK[row["session_key"]] = row["attack_start"]
 
 
 def earliest(*ticks):
@@ -237,8 +312,7 @@ def earliest(*ticks):
 
 
 def score(db, cfg, seeds, all_rules=True):
-    """First poll at which each rule fires, per truth session. Day-view hits are credited to
-    the session that holds the first event of the 24-hour window."""
+    """First poll at which each rule fires, per truth session."""
     chosen = ",".join(str(seed) for seed in seeds)
 
     def signals(table):
@@ -276,20 +350,58 @@ def score(db, cfg, seeds, all_rules=True):
             (row[0], row[1]): dict(zip(expressions, row[2:])) for row in db.execute(sql).fetchall()
         }
 
+    def day_votes(drop=None):
+        fields = [v for v in DAY_VOTES if v != drop]
+        if drop == "pooled":
+            return votes(fields)
+        link = " OR ".join(e.format_map(cfg) for v, e in LINKS.items() if v != drop)
+        return f"({votes(fields)} OR (pooled=1 AND ({link})))"
+
+    def day_page(drop=None):
+        return f"({day_votes(drop)} AND warm=1 AND change_all=0)"
+
     session = {"session_only": page(VOTES), "naive": f"max_rate>={cfg['rate_count']}"}
-    day = {"day_only": page(DAY_VOTES, trip=False)}
+    day = {"day_only": day_page()}
     if all_rules:
         session.update(SIGNALS)
         session["any_session"] = "trip=1 OR " + votes(VOTES)
-        day["any_day"] = votes(DAY_VOTES)
+        day["any_day"] = day_votes()
         session["naive_reference"] = f"max_rate>={cfg['reference_rate_count']}"
         for signal, field in SIGNALS.items():
             session["s_without_" + signal] = page(
                 [v for v in VOTES if v != field], trip=field != "trip"
             )
-            day["d_without_" + signal] = page([v for v in DAY_VOTES if v != field], trip=False)
+            day["d_without_" + signal] = day_page(field)
     by_session = first_hits("scored_features", session)
-    by_day = first_hits("scored_day", day)
+    # A page that was already up before the intruder's first action did not find the intruder.
+    for key, began in ATTACK.items():
+        row = by_session.get(key)
+        for name in row or ():
+            if row[name] is not None and row[name] <= began:
+                row[name] = None
+    # Day view, per credential and calendar day: the first hourly run at which the rule holds.
+    # If the intruder had already acted by then, the page is credited to the intruder's
+    # sessions that had started. Otherwise it is a false page on the day's first normal session.
+    cols = ", ".join(f'min(tick) FILTER (WHERE {expr}) AS "{name}"' for name, expr in day.items())
+    sql = (
+        "WITH signals AS ("
+        + signals("scored_day")
+        + " SELECT actor,day,"
+        + cols
+        + " FROM signals GROUP BY actor,day"
+    )
+    by_day = defaultdict(dict)
+    for actor, bucket, *ticks in db.execute(sql).fetchall():
+        lo, hi = bucket * DAY, (bucket + 1) * DAY
+        touching = [t for t in TRUTH.get(actor, ()) if t[0] < hi and t[1] >= lo]
+        attacks = [t for t in touching if t[3] is not None]
+        normal = [t for t in touching if t[3] is None][:1]
+        for name, tick in zip(day, ticks):
+            if tick is None:
+                continue
+            found = [t for t in attacks if t[3] < tick]
+            for _, _, key, _ in found or normal:
+                by_day[key][name] = earliest(by_day[key].get(name), tick)
     result = {}
     for key, row in by_session.items():
         wide = by_day.get(key, {})
@@ -319,8 +431,8 @@ def fit(db, cfg, train, seeds):
         scores = score(db, cfg | params, seeds, all_rules=False)
         incidents = defaultdict(bool)
         for r in train:
-            if r["kind"] == "incident":
-                incidents[r["incident"]] |= scores[r["session_key"]][rule] is not None
+            for incident_id in r["incident_ids"]:
+                incidents[incident_id] |= scores[r["session_key"]][rule] is not None
         rate, fired, _ = daily_false_alerts(
             [r for r in train if r["kind"] == "benign"], scores, rule
         )
@@ -335,21 +447,30 @@ def fit(db, cfg, train, seeds):
 
     def rank(row):
         # Predeclared order: no pages on routine automation, then the false-page budget,
-        # then incident recall, then fewer false pages.
+        # then incident recall, then fewer false pages. The tuning budget sits below the
+        # gate so ordinary differences between accounts do not push unseen accounts over it.
+        inside = row["rate"] <= cfg["tuning_false_alerts_per_day"]
         return (
             row["protected_pages"] == 0,
-            row["rate"] <= cfg["gate_false_alerts_per_day"],
-            row["recall"],
+            inside,
+            # Over budget, the only goal is to get back under it.
+            row["recall"] if inside else -row["rate"],
             -row["rate"],
         )
 
-    for key, values in grid.items():
-        tested = [trial(selected | {key: value}, "combined") for value in values]
-        trials.extend(tested)
-        selected[key] = max(tested, key=rank)["thresholds"][key]
+    # Two passes: the first gets under the budget, the second wins back detection inside it.
+    for _ in range(2):
+        for key, values in grid.items():
+            tested = [trial(selected | {key: value}, "combined") for value in values]
+            trials.extend(tested)
+            selected[key] = max(tested, key=rank)["thresholds"][key]
     rates = [trial({"rate_count": value}, "naive") for value in cfg["rate_candidates"]]
     trials.extend(rates)
-    selected["rate_count"] = max(rates, key=rank)["thresholds"]["rate_count"]
+    # The plain rate rule cannot get under the budget at any setting, so it is compared at the
+    # setting that catches the most attacks.
+    budget = cfg["tuning_false_alerts_per_day"]
+    best = max(rates, key=lambda row: (row["rate"] <= budget, row["recall"], -row["rate"]))
+    selected["rate_count"] = best["thresholds"]["rate_count"]
     return selected, trials
 
 
@@ -462,7 +583,8 @@ def run(out, quick=False, scale=None):
         if r["kind"] != "incident":
             continue
         ticks = scores[r["session_key"]]
-        incident_ticks[r["incident"]].append(ticks)
+        for incident_id in r["incident_ids"]:
+            incident_ticks[incident_id].append(ticks)
         sessions.append(
             {
                 **{k: v for k, v in r.items() if k not in ("times", "session_key")},
@@ -487,6 +609,7 @@ def run(out, quick=False, scale=None):
                 **{k: v for k, v in r.items() if k not in ("times", "observed_context")},
                 "actions": len(r["times"]),
                 "sessions": len(rows),
+                "shared_key": r["entry"] in ("developer", "gateway"),
                 "observed_networks": len({n for n, _ in context if n}),
                 "observed_baseline_overlap": sum(f for _, f in context) / len(context),
                 "detected": ticks,
@@ -518,6 +641,15 @@ def run(out, quick=False, scale=None):
             for value in sorted({r[field] for r in rows}, key=str)
         }
 
+    def time_to_page(rows):
+        """Seconds from the intruder's first action to the first page, for found incidents."""
+        values = sorted(r["delay_seconds"] for r in rows if r["delay_seconds"] is not None)
+        if not values:
+            return dict(n=0, median=None, p90=None)
+        return dict(
+            n=len(values), median=median(values), p90=values[math.ceil(0.9 * len(values)) - 1]
+        )
+
     hidden = [r for r in incidents if not r["label"] and not r["bait_touched"]]
     by_incident = dict(
         all={rule: share(incidents, rule) for rule in rules},
@@ -528,6 +660,12 @@ def run(out, quick=False, scale=None):
         by_entry=split_by("entry"),
         by_adaptive=split_by("adaptive"),
         by_inside=split_by("inside"),
+        by_shared=split_by("shared_key"),
+        time_to_page=dict(
+            machine_pace=time_to_page(machine),
+            medium_pace=time_to_page(medium),
+            slow_pace=time_to_page(slow),
+        ),
         no_label_no_bait=share(hidden, "combined") if hidden else None,
         machine_no_label_no_bait=share(
             [r for r in hidden if r["pace"] in MACHINE_PACES], "combined"

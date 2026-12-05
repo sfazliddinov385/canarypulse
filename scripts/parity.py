@@ -14,8 +14,21 @@ import urllib.request
 import uuid
 from pathlib import Path
 
+import duckdb
+
 from canarypulse import ROOT
-from canarypulse.detect.engine import cases, detector_names, expand, sql_fixture
+from canarypulse.detect.engine import (
+    cases,
+    detector_names,
+    expand,
+    query_rows,
+    sql_fixture,
+    store_events,
+)
+from canarypulse.ingest.loader import write_lookups
+from eval.datasets.raw_fixture import INVENTORY, reference
+
+LOOKUP_DIR = "/opt/splunk/etc/apps/search/lookups"
 
 
 class Lab:
@@ -125,11 +138,14 @@ with urllib.request.urlopen(req,context=ssl._create_unverified_context(),timeout
 
     def index(self, detector):
         events, _ = cases(detector)
+        return self.index_lines([e.model_dump_json() for e in events], detector)
+
+    def index_lines(self, lines, label):
         token = uuid.uuid4().hex
         remote = f"/tmp/canarypulse-{token}.json"
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "fixture.json"
-            path.write_text("".join(e.model_dump_json() + "\n" for e in events), encoding="utf-8")
+            path.write_text("".join(line + "\n" for line in lines), encoding="utf-8")
             self.compose("cp", str(path), "splunk:" + remote)
         self.compose(
             "exec",
@@ -151,10 +167,42 @@ with urllib.request.urlopen(req,context=ssl._create_unverified_context(),timeout
         query = f'index=main source="{remote}"'
         for _ in range(50):
             count = self.search(query + " | stats count")
-            if count and int(count[0]["count"]) == len(events):
+            if count and int(count[0]["count"]) == len(lines):
                 return query
             time.sleep(1)
-        raise TimeoutError(f"Fixture indexing incomplete: {detector}")
+        raise TimeoutError(f"Fixture indexing incomplete: {label}")
+
+    def check_raw(self, negative_control):
+        """Raw CloudTrail records and lookup files in Splunk against the Python importer."""
+        records, events, history, as_of = reference()
+        with tempfile.TemporaryDirectory() as tmp:
+            self.compose("exec", "-T", "-u", "splunk", "splunk", "mkdir", "-p", LOOKUP_DIR)
+            for name in write_lookups(Path(tmp), history, as_of, INVENTORY):
+                self.compose("cp", str(Path(tmp) / name), f"splunk:{LOOKUP_DIR}/{name}")
+        base = self.index_lines([json.dumps(r) for r in records], "raw CloudTrail")
+        out = {}
+        with duckdb.connect() as db:
+            store_events(db, events)
+            for name in detector_names():
+                expected = query_rows(db, name)
+                if not expected and name != "unfamiliar_model_use":
+                    raise AssertionError(f"Raw fixture has no positive case for {name}")
+                search = base + " " + expand(name, "spl", "cloudtrail")
+                actual = sorted((r["actor"], r["evidence"]) for r in self.search(search))
+                if actual != expected:
+                    raise AssertionError(
+                        f"Raw CloudTrail SPL differs from the importer for {name}:\n"
+                        f"  expected {expected}\n  actual   {actual}"
+                    )
+                if negative_control and expected:
+                    mutated = sorted(
+                        (r["actor"], r["evidence"]) for r in self.search(search + " | where 1=0")
+                    )
+                    if mutated == expected:
+                        raise AssertionError("mutated raw SPL unexpectedly passed")
+                print(f"raw cloudtrail / {name}: {len(actual)} matched rows", flush=True)
+                out[name] = actual
+        return {"rows": out, "negative_control_rejected": negative_control}
 
     def check(self, name, negative_control):
         expected = sql_fixture(name)
@@ -188,6 +236,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--detector", action="append", choices=detector_names())
     parser.add_argument("--negative-control", action="store_true")
+    parser.add_argument(
+        "--raw", action="store_true", help="Also check the searches that read raw CloudTrail"
+    )
     parser.add_argument("--out", type=Path)
     parser.add_argument("--reuse", help="Reuse a project you started; set SPLUNK_PASSWORD")
     args = parser.parse_args()
@@ -201,11 +252,16 @@ def main():
             name: lab.check(name, args.negative_control)
             for name in args.detector or detector_names()
         }
+        raw = lab.check_raw(args.negative_control) if args.raw else None
         if args.out:
             info = json.loads(lab.request("/services/server/info?output_mode=json"))
             args.out.write_text(
                 json.dumps(
-                    {"splunk_version": info["entry"][0]["content"]["version"], "checks": checks},
+                    {
+                        "splunk_version": info["entry"][0]["content"]["version"],
+                        "checks": checks,
+                        **({"cloudtrail_raw": raw} if raw else {}),
+                    },
                     indent=2,
                 )
                 + "\n",

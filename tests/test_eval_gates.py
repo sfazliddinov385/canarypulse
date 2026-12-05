@@ -97,7 +97,7 @@ def test_day_view_finds_a_slow_incident_the_session_view_misses():
         attach_truth(db, truth)
         scores = score(db, cfg, [0])
     assert all(row["session_only"] is None for row in scores.values())
-    assert any(row["combined"] is not None for row in scores.values())
+    assert all(row["combined"] is not None for row in scores.values())
 
 
 def test_held_out_accounts_are_separate_and_fresh():

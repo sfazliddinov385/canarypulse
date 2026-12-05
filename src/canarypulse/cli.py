@@ -15,7 +15,7 @@ from .deception.decoy_server import serving
 from .deception.scripted_client import measured_demo
 from .detect.engine import cases, detector_names, expand
 from .graph.lineage import load_graph, scenario
-from .ingest.loader import History, import_trace
+from .ingest.loader import DAY, History, import_trace, review, write_lookups
 from .ingest.models import Event
 from .report.packet import packet, write_packet
 
@@ -43,6 +43,8 @@ def sensor_demo():
     return events, {
         "list_to_use_ms": metrics["held"]["list_to_use_ms"],
         "added_delay_ms": metrics["observed_added_ms"],
+        "requests_held": metrics["requests_held"],
+        "hold_budget_ms": metrics["settings"]["budget_ms"],
     }
 
 
@@ -102,12 +104,27 @@ def main(argv=None):
     p = subs.add_parser("query", help="Render a runnable query over normalized records")
     p.add_argument("detector", choices=detector_names())
     p.add_argument("language", choices=["sql", "spl"])
+    p.add_argument(
+        "--source",
+        choices=["normalized", "cloudtrail"],
+        default="normalized",
+        help="cloudtrail: SPL that reads raw CloudTrail events and the baseline lookups",
+    )
+    p = subs.add_parser(
+        "baseline", help="Write role-history and inventory lookup files for the raw SPL"
+    )
+    p.add_argument("history", type=Path, help="CloudTrail JSON for the last 30 days")
+    p.add_argument("--inventory", type=Path, help="JSON arrays: canary_ids, change_roles")
+    p.add_argument("--as-of", type=int, help="Unix milliseconds; default is the next UTC midnight")
+    p.add_argument("--out", type=Path, default=Path("lookups"))
     p = subs.add_parser("policy", help="Evaluate a trusted dry-run policy input")
     p.add_argument("path", type=Path)
     p = subs.add_parser(
         "serve", help="Start a temporary local sensor and print endpoint-pinned bait settings"
     )
-    p.add_argument("--delay", type=float, default=0.12)
+    p.add_argument("--delay", type=float, default=0.25, help="First hold in seconds")
+    p.add_argument("--cap", type=float, default=2.0, help="Longest single hold in seconds")
+    p.add_argument("--budget", type=float, default=30.0, help="Total hold per source in seconds")
     p.add_argument(
         "--bait-file", type=Path, help="Write endpoint-pinned settings to a new .env file"
     )
@@ -143,32 +160,28 @@ def main(argv=None):
             ]
             if a.as_of is not None:
                 events = [e for e in events if e.ingest_time <= a.as_of]
-        if a.history and events:
-            hist = History()
-            cutoff = min(e.event_time for e in events)
-            for e in import_trace(a.history):
-                if e.ingest_time < cutoff:
-                    hist.observe(e)
-            for e in events:
-                hist.enrich(e, cutoff)
-        allowlist = json.loads((ROOT / "detections/allowlist.json").read_text())
-        overrides = inventory.get("allowlist", {})
-        roles = set(
-            allowlist["role_arns"]
-            + overrides.get("role_arns", [])
-            + inventory.get("change_roles", [])
-        )
-        agents = set(allowlist["user_agents"] + overrides.get("user_agents", []))
-        for e in events:
-            if e.role_arn in roles or e.user_agent in agents:
-                e.change_window = 1
+        review(events, import_trace(a.history) if a.history else (), inventory)
         result = packet(events)
         if a.out:
             write_packet(result, a.out)
         dump(result)
     elif a.command == "query":
-        q = expand(a.detector, a.language)
-        print(("index=main sourcetype=_json " if a.language == "spl" else "") + q)
+        if a.source == "cloudtrail" and a.language != "spl":
+            parser.error("Raw CloudTrail searches are SPL only; use `detect` for files")
+        q = expand(a.detector, a.language, a.source)
+        scope = {
+            "normalized": "index=main sourcetype=_json ",
+            "cloudtrail": "index=<your index> sourcetype=aws:cloudtrail ",
+        }
+        print((scope[a.source] if a.language == "spl" else "") + q)
+    elif a.command == "baseline":
+        inventory = json.loads(a.inventory.read_text()) if a.inventory else {}
+        hist, latest = History(), 0
+        for e in import_trace(a.history):
+            hist.observe(e)
+            latest = max(latest, e.event_time)
+        as_of = a.as_of if a.as_of is not None else (latest // DAY + 1) * DAY
+        dump({"as_of": as_of, "written": write_lookups(a.out, hist, as_of, inventory)})
     elif a.command == "policy":
         dump(decide(json.loads(a.path.read_text())))
     elif a.command == "verify":
@@ -179,7 +192,7 @@ def main(argv=None):
         a.events.parent.mkdir(parents=True, exist_ok=True)
         with (
             a.events.open("a", encoding="utf-8") as journal,
-            serving(a.delay, journal) as (sensor, url),
+            serving(a.delay, journal, a.cap, a.budget) as (sensor, url),
         ):
             print("Loopback sensor listening at", url, flush=True)
             print("Normalized event journal:", a.events.resolve(), flush=True)

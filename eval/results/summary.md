@@ -2,58 +2,60 @@
 
 Recall counts injected incidents, each once. False pages per day apply the declared daily session mix in eval/benign/archetypes.py to each job type's measured page rate.
 
-| Rule | Machine-pace incidents found (95% Wilson interval) | All incidents found | False pages/day | CloudTrail median | Gateway median | Decoy median |
-| --- | --- | --- | ---: | ---: | ---: | ---: |
-| Combined | 206/238 (86.6%, 81.6%–90.3%) | 518/600 (86.3%, 83.4%–88.9%) | 0.68 | 412 s | 1 s | 0 s |
-| Rate only (tuned) | 181/238 (76.1%, 70.2%–81.0%) | 181/600 (30.2%, 26.6%–34.0%) | 85.19 | 341 s | 29 s | — |
-| Rate only (55/min reference) | 11/238 (4.6%, 2.6%–8.1%) | 11/600 (1.8%, 1.0%–3.3%) | 60.03 | 470 s | 46 s | — |
+| Rule | Machine-pace incidents found (95% Wilson interval) | Slow incidents found | All incidents found | False pages/day |
+| --- | --- | --- | --- | ---: |
+| Combined | 210/240 (87.5%, 82.7%–91.1%) | 206/241 (85.5%, 80.5%–89.4%) | 522/600 (87.0%, 84.1%–89.5%) | 0.64 |
+| Rate only (tuned) | 190/240 (79.2%, 73.6%–83.8%) | 26/241 (10.8%, 7.5%–15.3%) | 222/600 (37.0%, 33.2%–40.9%) | 85.23 |
+| Rate only (55/min reference) | 13/240 (5.4%, 3.2%–9.0%) | 3/241 (1.2%, 0.4%–3.6%) | 16/600 (2.7%, 1.6%–4.3%) | 59.34 |
 
 ## Recall by pace
 
 | Gap between actions | Incidents found |
 | --- | --- |
-| MadPot profile | 54/60 (90.0%, 79.9%–95.3%) |
-| 0.1 s | 52/59 (88.1%, 77.5%–94.1%) |
-| 0.5 s | 54/60 (90.0%, 79.9%–95.3%) |
-| 2 s | 46/59 (78.0%, 65.9%–86.6%) |
-| 5 s | 54/60 (90.0%, 79.9%–95.3%) |
-| 15 s | 54/60 (90.0%, 79.9%–95.3%) |
+| MadPot profile | 58/60 (96.7%, 88.6%–99.1%) |
+| 0.1 s | 53/60 (88.3%, 77.8%–94.2%) |
+| 0.5 s | 52/61 (85.2%, 74.3%–92.0%) |
+| 2 s | 47/59 (79.7%, 67.7%–88.0%) |
+| 5 s | 55/60 (91.7%, 81.9%–96.4%) |
+| 15 s | 51/59 (86.4%, 75.5%–93.0%) |
 | 60 s | 49/60 (81.7%, 70.1%–89.4%) |
-| 180 s | 53/61 (86.9%, 76.2%–93.2%) |
-| 600 s | 48/60 (80.0%, 68.2%–88.2%) |
-| 3600 s | 54/61 (88.5%, 78.2%–94.3%) |
+| 180 s | 54/60 (90.0%, 79.9%–95.3%) |
+| 600 s | 52/60 (86.7%, 75.8%–93.1%) |
+| 3600 s | 51/61 (83.6%, 72.4%–90.8%) |
 
 ## Recall by entry and by visible giveaways
 
 | Slice | Incidents found |
 | --- | --- |
-| Entry: ci_role | 176/200 (88.0%, 82.8%–91.8%) |
-| Entry: developer | 181/200 (90.5%, 85.6%–93.8%) |
-| Entry: gateway | 161/200 (80.5%, 74.5%–85.4%) |
-| No self-label and no bait touched | 278/343 (81.0%, 76.6%–84.8%) |
-| Machine pace, no self-label, no bait touched | 113/141 (80.1%, 72.8%–85.9%) |
-| Retries after a denial: False | 65/79 (82.3%, 72.4%–89.1%) |
-| Retries after a denial: True | 453/521 (86.9%, 83.8%–89.6%) |
-| Runs from inside the victim's own network: False | 391/433 (90.3%, 87.1%–92.7%) |
-| Runs from inside the victim's own network: True | 127/167 (76.0%, 69.0%–81.9%) |
-| Medium pace (5 to 15 s) | 108/120 (90.0%, 83.3%–94.2%) |
-| Slow pace (60 s or more) | 204/242 (84.3%, 79.2%–88.3%) |
+| Entry: ci_role | 179/200 (89.5%, 84.5%–93.0%) |
+| Entry: developer | 185/200 (92.5%, 88.0%–95.4%) |
+| Entry: gateway | 158/200 (79.0%, 72.8%–84.1%) |
+| No self-label and no bait touched | 298/362 (82.3%, 78.1%–85.9%) |
+| Machine pace, no self-label, no bait touched | 120/146 (82.2%, 75.2%–87.5%) |
+| Retries after a denial: False | 82/98 (83.7%, 75.1%–89.7%) |
+| Retries after a denial: True | 440/502 (87.6%, 84.5%–90.2%) |
+| Runs from inside the victim's own network: False | 396/442 (89.6%, 86.4%–92.1%) |
+| Runs from inside the victim's own network: True | 126/158 (79.7%, 72.8%–85.3%) |
+| Stolen key is a long-lived key its owner also uses: False | 179/200 (89.5%, 84.5%–93.0%) |
+| Stolen key is a long-lived key its owner also uses: True | 343/400 (85.8%, 82.0%–88.8%) |
+| Medium pace (5 to 15 s) | 106/119 (89.1%, 82.2%–93.5%) |
+| Slow pace (60 s or more) | 206/241 (85.5%, 80.5%–89.4%) |
 
-209 of 600 incidents carried a self-label and 74 touched registered bait.
+195 of 600 incidents carried a self-label and 71 touched registered bait.
 
 ## Removing one signal
 
 | Removed signal | Incidents found | Lost |
 | --- | ---: | ---: |
-| canary_tripwire | 505 | 13 |
-| novel_service_fanout | 477 | 41 |
-| error_pivot_cadence | 512 | 6 |
-| machine_cadence_session | 510 | 8 |
-| pooled_key_egress_abuse | 382 | 136 |
-| self_label_fingerprint | 500 | 18 |
-| unfamiliar_model_use | 408 | 110 |
-| sensitive_first_use | 455 | 63 |
-| the 24-hour view | 449 | 69 |
+| canary_tripwire | 510 | 12 |
+| novel_service_fanout | 462 | 60 |
+| error_pivot_cadence | 517 | 5 |
+| machine_cadence_session | 521 | 1 |
+| pooled_key_egress_abuse | 395 | 127 |
+| self_label_fingerprint | 507 | 15 |
+| unfamiliar_model_use | 421 | 101 |
+| sensitive_first_use | 451 | 71 |
+| the daily view | 455 | 67 |
 
 ## Legitimate jobs that paged
 
@@ -62,43 +64,53 @@ Recall counts injected incidents, each once. False pages per day apply the decla
 | terraform | 8 | 0/1500 | 0/1500 | 1500/1500 |
 | ci_oidc | 30 | 0/1500 | 0/1500 | 1500/1500 |
 | controller | 24 | 0/1500 | 0/1500 | 1500/1500 |
-| posture_scanner | 1 | 7/1500 | 0/1500 | 1500/1500 |
+| posture_scanner | 1 | 3/1500 | 0/1500 | 1500/1500 |
 | new_pipeline | 0.2 | 0/1500 | 0/1500 | 1500/1500 |
-| terraform_new_module | 0.5 | 9/1500 | 50/1500 | 1500/1500 |
-| debug_permissions | 3 | 280/1514 | 0/1514 | 41/1514 |
+| terraform_new_module | 0.5 | 12/1500 | 44/1500 | 1500/1500 |
+| debug_permissions | 3 | 108/817 | 0/817 | 28/817 |
 | sdk_retry | 1 | 0/1500 | 0/1500 | 1500/1500 |
-| incident_responder | 0.1 | 106/1501 | 0/1501 | 260/1501 |
-| region_failover | 0.05 | 2/1500 | 0/1500 | 1500/1500 |
-| developer | 20 | 0/1575 | 0/1575 | 13/1575 |
-| gateway_tenant | 20 | 2/1500 | 0/1500 | 1491/1500 |
-| feature_rollout | 0.3 | 402/1500 | 0/1500 | 1500/1500 |
+| incident_responder | 0.1 | 89/1500 | 0/1500 | 272/1500 |
+| region_failover | 0.05 | 3/1500 | 0/1500 | 1500/1500 |
+| developer | 20 | 27/6125 | 0/6125 | 56/6125 |
+| gateway_tenant | 20 | 18/5935 | 0/5935 | 5899/5935 |
+| feature_rollout | 0.3 | 397/1500 | 0/1500 | 1500/1500 |
 
 ## Individual detectors
 
 | Detector | Incidents with the signal | False signals/day |
 | --- | --- | ---: |
-| canary_tripwire | 74/600 (12.3%, 9.9%–15.2%) | 0.00 |
-| novel_service_fanout | 238/600 (39.7%, 35.8%–43.6%) | 0.12 |
-| error_pivot_cadence | 138/600 (23.0%, 19.8%–26.5%) | 1.05 |
-| machine_cadence_session | 63/600 (10.5%, 8.3%–13.2%) | 0.36 |
-| pooled_key_egress_abuse | 309/600 (51.5%, 47.5%–55.5%) | 1.60 |
-| self_label_fingerprint | 131/600 (21.8%, 18.7%–25.3%) | 0.02 |
-| unfamiliar_model_use | 163/600 (27.2%, 23.8%–30.9%) | 2.57 |
-| sensitive_first_use | 342/600 (57.0%, 53.0%–60.9%) | 1.93 |
+| canary_tripwire | 71/600 (11.8%, 9.5%–14.7%) | 0.00 |
+| novel_service_fanout | 257/600 (42.8%, 38.9%–46.8%) | 0.16 |
+| error_pivot_cadence | 100/600 (16.7%, 13.9%–19.9%) | 0.65 |
+| machine_cadence_session | 64/600 (10.7%, 8.4%–13.4%) | 0.45 |
+| pooled_key_egress_abuse | 339/600 (56.5%, 52.5%–60.4%) | 1.26 |
+| self_label_fingerprint | 142/600 (23.7%, 20.4%–27.2%) | 0.02 |
+| unfamiliar_model_use | 165/600 (27.5%, 24.1%–31.2%) | 2.32 |
+| sensitive_first_use | 354/600 (59.0%, 55.0%–62.9%) | 1.82 |
 
 A single signal is a hunting lead. Only a registered canary or two agreeing signals page.
 
 ## Detection and response
 
+Time from the intruder's first action to the first page, for incidents that were found. The daily view is re-run once an hour.
+
+| Pace | Incidents found | Median | 90th percentile |
+| --- | ---: | ---: | ---: |
+| machine pace | 210 | 4 min | 6 min |
+| medium pace | 106 | 5 min | 10 min |
+| slow pace | 206 | 49 min | 512 min |
+
+Per sensor and per credential session:
+
 | Sensor | Detected sessions | Median detection | P95 detection |
 | --- | ---: | ---: | ---: |
-| cloudtrail | 455 | 412.0 s | 26021.0 s |
-| decoy | 74 | 0.4995 s | 0.936 s |
-| gateway | 243 | 0.993 s | 3654.186 s |
+| cloudtrail | 1645 | 5597.0 s | 32174.0 s |
+| decoy | 71 | 0.398 s | 0.887 s |
+| gateway | 540 | 9.3225 s | 22109.535 s |
 
 | Incident outcome | Incidents | Median actions before containment or censoring |
 | --- | ---: | ---: |
-| modeled_owner_approval | 518 | 31 |
-| undetected | 82 | 54 |
+| modeled_owner_approval | 522 | 31 |
+| undetected | 78 | 50.5 |
 
 An undetected incident is censored at its last observed action. Owner review and propagation use declared simulation times.

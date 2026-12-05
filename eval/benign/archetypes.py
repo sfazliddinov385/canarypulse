@@ -88,6 +88,19 @@ NETS.update({f"isp-{i}": f"198.18.0.{10 + i}" for i in range(30)})
 NETS.update({f"nat-{i}": f"198.18.1.{10 + i}" for i in range(10)})
 NETS.update({f"ext-net-{i}": f"198.51.100.{i}" for i in range(1, 61)})
 CORP = [NETS[f"corp-{i}"] for i in range(8)]
+# Engineers and gateway tenants hold long-lived keys, so every session of one of these roles,
+# and anyone who steals the key, shows up under the same credential ID. CI, Terraform,
+# application and responder roles get fresh session credentials on each run.
+SHARED_KINDS = {"dev", "tenant"}
+
+
+def credential_for(seed, role, tag):
+    """The credential a session presents: the role's standing key, or a per-run session."""
+    if role.kind in SHARED_KINDS:
+        return f"s{seed}-key-{role.arn.rsplit('/', 1)[1]}"
+    return tag
+
+
 LOOKALIKE_NAMES = ["i18n-assets-deploy", "build-i386", "k8s-liveness-probe", "pentest-team-ro"]
 
 
@@ -142,7 +155,8 @@ def warm_history(history, roles, start, day_ms, rng):
                         )  # fmt: skip
 
 
-def benign_events(workload, role, start, actor, rng: Random):
+def benign_events(workload, role, start, actor, rng: Random, tag=None):
+    tag = tag or actor
     name = workload.name
     count = rng.randint(*workload.size)
     mean_gap = rng.uniform(*workload.gap_ms)
@@ -214,7 +228,7 @@ def benign_events(workload, role, start, actor, rng: Random):
             arg = f"{api}-{rng.randrange(3)}"
         observed = instant // 1000 * 1000 if workload.sensor == "cloudtrail" else instant
         yield Event(
-            event_id=f"{actor}.{index}",
+            event_id=f"{tag}.{index}",
             event_time=observed,
             ingest_time=arrival(observed, workload.sensor, rng),
             actor=actor,

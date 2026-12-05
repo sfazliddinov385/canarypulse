@@ -39,7 +39,7 @@ def record(path):
             f"Correlated alerts: {len(case['alerts'])}",
             f"Signal: {', '.join(a['signals'])}",
             f"List to tool call: {case['timing']['list_to_use_ms']:.2f} ms",
-            f"Additional round trip with bounded delay: {case['timing']['added_delay_ms']:.1f} ms",
+            f"Added by bounded holds: {case['timing']['added_delay_ms']:.0f} ms over {case['timing']['requests_held']} requests",
             "Evidence:",
             *a["evidence_ids"],
         ],

@@ -17,14 +17,44 @@ def detector_names():
     return sorted(path.parent.name for path in (ROOT / "detections").glob("*/detection.sql"))
 
 
-def expand(detector, extension):
+SESSION_SPLIT = {
+    "sql": (
+        "    sum(CASE WHEN previous_time IS NULL OR event_time-previous_time > {idle_ms} THEN 1 ELSE 0 END)\n"
+        "      OVER (PARTITION BY actor,role_arn ORDER BY event_time,event_id ROWS UNBOUNDED PRECEDING) AS sid\n",
+        "    event_time // {day_ms} AS sid\n",
+    ),
+    "spl": (
+        "| streamstats sum(begin) AS sid by actor role_arn\n",
+        "| eval sid=floor(event_time/{day_ms})\n",
+    ),
+}
+
+
+def day_view(text, extension):
+    """The same logic grouped by credential and calendar day (UTC) in place of idle-gap sessions."""
+    old, new = SESSION_SPLIT[extension]
+    if old not in text:
+        raise ValueError(f"sessions.{extension} changed; update SESSION_SPLIT")
+    return text.replace(old, new)
+
+
+def expand(detector, extension, source="normalized"):
+    """Runnable query text. source="cloudtrail" prefixes the SPL that reads raw CloudTrail."""
     root = ROOT / "detections"
     query = (root / detector / f"detection.{extension}").read_text()
     common = (root / f"sessions.{extension}").read_text()
-    # The day view is the same session logic with the idle split widened to day_ms, so a
-    # credential's slow activity over 24 hours is judged together.
-    query = query.replace("@sessions:day@", common.replace("{idle_ms}", "{day_ms}"))
-    return query.replace("@sessions@", common).format_map(config())
+    query = query.replace("@sessions:day@", day_view(common, extension))
+    values = config()
+    if source == "cloudtrail":
+        from canarypulse.ingest.normalize import SENSITIVE, WRITE_PREFIXES
+
+        query = (root / "cloudtrail.spl").read_text() + query
+        values = {
+            **values,
+            "write_prefixes": "|".join(WRITE_PREFIXES),
+            "sensitive_list": ",".join(f'"{name}"' for name in sorted(SENSITIVE)),
+        }
+    return query.replace("@sessions@", common).format_map(values)
 
 
 def cases(detector):

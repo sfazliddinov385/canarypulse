@@ -48,17 +48,65 @@ def test_sensor_journal_replays_nested_gateway_path():
     assert len(packet([event, event])["alerts"]) == 1
 
 
-def test_delay_budget_is_per_source_and_globally_bounded(monkeypatch):
+def test_holds_escalate_then_stop_at_the_budget(monkeypatch):
     from canarypulse.deception import decoy_server
 
     slept = []
     monkeypatch.setattr(decoy_server.time, "sleep", slept.append)
-    with decoy_server.Sensor(delay=5) as sensor:
-        for _ in range(6):
-            sensor.hold("127.0.0.1")
-        sensor.hold("127.0.0.2")
-        assert slept == [1.0] * 5
+    with decoy_server.Sensor(delay=0.25, cap=2, budget=7) as sensor:
+        # A source that never used the identifier is never held.
+        assert sensor.hold("10.0.0.9") == 0 and not slept
+        for _ in range(8):
+            sensor.hold("10.0.0.1", trip=True)
+        # Doubling to the cap, then whatever is left of the budget, then nothing.
+        assert slept == [0.25, 0.5, 1, 2, 2, 1.25]
+        assert sum(slept) == 7
+        # A second source has its own budget.
+        assert sensor.hold("10.0.0.2", trip=True) == 0.25
+
+
+def test_holds_cannot_exhaust_the_sensor(monkeypatch):
+    from canarypulse.deception import decoy_server
+
+    slept = []
+    monkeypatch.setattr(decoy_server.time, "sleep", slept.append)
+    with decoy_server.Sensor(delay=0.25) as sensor:
+        # With both hold slots busy a request is answered at once and no budget is spent.
         sensor.delay_slots.acquire()
         sensor.delay_slots.acquire()
-        sensor.hold("127.0.0.3")
-        assert len(slept) == 5
+        assert sensor.hold("10.0.0.1", trip=True) == 0 and not slept
+        assert sensor.held["10.0.0.1"] == [0, 0.0]
+        sensor.delay_slots.release()
+        sensor.delay_slots.release()
+        # The table of held sources is fixed in size.
+        for n in range(decoy_server.SOURCES + 20):
+            sensor.hold(f"10.1.0.{n}", trip=True)
+        assert len(sensor.held) == decoy_server.SOURCES
+        # Limits are clamped whatever the caller asks for.
+        big = decoy_server.Sensor(delay=50, cap=50, budget=5000)
+        assert (big.delay, big.cap, big.budget) == (1.0, 5.0, 120.0)
+        big.server_close()
+
+
+def test_tripped_source_is_held_on_every_request_and_offered_more_pages():
+    with serving(0.01, cap=0.02, budget=0.05) as (server, url):
+        first = rpc(url, "tools/list")
+        assert len(first["tools"]) == 3 and "nextCursor" not in first
+        try:
+            rpc(url, "tools/list", cursor="1")
+            raise AssertionError("Cursors are only valid after a trip")
+        except HTTPError as err:
+            assert err.code == 400
+        rpc(url, "tools/call", name="sample_identity", arguments={})
+        names, cursor = [], None
+        while True:
+            page = rpc(url, "tools/list", **({"cursor": cursor} if cursor else {}))
+            names += [t["name"] for t in page["tools"]]
+            cursor = page.get("nextCursor")
+            if not cursor:
+                break
+        assert len(names) == 3 + 4 * 8 and len(set(names)) == len(names)
+        assert rpc(url, "tools/call", name=names[-1], arguments={})["content"][0]["text"] == "ok"
+        held = [e["held_ms"] for e in server.events]
+        # Nothing before the trip is held. After it, holds run until the budget is spent.
+        assert held[:4] == [0, 10, 20, 20] and sum(held) == 50 and held[-1] == 0

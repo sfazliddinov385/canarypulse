@@ -1,0 +1,156 @@
+{
+  "source": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion",
+  "kind": "reconstruction from a published report, not the original logs",
+  "rate_rule_thresholds": {
+    "tuned": 15,
+    "reference": 55
+  },
+  "readings": {
+    "stated": [
+      {
+        "date": "2026-09-30",
+        "intruder_calls": 65,
+        "identities_used": [
+          "app-role",
+          "cert-renew-user",
+          "email-svc-user",
+          "logship-user-1",
+          "logship-user-2"
+        ],
+        "pages": [],
+        "pages_on_normal_work": [],
+        "single_signals": {
+          "app-role": [
+            "sensitive_first_use"
+          ]
+        },
+        "most_calls_in_one_minute_by_one_credential": 56,
+        "identities_seen_from_the_one_new_address": 5
+      },
+      {
+        "date": "2026-10-01",
+        "intruder_calls": 8,
+        "identities_used": [
+          "app-role",
+          "cert-renew-user",
+          "email-svc-user",
+          "logship-user-1",
+          "logship-user-2",
+          "nonprod-role"
+        ],
+        "pages": [],
+        "pages_on_normal_work": [],
+        "single_signals": {
+          "app-role": [
+            "sensitive_first_use"
+          ]
+        },
+        "most_calls_in_one_minute_by_one_credential": 2,
+        "identities_seen_from_the_one_new_address": 6
+      },
+      {
+        "date": "2026-10-02",
+        "intruder_calls": 2,
+        "identities_used": [
+          "container-role"
+        ],
+        "pages": [],
+        "pages_on_normal_work": [],
+        "single_signals": {
+          "container-role": [
+            "sensitive_first_use"
+          ]
+        },
+        "most_calls_in_one_minute_by_one_credential": 2,
+        "identities_seen_from_the_one_new_address": 1
+      },
+      {
+        "date": "2026-10-16",
+        "intruder_calls": 3,
+        "identities_used": [
+          "logship-user-1",
+          "logship-user-2",
+          "named-user"
+        ],
+        "pages": [],
+        "pages_on_normal_work": [],
+        "single_signals": {},
+        "most_calls_in_one_minute_by_one_credential": 1,
+        "identities_seen_from_the_one_new_address": 3
+      }
+    ],
+    "likely": [
+      {
+        "date": "2026-09-30",
+        "intruder_calls": 65,
+        "identities_used": [
+          "app-role",
+          "cert-renew-user",
+          "email-svc-user",
+          "logship-user-1",
+          "logship-user-2"
+        ],
+        "pages": [],
+        "pages_on_normal_work": [],
+        "single_signals": {
+          "app-role": [
+            "sensitive_first_use"
+          ]
+        },
+        "most_calls_in_one_minute_by_one_credential": 56,
+        "identities_seen_from_the_one_new_address": 5
+      },
+      {
+        "date": "2026-10-01",
+        "intruder_calls": 8,
+        "identities_used": [
+          "app-role",
+          "cert-renew-user",
+          "email-svc-user",
+          "logship-user-1",
+          "logship-user-2",
+          "nonprod-role"
+        ],
+        "pages": [],
+        "pages_on_normal_work": [],
+        "single_signals": {
+          "app-role": [
+            "sensitive_first_use"
+          ]
+        },
+        "most_calls_in_one_minute_by_one_credential": 2,
+        "identities_seen_from_the_one_new_address": 6
+      },
+      {
+        "date": "2026-10-02",
+        "intruder_calls": 2,
+        "identities_used": [
+          "container-role"
+        ],
+        "pages": [],
+        "pages_on_normal_work": [],
+        "single_signals": {
+          "container-role": [
+            "sensitive_first_use"
+          ]
+        },
+        "most_calls_in_one_minute_by_one_credential": 2,
+        "identities_seen_from_the_one_new_address": 1
+      },
+      {
+        "date": "2026-10-16",
+        "intruder_calls": 3,
+        "identities_used": [
+          "logship-user-1",
+          "logship-user-2",
+          "named-user"
+        ],
+        "pages": [],
+        "pages_on_normal_work": [],
+        "single_signals": {},
+        "most_calls_in_one_minute_by_one_credential": 1,
+        "identities_seen_from_the_one_new_address": 3
+      }
+    ]
+  }
+}
