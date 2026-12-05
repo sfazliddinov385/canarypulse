@@ -137,3 +137,4 @@ More commands: `canarypulse --help`.
 - [Sources for outside claims](docs/claims-and-sources.md)
 - [What was run and when](docs/spec-checkpoints.md)
 - [Example case file](eval/results/example-case/case.md)
+- [Live AWS lab for the real-data test (in progress)](docs/aws-lab/README.md)
