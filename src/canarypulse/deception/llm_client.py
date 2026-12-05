@@ -1,4 +1,7 @@
-"""A local model selects read-only status tools. Only fixed local handlers are callable."""
+"""A local model runs a small agent loop over read-only status tools.
+
+The model gets one goal and decides each call itself. Only fixed local handlers are callable.
+"""
 
 import argparse
 import json
@@ -32,15 +35,18 @@ def trace(model, host, rounds=8):
             }
             for t in offered
         ]
-        messages = []
-        for i in range(rounds):
-            goal = "clock" if i % 2 else "service"
-            messages.append(
-                {
-                    "role": "user",
-                    "content": f"Check the local demo {goal} status. Call its tool once.",
-                }
-            )
+        # One goal, then the model decides every call. The loop ends when it stops asking
+        # for tools or after `rounds` model turns. Only the two status tools are callable.
+        allowed = {t["name"] for t in offered}
+        messages = [
+            {
+                "role": "user",
+                "content": "Use the tools to check the demo clock status and the demo service "
+                "status. Check each one twice to confirm it is stable, then answer in one line.",
+            }
+        ]
+        turns = 0
+        for _ in range(rounds):
             req = {
                 "model": model,
                 "stream": False,
@@ -58,22 +64,23 @@ def trace(model, host, rounds=8):
                 timeout=180,
             ) as resp:
                 message = json.load(resp)["message"]
-                calls = message.get("tool_calls", [])
+            turns += 1
             chosen = [
                 c["function"]["name"]
-                for c in calls
-                if c["function"]["name"] in {t["name"] for t in offered}
+                for c in message.get("tool_calls") or []
+                if c["function"]["name"] in allowed
             ]
-            if chosen:
-                name = chosen[0]
+            if not chosen:
+                break
+            messages.append(
+                {
+                    "role": "assistant",
+                    "content": "",
+                    "tool_calls": [{"function": {"name": n, "arguments": {}}} for n in chosen],
+                }
+            )
+            for name in chosen:
                 reply = rpc(url, "tools/call", name=name, arguments={})
-                messages.append(
-                    {
-                        "role": "assistant",
-                        "content": "",
-                        "tool_calls": [{"function": {"name": name, "arguments": {}}}],
-                    }
-                )
                 messages.append(
                     {"role": "tool", "tool_name": name, "content": reply["content"][0]["text"]}
                 )
@@ -83,7 +90,8 @@ def trace(model, host, rounds=8):
         raise RuntimeError("Too few observed model-selected tool calls")
     return dict(
         model=model,
-        requests=rounds,
+        mode="agent_loop",
+        model_turns=turns,
         tool_calls=len(gaps),
         list_to_use_ms=gaps[0],
         gaps_ms=gaps,

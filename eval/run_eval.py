@@ -7,6 +7,7 @@ import math
 import re
 import tempfile
 from collections import Counter, defaultdict
+from dataclasses import replace
 from pathlib import Path
 from random import Random
 from statistics import median
@@ -16,8 +17,8 @@ import duckdb
 from canarypulse import ROOT
 from canarypulse.detect.engine import config, store_events
 from canarypulse.ingest.loader import DAY, History
-from eval.attacks.families import incident
-from eval.benign.archetypes import WORKLOADS, benign_events
+from eval.attacks.families import MACHINE_PACES, incident
+from eval.benign.archetypes import WORKLOADS, benign_events, environment, warm_history
 from eval.response import response_outcome
 
 START = 1706745600000
@@ -35,12 +36,9 @@ NETWORKS = json.loads((ROOT / "eval/benign/networks.json").read_text())
 
 def cohorts(seed, days, repeats):
     rng = Random(141 + seed)
+    roles = environment(seed)
     history = History()
-    for day in range(-30, 0):
-        for job in WORKLOADS:
-            if job.name != "new_pipeline":
-                for event in benign_events(job, START + day * DAY, "history", rng, count=10):
-                    history.observe(event)
+    warm_history(history, roles, START, DAY, rng)
     pending = []
     for day in range(days):
         cutoff = START + day * DAY
@@ -84,25 +82,28 @@ def cohorts(seed, days, repeats):
                     + j * 60000
                     + rng.randrange(20000)
                 )
-                group = list(benign_events(job, start, actor, rng))
-                for i, e in enumerate(group):
-                    if job.name == "new_pipeline":
-                        e.role_arn += f"-{day}-{rep}"
-                    elif job.name == "terraform_new_module" and rep == 0 and i % 4 == 0:
-                        e.service, e.api = "new-service-" + str(i % 3), "ReadModule" + str(day)
-                    elif job.name == "region_failover":
-                        e.source_ip = "192.0.2.13"
-                collect(group, dict(kind="benign", family=job.name, source="cloudtrail"))
+                role = rng.choice(roles[job.role_kind])
+                if job.name == "new_pipeline":
+                    role = replace(role, arn=f"{role.arn}-new-{day}-{rep}")
+                group = list(benign_events(job, role, start, actor, rng))
+                collect(group, dict(kind="benign", family=job.name, source=job.sensor))
         for k in range(2):
             index = day * 2 + k
-            entry = (index + seed) % 4
-            job = WORKLOADS[1 if entry == 2 else 0]
             actor = f"s{seed}d{day}i{k}"
             start = cutoff + (6 + 8 * k) * 3600000 + rng.randrange(50000)
-            group, detail = incident(
-                index, seed, start, actor, "arn:aws:iam::000000000000:role/" + job.name, job.calls
-            )
-            collect(group, dict(kind="incident", family=detail["entry"], **detail))
+            group, bait, detail = incident(index, seed, start, actor, roles)
+            collect(group, dict(kind="incident", family=detail["entry"], incident=actor, **detail))
+            if bait:
+                collect(
+                    bait,
+                    dict(
+                        kind="incident",
+                        family="bait",
+                        incident=actor,
+                        bait_record=True,
+                        **{**detail, "source": "decoy"},
+                    ),
+                )
         pending.extend(events)
         yield events, truth
 
@@ -120,12 +121,15 @@ def prepare_snapshots(db, events, cfg, first):
     template = (ROOT / "detections/sessions.sql").read_text().split(", signals AS (")[0]
     template = template.replace("FROM events WINDOW", "FROM observations WINDOW")
     # Exclude presentation strings and calculate a rolling rate over the same visible prefix.
+    anchor = "SELECT *, CASE WHEN stage IN"
+    if anchor not in template:
+        raise ValueError("sessions.sql changed; update the rate anchor")
     template = template.replace(
-        "SELECT *,min(CASE WHEN stage='enumeration'",
+        anchor,
         """SELECT *,
       count(*) OVER (PARTITION BY actor,role_arn,sid ORDER BY event_time
         RANGE BETWEEN {rate_window_ms} PRECEDING AND CURRENT ROW) AS rate,
-      min(CASE WHEN stage='enumeration'""",
+      CASE WHEN stage IN""",
     )
     template = template.replace(
         "string_agg(event_id,',' ORDER BY event_id) AS evidence", "max(rate) AS max_rate"
@@ -140,7 +144,7 @@ def prepare_snapshots(db, events, cfg, first):
         aggregates.append(f"count_if(gap BETWEEN {value} AND {cfg['idle_ms']}) AS pauses_{value}")
     for value in cfg["tuning_grid"]["pivot_ms"]:
         aggregates.append(
-            f"count_if(previous_denied=1 AND gap BETWEEN 1 AND {value} AND (operation<>previous_operation OR arg_hash<>previous_args)) AS pivots_{value}"
+            f"count_if(previous_denied=1 AND previous_novel=1 AND gap BETWEEN 1 AND {value} AND (operation<>previous_operation OR arg_hash<>previous_args)) AS pivots_{value}"
         )
     template = template.replace(
         "max(rate) AS max_rate", ", ".join(["max(rate) AS max_rate", *aggregates])
@@ -226,16 +230,23 @@ def score(db, cfg, seed_min, seed_max, all_rules=True):
     def votes(fields):
         return "+".join(fields) + f">={cfg['agreement']}"
 
+    def page(fields, trip=True):
+        # Same severity rule as report/packet.py: a cold role or a session wholly inside a
+        # registered change window is a medium-severity lead and does not page.
+        behavior = f"({votes(fields)} AND warm=1 AND change_all=0)"
+        return ("trip=1 OR " if trip else "") + behavior
+
     expressions = {
-        "combined": "trip=1 OR " + votes(VOTES),
+        "combined": page(VOTES),
         "naive": f"max_rate>={cfg['rate_count']}",
     }
     if all_rules:
         expressions.update(SIGNALS)
+        expressions["any_severity"] = "trip=1 OR " + votes(VOTES)
         expressions["naive_reference"] = f"max_rate>={cfg['reference_rate_count']}"
         for signal, field in SIGNALS.items():
-            expressions["without_" + signal] = ("" if field == "trip" else "trip=1 OR ") + votes(
-                [v for v in VOTES if v != field]
+            expressions["without_" + signal] = page(
+                [v for v in VOTES if v != field], trip=field != "trip"
             )
     cols = ", ".join(
         f'min(tick) FILTER (WHERE {expr}) AS "{name}"' for name, expr in expressions.items()
@@ -257,15 +268,19 @@ def fit(db, cfg, train, split, days):
 
     def trial(params, rule):
         scores = score(db, cfg | params, 0, split - 1, all_rules=False)
-        n = sum(r["kind"] == "incident" for r in train)
-        matches = Counter(r["kind"] for r in train if scores[r["session_key"]][rule] is not None)
-        false = matches["benign"]
+        incidents = defaultdict(bool)
+        for r in train:
+            if r["kind"] == "incident":
+                incidents[r["incident"]] |= scores[r["session_key"]][rule] is not None
+        rate, fired, _ = daily_false_alerts(
+            [r for r in train if r["kind"] == "benign"], scores, rule
+        )
         return dict(
             thresholds=params.copy(),
             rule=rule,
-            recall=matches["incident"] / n,
-            false_alerts=false,
-            rate=false / (split * days),
+            recall=sum(incidents.values()) / len(incidents),
+            false_alerts=sum(fired.values()),
+            rate=rate,
         )
 
     def rank(row):
@@ -281,11 +296,31 @@ def fit(db, cfg, train, split, days):
     return selected, trials
 
 
+def wilson(hits, n, z=1.96):
+    if not n:
+        return [0.0, 1.0]
+    p = hits / n
+    width = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    center = (p + z * z / (2 * n)) / (1 + z * z / n)
+    return [max(0, center - width), min(1, center + width)]
+
+
+MIX = {w.name: w.per_day for w in WORKLOADS}
+
+
+def daily_false_alerts(benign, scores, rule):
+    """Expected false alerts per day under the declared session mix in archetypes.py."""
+    total = Counter(r["family"] for r in benign)
+    fired = Counter(r["family"] for r in benign if scores[r["session_key"]][rule] is not None)
+    rate = sum(MIX[name] * fired[name] / total[name] for name in total)
+    return rate, fired, total
+
+
 def metrics(truth, scores, rule, exposure):
     inc = [r for r in truth if r["kind"] == "incident"]
     ben = [r for r in truth if r["kind"] == "benign"]
     hits = sum(scores[r["session_key"]][rule] is not None for r in inc)
-    fp = Counter(r["family"] for r in ben if scores[r["session_key"]][rule] is not None)
+    weighted, fp, sessions_by_family = daily_false_alerts(ben, scores, rule)
     n = len(inc)
     p = hits / n
     z = 1.96
@@ -313,8 +348,10 @@ def metrics(truth, scores, rule, exposure):
         recall=p,
         ci95=[max(0, center - width), min(1, center + width)],
         false_alerts=sum(fp.values()),
-        false_alerts_per_day=sum(fp.values()) / exposure,
+        false_alerts_per_day=weighted,
+        false_alerts_per_oversampled_day=sum(fp.values()) / exposure,
         false_by_family={w.name: fp[w.name] for w in WORKLOADS},
+        benign_sessions_by_family={w.name: sessions_by_family[w.name] for w in WORKLOADS},
         detection_seconds={
             source: stats(delay[source]) for source in ["cloudtrail", "decoy", "gateway"]
         },
@@ -322,10 +359,10 @@ def metrics(truth, scores, rule, exposure):
     )
 
 
-def run(out, quick=False):
+def run(out, quick=False, scale=None):
     out.mkdir(parents=True, exist_ok=True)
     cfg = config()
-    seeds, days, repeats = (4, 3, 1) if quick else (20, 30, 5)
+    seeds, days, repeats = scale or ((4, 3, 1) if quick else (20, 30, 5))
     split = seeds // 2
     truth = []
     with (
@@ -361,7 +398,7 @@ def run(out, quick=False):
         if r["kind"] != "incident":
             continue
         ticks = scores[r["session_key"]]
-        incident_ticks[r["actor"]].append(ticks)
+        incident_ticks[r["incident"]].append(ticks)
         sessions.append(
             {
                 **{k: v for k, v in r.items() if k not in ("times", "session_key")},
@@ -371,21 +408,23 @@ def run(out, quick=False):
         )
     incidents = []
     for r in truth:
-        if r["seed"] < split or r["kind"] != "incident":
+        if r["seed"] < split or r["kind"] != "incident" or r.get("bait_record"):
             continue
-        rows = incident_ticks[r["actor"]]
+        rows = incident_ticks[r["incident"]]
         ticks = {
             key: min((row[key] for row in rows if row[key] is not None), default=None)
             for key in rows[0]
-            if not key.startswith("without_")
         }
         at = ticks["combined"]
         outcome = response_outcome(r, at, cfg)
+        context = r["observed_context"]
         incidents.append(
             {
                 **{k: v for k, v in r.items() if k not in ("times", "observed_context")},
                 "actions": len(r["times"]),
                 "sessions": len(rows),
+                "observed_networks": len({n for n, _ in context if n}),
+                "observed_baseline_overlap": sum(f for _, f in context) / len(context),
                 "detected": ticks,
                 "delay_seconds": (at - r["start"]) / 1000 if at is not None else None,
                 "actions_before_detection": bisect.bisect_right(r["times"], at)
@@ -394,12 +433,40 @@ def run(out, quick=False):
                 **outcome,
             }
         )
-    machine = [r for r in sessions if r["pace"] == "published" or r["pace"] in (0.1, 0.5, 2)]
-    machine_recall = (
-        sum(r["detected"]["combined"] is not None for r in machine) / len(machine)
-        if machine
-        else None
+    rules = [k for k in incidents[0]["detected"]]
+    machine = [r for r in incidents if r["pace"] in MACHINE_PACES]
+
+    def share(rows, rule):
+        hits = sum(r["detected"][rule] is not None for r in rows)
+        return dict(
+            hits=hits,
+            total=len(rows),
+            recall=hits / len(rows) if rows else None,
+            ci95=wilson(hits, len(rows)),
+        )
+
+    def split_by(field, rows=None):
+        rows = incidents if rows is None else rows
+        return {
+            str(value): share([r for r in rows if r[field] == value], "combined")
+            for value in sorted({r[field] for r in rows}, key=str)
+        }
+
+    hidden = [r for r in incidents if not r["label"] and not r["bait_touched"]]
+    by_incident = dict(
+        all={rule: share(incidents, rule) for rule in rules},
+        machine_pace={rule: share(machine, rule) for rule in rules},
+        by_pace=split_by("pace"),
+        by_entry=split_by("entry"),
+        by_adaptive=split_by("adaptive"),
+        no_label_no_bait=share(hidden, "combined") if hidden else None,
+        machine_no_label_no_bait=share(
+            [r for r in hidden if r["pace"] in MACHINE_PACES], "combined"
+        ),
+        bait_touched=sum(r["bait_touched"] for r in incidents),
+        labelled=sum(r["label"] for r in incidents),
     )
+    machine_recall = by_incident["machine_pace"]["combined"]["recall"] if machine else None
     result = dict(
         mode="quick" if quick else "full",
         events=count,
@@ -415,8 +482,9 @@ def run(out, quick=False):
         held_incident_hits=sum(r["detected"]["combined"] is not None for r in incidents),
         response_status=dict(Counter(r["response_status"] for r in incidents)),
         metrics=by_rule,
+        incidents=by_incident,
         machine_recall=machine_recall,
-        machine_sessions=len(machine),
+        machine_incidents=len(machine),
         gates=dict(
             machine=machine_recall is not None and machine_recall >= cfg["gate_machine_recall"],
             benign_rate=by_rule["combined"]["false_alerts_per_day"]

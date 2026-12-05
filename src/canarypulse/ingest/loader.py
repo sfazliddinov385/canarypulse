@@ -10,9 +10,16 @@ DAY = 86400000
 
 
 class History:
-    def __init__(self):
+    """Role history. A value is familiar after `min_days` distinct days inside the window.
+
+    One busy day cannot make an operation familiar, which limits how much a single
+    undetected session can teach the baseline.
+    """
+
+    def __init__(self, min_days=2):
         self.first = {}
         self.last = defaultdict(dict)
+        self.min_days = min_days
 
     def observe(self, event):
         role = event.role_arn
@@ -22,7 +29,12 @@ class History:
             ("network", event.network),
             ("model", event.model_id),
         ):
-            self.last[role][key] = max(self.last[role].get(key, 0), event.event_time)
+            day = event.event_time // DAY
+            days = self.last[role].setdefault(key, [])
+            if day not in days:
+                days.append(day)
+                days.sort()
+                del days[: -self.min_days]
 
     def enrich(self, event, as_of):
         role = event.role_arn
@@ -30,7 +42,8 @@ class History:
         seen = self.last.get(role, {})
 
         def unseen(key):
-            return seen.get(key, -30 * DAY - 1) < as_of - 30 * DAY
+            recent = [d for d in seen.get(key, ()) if d * DAY >= as_of - 30 * DAY]
+            return len(recent) < self.min_days
 
         event.novel = int(event.warm and unseen(("api", event.service, event.api)))
         event.new_network = int(

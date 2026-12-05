@@ -48,5 +48,79 @@
       }
     }
   ],
-  "limitations": "No historical role baseline, original ingest times, gateway or canary registry. Counts describe coverage on the supplied rows."
+  "account_hour": {
+    "source": "https://github.com/invictus-ir/aws_dataset",
+    "revision": "4667aa9c26330bc3317ed8bd526f4b83cff13602",
+    "license": "MIT",
+    "events": 2900,
+    "credentials": 215,
+    "span": "2023-07-10, about one hour",
+    "credentials_with_signal": {
+      "canary_tripwire": 0,
+      "correlation": 0,
+      "error_pivot_cadence": 0,
+      "machine_cadence_session": 1,
+      "novel_service_fanout": 0,
+      "pooled_key_egress_abuse": 0,
+      "self_label_fingerprint": 0,
+      "rate_rule_55_per_minute": 2
+    },
+    "busiest_credentials": [
+      {
+        "credential": "248ed097c915",
+        "events": 2104,
+        "events_by_user_agent": {
+          "terraform": 1938,
+          "stratus_red_team_detonation": 166
+        },
+        "signals": [
+          "rate_rule_55_per_minute"
+        ]
+      },
+      {
+        "credential": "ab3f0b586a9f",
+        "events": 109,
+        "events_by_user_agent": {
+          "other": 109
+        },
+        "signals": [
+          "machine_cadence_session",
+          "rate_rule_55_per_minute"
+        ]
+      },
+      {
+        "credential": "aabda79a83e5",
+        "events": 55,
+        "events_by_user_agent": {
+          "other": 55
+        },
+        "signals": []
+      },
+      {
+        "credential": "fe1d492df1f3",
+        "events": 43,
+        "events_by_user_agent": {
+          "other": 43
+        },
+        "signals": []
+      },
+      {
+        "credential": "2b33a1e523f2",
+        "events": 37,
+        "events_by_user_agent": {
+          "other": 37
+        },
+        "signals": []
+      },
+      {
+        "credential": "47905d94b99e",
+        "events": 35,
+        "events_by_user_agent": {
+          "other": 35
+        },
+        "signals": []
+      }
+    ]
+  },
+  "limitations": "No 30-day role history, original arrival times, gateway or canary registry. History-based signals cannot fire, so no session can reach two signals. Counts describe coverage on the supplied rows, not recall."
 }

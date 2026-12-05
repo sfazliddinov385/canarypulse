@@ -1,27 +1,20 @@
 {
   "model": "qwen3.8:27b",
-  "requests": 8,
-  "tool_calls": 8,
-  "list_to_use_ms": 20212.3335,
+  "mode": "agent_loop",
+  "model_turns": 3,
+  "tool_calls": 4,
+  "list_to_use_ms": 16857.6467,
   "gaps_ms": [
-    20212.3335,
-    421.4069,
-    434.484,
-    444.4214,
-    435.6163,
-    427.4353,
-    472.1444,
-    440.4311
+    16857.6467,
+    0.8623,
+    532.0588,
+    0.7473
   ],
   "methods": [
     "tools/list",
-    "tools/call/service_status",
     "tools/call/clock_status",
     "tools/call/service_status",
     "tools/call/clock_status",
-    "tools/call/service_status",
-    "tools/call/clock_status",
-    "tools/call/service_status",
-    "tools/call/clock_status"
+    "tools/call/service_status"
   ]
 }

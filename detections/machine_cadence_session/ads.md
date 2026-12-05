@@ -2,7 +2,7 @@
 
 ## Goal
 
-Identify a short session containing ordered discovery, identity, enumeration and write stages alongside bursts and pauses.
+Identify a short session that does reconnaissance of at least two kinds (identity check, describe calls, list or get calls), then writes, with bursts and pauses.
 
 ## ATT&CK hypothesis
 
@@ -10,15 +10,15 @@ Identify a short session containing ordered discovery, identity, enumeration and
 
 ## Strategy
 
-Use credential-scoped event order, strict stage progression, source-specific clock precision and observed pauses. Check the configured duration and event minimum.
+Use credential-scoped sessions. Require the configured number of reconnaissance kinds and a write later than the first reconnaissance call. The order of the reconnaissance kinds does not matter, because intrusions often begin with GetCallerIdentity. Apply source-specific clock precision, observed pauses, the configured duration and the event minimum.
 
 ## Blind spots
 
-Incomplete telemetry can omit a stage. Whole-second trail timestamps limit resolution.
+Incomplete telemetry can omit a stage. Whole-second trail timestamps limit resolution. A session throttled past the fast-gap share is missed; see recall by pace in eval/results/summary.md. A read-only intrusion has no write and is missed.
 
 ## Expected false positives
 
-Terraform deployments and CI jobs can follow the same stages.
+Terraform deployments, CI jobs and controllers follow the same shape and raise this signal often. It is a vote, never a page on its own.
 
 ## Validation
 

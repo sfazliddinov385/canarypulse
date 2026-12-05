@@ -6,6 +6,26 @@ from datetime import datetime
 
 from .models import Event
 
+WRITE_PREFIXES = (
+    "Create", "Put", "Update", "Delete", "Attach", "Run", "Modify", "Authorize", "Register",
+    "Send", "Start", "Stop", "Change", "Add", "Invoke", "Publish",
+)  # fmt: skip
+
+
+def stage_for(api, read_only=None):
+    """One stage mapping for imported trails and for every evaluation generator."""
+    if api == "GetCallerIdentity":
+        return "identity"
+    if api.startswith("Describe"):
+        return "discovery"
+    if api.startswith(("List", "Get")):
+        return "enumeration"
+    if read_only is False or read_only == "false":
+        return "write"
+    if read_only is None and api.startswith(WRITE_PREFIXES):
+        return "write"
+    return "other"
+
 
 def normalize(record, ingest_time):
     identity = record.get("userIdentity") or {}
@@ -32,16 +52,7 @@ def normalize(record, ingest_time):
     ts = int(datetime.fromisoformat(record["eventTime"].replace("Z", "+00:00")).timestamp() * 1000)
     code = record.get("errorCode") or ""
     api = record["eventName"]
-    if api == "GetCallerIdentity":
-        stage = "identity"
-    elif api.startswith("Describe"):
-        stage = "discovery"
-    elif api.startswith(("List", "Get")):
-        stage = "enumeration"
-    elif record.get("readOnly") is False or record.get("readOnly") == "false":
-        stage = "write"
-    else:
-        stage = "other"
+    stage = stage_for(api, record.get("readOnly"))
     args = json.dumps(record.get("requestParameters"), sort_keys=True, separators=(",", ":"))
     resources = record.get("resources") or []
     names = [r.get("ARN") or r.get("resourceName") or "" for r in resources if isinstance(r, dict)]

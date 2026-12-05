@@ -1,5 +1,7 @@
 # Reproduce the Splunk checkpoint
 
+The record in eval/results/parity.json comes from a run on 4 December 2026 after the cadence and error-pivot queries changed. Re-run the command below after any change to a query or fixture.
+
 Install Python 3.11+ and Docker with Linux containers. From the repository root run `python -m pip install -e ".[dev]"`. The harness uses a pinned official Splunk Enterprise image and a temporary instance. It binds the management API only to a random loopback port, generates an ephemeral password and removes its own volumes afterward.
 
 After accepting the current [Splunk General Terms](https://www.splunk.com/en_us/legal/splunk-general-terms.html), set the two environment variables specified by the [image maintainers](https://github.com/splunk/docker-splunk). In PowerShell:

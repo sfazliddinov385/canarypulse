@@ -7,37 +7,51 @@
       {
         "api": "Describe0",
         "denied": 1,
-        "arg_hash": "arg0"
+        "arg_hash": "arg0",
+        "warm": 1,
+        "novel": 1
       },
       {
         "api": "Describe1",
         "denied": 1,
-        "arg_hash": "arg1"
+        "arg_hash": "arg1",
+        "warm": 1,
+        "novel": 1
       },
       {
         "api": "Describe2",
         "denied": 1,
-        "arg_hash": "arg2"
+        "arg_hash": "arg2",
+        "warm": 1,
+        "novel": 1
       },
       {
         "api": "Describe0",
         "denied": 1,
-        "arg_hash": "arg3"
+        "arg_hash": "arg3",
+        "warm": 1,
+        "novel": 1
       },
       {
         "api": "Describe1",
         "denied": 1,
-        "arg_hash": "arg4"
+        "arg_hash": "arg4",
+        "warm": 1,
+        "novel": 1
       },
       {
         "api": "Describe2",
         "denied": 1,
-        "arg_hash": "arg5"
+        "arg_hash": "arg5",
+        "warm": 1,
+        "novel": 1
       },
       {
         "api": "Describe0",
         "denied": 1,
-        "arg_hash": "arg6"
+        "arg_hash": "arg6",
+        "warm": 1,
+        "novel": 1
       }
     ]
   },
@@ -122,6 +136,62 @@
         "api": "Describe0",
         "denied": 0,
         "arg_hash": "arg6"
+      }
+    ]
+  },
+  {
+    "name": "denied on familiar operations",
+    "actor": "familiar",
+    "positive": false,
+    "events": [
+      {
+        "api": "Describe0",
+        "denied": 1,
+        "arg_hash": "arg0",
+        "warm": 1,
+        "novel": 0
+      },
+      {
+        "api": "Describe1",
+        "denied": 1,
+        "arg_hash": "arg1",
+        "warm": 1,
+        "novel": 0
+      },
+      {
+        "api": "Describe2",
+        "denied": 1,
+        "arg_hash": "arg2",
+        "warm": 1,
+        "novel": 0
+      },
+      {
+        "api": "Describe0",
+        "denied": 1,
+        "arg_hash": "arg3",
+        "warm": 1,
+        "novel": 0
+      },
+      {
+        "api": "Describe1",
+        "denied": 1,
+        "arg_hash": "arg4",
+        "warm": 1,
+        "novel": 0
+      },
+      {
+        "api": "Describe2",
+        "denied": 1,
+        "arg_hash": "arg5",
+        "warm": 1,
+        "novel": 0
+      },
+      {
+        "api": "Describe0",
+        "denied": 1,
+        "arg_hash": "arg6",
+        "warm": 1,
+        "novel": 0
       }
     ]
   }

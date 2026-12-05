@@ -14,7 +14,7 @@ Count distinct unfamiliar service/API pairs divided by all distinct pairs. Requi
 
 ## Blind spots
 
-Sparse historical coverage can distort novelty. Activity within established operations contributes no novelty.
+Sparse historical coverage can distort novelty. Activity within established operations contributes no novelty. An operation is familiar only after the role used it on two distinct days in the window, so one busy day, including one undetected intrusion, does not teach the baseline. Repeated undetected use on several days would.
 
 ## Expected false positives
 

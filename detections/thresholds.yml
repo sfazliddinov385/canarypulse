@@ -1,20 +1,21 @@
 version: 1
 idle_ms: 300000
 rate_window_ms: 60000
-rate_count: 130
+rate_count: 15
 cloud_fast_ms: 2000
 owned_fast_ms: 950
-pause_ms: 8000
+pause_ms: 12000
 pivot_ms: 16000
 novel_services: 3
 novel_ratio: 0.4
-min_denied: 4
+min_denied: 2
 pivot_apis: 3
-pivot_ratio: 0.35
-min_events: 8
+pivot_ratio: 0.5
+min_events: 15
+min_recon_kinds: 2
 fast_ratio: 0.2
 max_span_ms: 900000
-min_networks: 3
+min_networks: 2
 label_pattern: '(^|[^a-z0-9])(artex-|pentest-|probe[-_ ])i[0-9]+([^a-z0-9]|$)'
 poll_ms: 60000
 owned_poll_ms: 1000

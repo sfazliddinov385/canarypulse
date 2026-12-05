@@ -1,69 +1,115 @@
 # CanaryPulse
 
-Terraform, CI jobs and suspicious credential use can all move at machine speed. CanaryPulse tests whether role history, request patterns and registered canaries help an analyst distinguish them.
+CanaryPulse is a detection engineering project. It looks at cloud logs and tries to tell an AI-driven attacker apart from normal automation.
+
+## The problem
+
+Attack tools driven by AI models can now break into a cloud account and act in seconds. The usual defense is a rate limit: raise an alarm when one account makes too many calls too fast.
+
+That does not work well. Normal tools such as Terraform and CI pipelines are just as fast, so a rate limit fires on them all day.
+
+CanaryPulse asks a different question. It does not ask "is this fast?" It asks "is this account doing things it has never done before, and does it keep trying new things after being told no?"
+
+## Results
 
 <!-- results:start -->
 
-| Rule | Held-out session recall (95% Wilson interval) | False alerts/day | CloudTrail median | Decoy median | Gateway median |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Combined | 358/4325 (8.3%, 7.5%–9.1%) | 0.29 | 344.0 s | 2.6 s | 32.9 s |
-| Rate only (tuned) | 0/4325 (0.0%, 0.0%–0.1%) | 0.00 | — | — | — |
-| Rate only (55/min reference) | 0/4325 (0.0%, 0.0%–0.1%) | 39.96 | — | — | — |
+| Method | Fast attacks caught | All attacks caught | False alarms per day | Typical time to alert (CloudTrail) |
+| --- | --- | --- | ---: | ---: |
+| CanaryPulse (all rules together) | 150 of 239 (63%) | 285 of 600 (48%) | 0.7 | 6 min |
+| Simple rate limit, best setting | 186 of 239 (78%) | 186 of 600 (31%) | 84.9 | 6 min |
+| Simple rate limit, 55 calls a minute | 10 of 239 (4%) | 10 of 600 (2%) | 59.2 | 8 min |
 
-The replay used 2,301,774 events across twenty 30-day environments. The ten held-out seeds contained 4,325 incident sessions in 600 incidents and 15,000 benign sessions. The combined detector identified 358 incidents at least once. The latency columns include delivery and polling delay for detected sessions.
+These numbers come from a test on 6.4 million made-up log events across 20 pretend cloud accounts, 30 days each. The rules were tuned on 10 accounts and scored on the other 10, which held 600 planted attacks and 18,107 normal sessions. A fast attack leaves 2 seconds or less between actions, or copies the timing AWS published for a real case (239 of the attacks). False alarms per day assumes the daily workload of a small company. CloudTrail logs arrive a few minutes late, and that delay is included in the time to alert.
 
 <!-- results:end -->
 
-![Held-out recall by nominal gap](eval/results/recall-by-delay.png)
+![Share of attacks caught, by time between actions](eval/results/recall-by-delay.png)
 
-[Watch the one-minute terminal demo](docs/demo.mp4) · [Terminal recording](docs/demo.cast) · [Ablation and false alerts by workload](eval/results/summary.md)
+**How to read this**
 
-**Limits**
-- A changed Terraform module can page. The workload breakdown reports how often.
-- The three public CloudTrail traces contain 161 events and have no matching local canary registry or 30-day role history. See the external-data report for detector coverage.
-- Response and approval times in the benchmark are simulated. The timing trace from the loopback MCP server is measured.
-- The detector identifies credential behavior. Attribution to an autonomous agent needs independent evidence.
+- CanaryPulse catches about two out of three fast attacks and raises less than one false alarm a day.
+- A rate limit can catch more fast attacks, but only by raising about 85 false alarms a day. No team can work with that.
+- The chart shows the weak spot. When an attacker waits a minute or more between actions, most attacks get through.
 
-## Run it
+[Full results](eval/results/summary.md) · [One-minute demo video](docs/demo.mp4) · [Terminal recording](docs/demo.cast)
 
-With Python 3.11 or newer installed, run this command from the checkout. It creates a local virtual environment, generates the benchmark, refreshes the tables and figures, and fetches checksum-pinned public examples. The saved benign model trace is reused so an Ollama installation is optional for reproduction.
+## What it does not do
+
+- All attack numbers come from made-up data. The rules for making that data are in the [test method](eval/README.md).
+- If the attacker leaves no name tag and does not touch a trap, it catches 67 of 136 fast attacks.
+- Slow attackers mostly get through.
+- Stolen AI gateway keys are caught in only 49 of 200 cases.
+- Some normal work sets it off. An engineer fixing a permission problem raised an alarm in 352 of 1519 sessions.
+- On [one hour of real logs](eval/results/public.json) the rate limit fired on a real Terraform account. Most CanaryPulse rules could not run there, because they need 30 days of history.
+- The Splunk check uses small test files, not a full log index.
+- The AI agent timing test is one short run on one machine.
+- It can say an account is behaving oddly. It cannot prove an AI agent is behind it.
+
+## How it works
+
+**1. Six signals.** Each one looks for one kind of odd behavior.
+
+| Signal | What it looks for |
+| --- | --- |
+| Canary tripwire | Someone used a fake key that was planted as a trap |
+| New services | An account suddenly uses many services it never used in 30 days |
+| Error pivots | An account is refused, then at once tries something a little different |
+| Machine cadence | Looking around, then making changes, in fast bursts with pauses |
+| Pooled key | One AI gateway key is used from several new networks |
+| Name tags | Attack tools that label their own work, such as `pentest-i041` |
+
+**2. Two must agree.** A trap being touched raises an alarm on its own. Anything else needs two signals on the same session. One signal alone is only a lead to look into.
+
+**3. History per role.** The project learns what each role normally does. A call counts as normal only after the role has used it on two different days.
+
+**4. Safe response.** It never locks out a shared CI role or an emergency account by itself. It writes a plan and asks a person. It also checks that the plan closes every path the attacker has, and counts the CI jobs the plan would break.
+
+**5. No AI in the decision.** The detection and response code uses fixed rules. A language model is used only in one test, to act as a harmless agent.
+
+Each signal has its own folder in [detections/](detections/) with a write-up, the Splunk query, the SQL query and test cases.
+
+## Try it
+
+You need Python 3.11 or newer.
+
+```shell
+python -m pip install -e ".[dev]"
+python -m pytest -q
+canarypulse demo --out .local/case
+canarypulse demo --case ci
+```
+
+To rebuild every number and chart from scratch (about seven minutes, needs git):
 
 ```shell
 python reproduce.py
 ```
 
-For an installed editable checkout:
+To check your own CloudTrail file:
 
 ```shell
-python -m pip install -e ".[dev]"
-canarypulse demo --out .local/case
-canarypulse demo --case ci
-canarypulse verify tests/fixtures/ci-graph.json tests/fixtures/ci-proposal.json
-canarypulse query novel_service_fanout spl
 canarypulse detect my-cloudtrail.json --history earlier-trail.json --out .local/review
-canarypulse reproduce --quick
-python -m pytest -q
 ```
 
-To observe new local requests, run `canarypulse serve --events .local/sensor.ndjson` in one terminal. Point a test client at the printed loopback endpoint. Run `canarypulse detect .local/sensor.ndjson --format normalized` in a second terminal to review the event journal.
+More commands: `canarypulse --help`.
 
-The sensor demo starts and stops its own loopback endpoint. The other demo cases are developer, CI and gateway. The detect command reads a CloudTrail Records envelope, an array or NDJSON. For normalized input, use `--format normalized --as-of EPOCH_MILLISECONDS` to restrict evidence to events already delivered. With CloudTrail source files, missing historical arrival time precludes latency measurement. Supply `--inventory` with trusted `canary_ids` and `change_roles` arrays to register owned keys or lower alert severity during approved changes.
+## How it was checked
 
-## What runs where
+- **Tests.** 44 automated tests cover the signals, the response rules and the data generator.
+- **Splunk.** Every query was run in a real Splunk container and gave the same rows as the SQL version. A broken copy of each query was correctly rejected. [How to run it](docs/splunk-parity.md) · [Saved result](eval/results/parity.json)
+- **Fair scoring.** The test data never tells a signal the answer. Attacks and normal jobs are built from the same list of real AWS call names, and a test enforces this.
+- **Repeatable.** Running the full test twice gives the same numbers.
+- **Response rules.** Random inputs are thrown at the policy to confirm it never auto-locks a protected account. Four incomplete response plans are each shown to leave the attacker a way in. Install OPA 1.23.0 and Regal 0.43.0, then run `python scripts/check_policy.py`.
+- **Traps.** `python scripts/check_bait.py` confirms the fake keys look real to two common secret scanners. [Trap setup, including a real AWS option](docs/deployment-notes.md)
+- **Agent timing.** A local model ran a small agent loop against the decoy. [Measured gaps](eval/results/local-model-gaps.png)
 
-- **Detection.** The editable query templates live in detections/. Historical context is keyed to the role, sessions to the credential, with a five-minute idle split. A registered tripwire or two signal families can produce an alert. The case packet returns evidence IDs.
-- **Validation.** The official Splunk container ran all six detector searches and the correlation search against DuckDB fixtures. Every deliberate dropped-result mutation failed comparison. The local run used Splunk 10.0.1. The repository includes a GitHub Actions parity job. [Run the harness](docs/splunk-parity.md).
-- **Evaluation.** Ten seeds tune thresholds and ten independent seeds score them. The benchmark records per-incident evidence availability, detection time and action counts before detection and simulated containment. [Protocol](eval/README.md) · [Held-out JSON](eval/results/evaluation.json) · [External trace results](eval/results/public.json) · [Network count](eval/results/recall-by-networks.png) · [Baseline overlap](eval/results/recall-by-overlap.png).
-- **Deception.** The local MCP sensor and endpoint-pinned AWS/gateway demo use inert identifiers. An optional monitored-account deployment recipe lives in docs/live-canary/. The benign local model only chooses read-only status tools. The scripted demo also presents the endpoint-pinned credential to local STS and gateway endpoints. [Modes](docs/deployment-notes.md) · [Observed timing](eval/results/local-model-gaps.png).
-- **Response.** The policy returns explicit rule IDs and reasons. The schema distinguishes a registered decoy from a protected identity. Malformed requests block. The graph verifier reports a witness path when an incomplete plan leaves a resource reachable. The demo counts two interrupted jobs under the hypothetical owner-approved shared-role revocation. Actions stay in dry run. [Policy and graph](docs/containment.md).
-- **Scope and evidence.** [Threat model](docs/threat-model.md) · [Telemetry fields](docs/data-sources.md) · [Claims ledger](docs/claims-and-sources.md).
+## More detail
 
-[Specification checkpoints and execution scope](docs/spec-checkpoints.md)
-
-## Local validation
-
-The Python suite covers role normalization, event visibility, detector fixtures, canary handling, property-based policy tests, evidence packets, held-out gates and four verifier negative controls. Install OPA 1.23.0 and Regal 0.43.0 to run `python scripts/check_policy.py`. Use `python scripts/check_bait.py` to test generated identifiers against two pinned scanner patterns. Re-record the local model with `python -m canarypulse.deception.llm_client --model MODEL --out eval/results/local-model.json` while Ollama is serving. Timing varies with the machine and model state.
-
-A local build can exercise every query engine without publishing the repository. Hosted Actions and live-account canaries require their own environment.
-
-Verification records include [Splunk row comparisons](eval/results/parity.json), [OPA results](eval/results/policy.json), and an [example evidence packet](eval/results/example-case/case.json).
+- [Test method](eval/README.md)
+- [Threat model](docs/threat-model.md)
+- [Log sources and timing](docs/data-sources.md)
+- [Response rules](docs/containment.md)
+- [Sources for outside claims](docs/claims-and-sources.md)
+- [What was run and when](docs/spec-checkpoints.md)
+- [Example case file](eval/results/example-case/case.md)

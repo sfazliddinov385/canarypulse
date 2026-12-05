@@ -2,7 +2,7 @@
 
 ## Goal
 
-Identify a sequence of denied operations followed by changes in the next observed call.
+Identify denied calls to operations the role has no history of using, each followed quickly by a different call.
 
 ## ATT&CK hypothesis
 
@@ -10,15 +10,15 @@ Identify a sequence of denied operations followed by changes in the next observe
 
 ## Strategy
 
-Within one credential session, compare the API and argument digest to the preceding denied request. Count eligible changes across multiple APIs. Use the configured time bound and rate.
+Within one credential session, count denials on operations outside the role's 30-day history. Compare the API and argument digest of the next call to the denied one. Require the configured number of such denials, several APIs and the configured share of changed follow-ups inside the time bound. Denials on familiar operations are ignored: a posture scanner is refused the same calls every day and a Terraform run sees occasional refusals on calls it always makes.
 
 ## Blind spots
 
-Equal CloudTrail timestamps cannot establish order. An isolated denied call gives insufficient context.
+Equal CloudTrail timestamps cannot establish order. An isolated denied call gives insufficient context. A cold role has no history, so this signal cannot fire for it. A caller that stays inside the role's usual operations, or pre-checks permissions, produces no novel denials.
 
 ## Expected false positives
 
-Engineers debugging permissions and cloud posture scanners.
+Engineers debugging access to an operation they have not used before. Incident responders exploring from a rarely used role. A posture scanner on the first days after its scope grows.
 
 ## Validation
 

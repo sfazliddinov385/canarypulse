@@ -11,73 +11,163 @@ from eval.figures import render
 from eval.run_eval import SIGNALS, run
 
 
+def pct(cell):
+    if not cell or not cell["total"]:
+        return "—"
+    lo, hi = cell["ci95"]
+    return f"{cell['hits']}/{cell['total']} ({cell['recall']:.1%}, {lo:.1%}–{hi:.1%})"
+
+
 def summary(report):
-    combined = report["metrics"]["combined"]
-    naive = report["metrics"]["naive"]
+    found = report["incidents"]
 
     def row(name, rule):
-        lo, hi = rule["ci95"]
+        timing = report["metrics"][rule]["detection_seconds"]
 
         def latency(source):
-            x = rule["detection_seconds"][source]["median"]
-            return "—" if x is None else f"{x:.1f} s"
+            x = timing[source]["median"]
+            return "—" if x is None else f"{x:.0f} s"
 
         return (
-            f"| {name} | {rule['hits']}/{rule['total']} ({rule['recall']:.1%}, {lo:.1%}–{hi:.1%}) "
-            f"| {rule['false_alerts_per_day']:.2f} | {latency('cloudtrail')} | {latency('decoy')} | {latency('gateway')} |"
+            f"| {name} | {pct(found['machine_pace'][rule])} | {pct(found['all'][rule])} "
+            f"| {report['metrics'][rule]['false_alerts_per_day']:.2f} "
+            f"| {latency('cloudtrail')} | {latency('gateway')} | {latency('decoy')} |"
         )
 
     return "\n".join(
         [
-            "| Rule | Held-out session recall (95% Wilson interval) | False alerts/day | CloudTrail median | Decoy median | Gateway median |",
-            "| --- | --- | ---: | ---: | ---: | ---: |",
-            row("Combined", combined),
-            row("Rate only (tuned)", naive),
-            row("Rate only (55/min reference)", report["metrics"]["naive_reference"]),
+            "| Rule | Machine-pace incidents found (95% Wilson interval) | All incidents found "
+            "| False pages/day | CloudTrail median | Gateway median | Decoy median |",
+            "| --- | --- | --- | ---: | ---: | ---: | ---: |",
+            row("Combined", "combined"),
+            row("Rate only (tuned)", "naive"),
+            row("Rate only (55/min reference)", "naive_reference"),
         ]
     )
 
 
+def readme_block(report):
+    """The plain-language results table and note that sit at the top of the README."""
+    found = report["incidents"]
+
+    def cell(c):
+        return f"{c['hits']} of {c['total']} ({c['recall']:.0%})"
+
+    def wait(rule, source):
+        x = report["metrics"][rule]["detection_seconds"][source]["median"]
+        if x is None:
+            return "n/a"
+        return f"{x / 60:.0f} min" if x >= 90 else f"{x:.0f} s"
+
+    rows = [
+        ("CanaryPulse (all rules together)", "combined"),
+        ("Simple rate limit, best setting", "naive"),
+        ("Simple rate limit, 55 calls a minute", "naive_reference"),
+    ]
+    table = [
+        "| Method | Fast attacks caught | All attacks caught | False alarms per day "
+        "| Typical time to alert (CloudTrail) |",
+        "| --- | --- | --- | ---: | ---: |",
+    ]
+    for name, rule in rows:
+        table.append(
+            f"| {name} | {cell(found['machine_pace'][rule])} | {cell(found['all'][rule])} "
+            f"| {report['metrics'][rule]['false_alerts_per_day']:.1f} | {wait(rule, 'cloudtrail')} |"
+        )
+    note = (
+        f"These numbers come from a test on {report['events'] / 1e6:.1f} million made-up log events "
+        f"across 20 pretend cloud accounts, 30 days each. The rules were tuned on 10 accounts and "
+        f"scored on the other 10, which held {report['held_incidents']} planted attacks and "
+        f"{report['held_benign_sessions']:,} normal sessions. A fast attack leaves 2 seconds or "
+        f"less between actions, or copies the timing AWS published for a real case "
+        f"({report['machine_incidents']} of the attacks). False alarms per day "
+        "assumes the daily workload of a small company. CloudTrail logs arrive a few minutes late, "
+        "and that delay is included in the time to alert."
+    )
+    return "\n".join(table) + "\n\n" + note
+
+
 def report_tables(report, out):
     result = report["metrics"]
+    found = report["incidents"]
     lines = [
         "# Held-out operating results",
         "",
+        "Recall counts injected incidents, each once. False pages per day apply the declared "
+        "daily session mix in eval/benign/archetypes.py to each job type's measured page rate.",
+        "",
         summary(report),
+        "",
+        "## Recall by pace",
+        "",
+        "| Gap between actions | Incidents found |",
+        "| --- | --- |",
+    ]
+    order = sorted(
+        found["by_pace"], key=lambda k: (k != "published", float(k) if k != "published" else 0)
+    )
+    for pace in order:
+        label = "MadPot profile" if pace == "published" else f"{pace} s"
+        lines.append(f"| {label} | {pct(found['by_pace'][pace])} |")
+    lines += [
+        "",
+        "## Recall by entry and by visible giveaways",
+        "",
+        "| Slice | Incidents found |",
+        "| --- | --- |",
+    ]
+    for entry, cell in found["by_entry"].items():
+        lines.append(f"| Entry: {entry} | {pct(cell)} |")
+    lines.append(f"| No self-label and no bait touched | {pct(found['no_label_no_bait'])} |")
+    lines.append(
+        f"| Machine pace, no self-label, no bait touched | {pct(found['machine_no_label_no_bait'])} |"
+    )
+    for flag, cell in found["by_adaptive"].items():
+        lines.append(f"| Retries after a denial: {flag} | {pct(cell)} |")
+    lines += [
+        "",
+        f"{found['labelled']} of {report['held_incidents']} incidents carried a self-label and "
+        f"{found['bait_touched']} touched registered bait.",
         "",
         "## Removing one signal",
         "",
-        "| Removed signal | Hits | Recall | Lost hits |",
-        "| --- | ---: | ---: | ---: |",
+        "| Removed signal | Incidents found | Lost |",
+        "| --- | ---: | ---: |",
     ]
+    base = found["all"]["combined"]["hits"]
     for name in SIGNALS:
-        m = result["without_" + name]
-        lines.append(
-            f"| {name} | {m['hits']} | {m['recall']:.1%} | {result['combined']['hits'] - m['hits']} |"
-        )
+        cell = found["all"]["without_" + name]
+        lines.append(f"| {name} | {cell['hits']} | {base - cell['hits']} |")
     lines += [
         "",
         "## Legitimate jobs that paged",
         "",
-        "| Job type | Combined | Rate only |",
-        "| --- | ---: | ---: |",
+        "| Job type | Sessions/day in the mix | Paged | Lower-severity lead only | Rate rule (tuned) |",
+        "| --- | ---: | ---: | ---: | ---: |",
     ]
+    from eval.run_eval import MIX
+
     for family, count in result["combined"]["false_by_family"].items():
-        lines.append(f"| {family} | {count} | {result['naive']['false_by_family'][family]} |")
+        n = result["combined"]["benign_sessions_by_family"][family]
+        leads = result["any_severity"]["false_by_family"][family] - count
+        lines.append(
+            f"| {family} | {MIX[family]:g} | {count}/{n} | {leads}/{n} "
+            f"| {result['naive']['false_by_family'][family]}/{n} |"
+        )
     lines += [
         "",
         "## Individual detectors",
         "",
-        "| Detector | Detected sessions | Recall (95% Wilson interval) | False alerts/day |",
-        "| --- | ---: | --- | ---: |",
+        "| Detector | Incidents with the signal | False signals/day |",
+        "| --- | --- | ---: |",
     ]
     for name in SIGNALS:
-        m = result[name]
-        lo, hi = m["ci95"]
         lines.append(
-            f"| {name} | {m['hits']}/{m['total']} | {m['recall']:.1%} ({lo:.1%}–{hi:.1%}) | {m['false_alerts_per_day']:.3f} |"
+            f"| {name} | {pct(found['all'][name])} | {result[name]['false_alerts_per_day']:.2f} |"
         )
     lines += [
+        "",
+        "A single signal is a hunting lead. Only a registered canary or two agreeing signals page.",
         "",
         "## Detection and response",
         "",
@@ -133,23 +223,8 @@ def main():
             body = readme.read_text(encoding="utf-8")
             before, tail = body.split(start, 1)
             _, after = tail.split(end, 1)
-            narrative = (
-                f"The replay used {report['events']:,} events across twenty 30-day environments. "
-                f"The ten held-out seeds contained {report['held_sessions']:,} incident sessions in {report['held_incidents']} incidents "
-                f"and {report['held_benign_sessions']:,} benign sessions. "
-                f"The combined detector identified {report['held_incident_hits']} incidents at least once. "
-                "The latency columns include delivery and polling delay for detected sessions."
-            )
             readme.write_text(
-                before
-                + start
-                + "\n\n"
-                + summary(report)
-                + "\n\n"
-                + narrative
-                + "\n\n"
-                + end
-                + after,
+                before + start + "\n\n" + readme_block(report) + "\n\n" + end + after,
                 encoding="utf-8",
             )
         if not all(report["gates"].values()):

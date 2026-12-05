@@ -24,7 +24,7 @@ NAMES = {
 
 
 def render(out):
-    rows = json.loads((out / "held-sessions.json").read_text())
+    rows = json.loads((out / "held-incidents.json").read_text())
     for row in rows:
         row["overlap_bin"] = min(1.0, int(row["observed_baseline_overlap"] * 4 + 0.5) / 4)
     for field, xlabel, filename in [
@@ -36,7 +36,7 @@ def render(out):
         ),
         (
             "observed_networks",
-            "Distinct source networks observed in the session",
+            "Distinct source networks observed in the incident",
             "recall-by-networks",
         ),
     ]:
@@ -53,6 +53,8 @@ def render(out):
             for x in xs:
                 group = [r for r in rows if r[field] == x]
                 points.append(sum(r["detected"][detector] is not None for r in group) / len(group))
+            if detector != "combined" and field == "pace":
+                pass
             ax.plot(
                 xs,
                 points,
@@ -65,9 +67,9 @@ def render(out):
             ax.set_xscale("log")
         ax.set(
             xlabel=xlabel,
-            ylabel="Session recall",
+            ylabel="Share of incidents found",
             ylim=(-0.04, 1.04),
-            title="Credential misuse in held-out synthetic sessions",
+            title="Injected incidents in held-out synthetic environments",
         )
         ax.grid(alpha=0.2)
         ax.legend(loc="center left", bbox_to_anchor=(1, 0.5), frameon=False)
