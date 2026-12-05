@@ -1,0 +1,1502 @@
+[
+  {
+    "incident": "s60d0x",
+    "seed": 60,
+    "credentials": 8,
+    "networks": 2,
+    "burst": true,
+    "start": 1706759936000,
+    "detected": {
+      "combined": 1706763600000,
+      "shared_new_source": 1706763600000,
+      "session_only": null,
+      "naive": 1706760240000,
+      "without_shared_new_source": 1706774400000
+    }
+  },
+  {
+    "incident": "s60d3x",
+    "seed": 60,
+    "credentials": 8,
+    "networks": 1,
+    "burst": true,
+    "start": 1707027938000,
+    "detected": {
+      "combined": 1707030000000,
+      "shared_new_source": 1707030000000,
+      "session_only": null,
+      "naive": 1707028260000,
+      "without_shared_new_source": 1707069600000
+    }
+  },
+  {
+    "incident": "s60d6x",
+    "seed": 60,
+    "credentials": 5,
+    "networks": 1,
+    "burst": false,
+    "start": 1707284465000,
+    "detected": {
+      "combined": 1707289200000,
+      "shared_new_source": 1707289200000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": 1707300000000
+    }
+  },
+  {
+    "incident": "s60d9x",
+    "seed": 60,
+    "credentials": 3,
+    "networks": 1,
+    "burst": false,
+    "start": 1707527067000,
+    "detected": {
+      "combined": 1707530400000,
+      "shared_new_source": 1707530400000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": 1707584400000
+    }
+  },
+  {
+    "incident": "s60d12x",
+    "seed": 60,
+    "credentials": 8,
+    "networks": 2,
+    "burst": true,
+    "start": 1707832867000,
+    "detected": {
+      "combined": 1707836400000,
+      "shared_new_source": 1707836400000,
+      "session_only": null,
+      "naive": 1707833160000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s60d15x",
+    "seed": 60,
+    "credentials": 3,
+    "networks": 1,
+    "burst": false,
+    "start": 1708108693000,
+    "detected": {
+      "combined": 1708110000000,
+      "shared_new_source": 1708110000000,
+      "session_only": null,
+      "naive": 1708109100000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s60d18x",
+    "seed": 60,
+    "credentials": 7,
+    "networks": 1,
+    "burst": true,
+    "start": 1708333488000,
+    "detected": {
+      "combined": 1708335480000,
+      "shared_new_source": 1708336800000,
+      "session_only": 1708335480000,
+      "naive": 1708335480000,
+      "without_shared_new_source": 1708335480000
+    }
+  },
+  {
+    "incident": "s60d21x",
+    "seed": 60,
+    "credentials": 8,
+    "networks": 1,
+    "burst": true,
+    "start": 1708636437000,
+    "detected": {
+      "combined": 1708639200000,
+      "shared_new_source": 1708639200000,
+      "session_only": null,
+      "naive": 1708638240000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s60d24x",
+    "seed": 60,
+    "credentials": 3,
+    "networks": 1,
+    "burst": false,
+    "start": 1708827094000,
+    "detected": {
+      "combined": 1708830000000,
+      "shared_new_source": 1708830000000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s60d27x",
+    "seed": 60,
+    "credentials": 2,
+    "networks": 1,
+    "burst": true,
+    "start": 1709137129000,
+    "detected": {
+      "combined": 1709136300000,
+      "shared_new_source": null,
+      "session_only": 1709136300000,
+      "naive": 1709138280000,
+      "without_shared_new_source": 1709136300000
+    }
+  },
+  {
+    "incident": "s61d1x",
+    "seed": 61,
+    "credentials": 2,
+    "networks": 1,
+    "burst": true,
+    "start": 1706840686000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": 1706841000000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s61d4x",
+    "seed": 61,
+    "credentials": 6,
+    "networks": 1,
+    "burst": true,
+    "start": 1707114732000,
+    "detected": {
+      "combined": 1707116400000,
+      "shared_new_source": 1707116400000,
+      "session_only": null,
+      "naive": 1707115020000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s61d7x",
+    "seed": 61,
+    "credentials": 5,
+    "networks": 2,
+    "burst": true,
+    "start": 1707421955000,
+    "detected": {
+      "combined": 1707422400000,
+      "shared_new_source": 1707422400000,
+      "session_only": null,
+      "naive": 1707422220000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s61d10x",
+    "seed": 61,
+    "credentials": 2,
+    "networks": 2,
+    "burst": true,
+    "start": 1707625224000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": 1707625560000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s61d13x",
+    "seed": 61,
+    "credentials": 2,
+    "networks": 1,
+    "burst": true,
+    "start": 1707882012000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": 1707882300000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s61d16x",
+    "seed": 61,
+    "credentials": 4,
+    "networks": 2,
+    "burst": false,
+    "start": 1708189244000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s61d19x",
+    "seed": 61,
+    "credentials": 8,
+    "networks": 1,
+    "burst": true,
+    "start": 1708431076000,
+    "detected": {
+      "combined": 1708434000000,
+      "shared_new_source": 1708434000000,
+      "session_only": null,
+      "naive": 1708431360000,
+      "without_shared_new_source": 1708437600000
+    }
+  },
+  {
+    "incident": "s61d22x",
+    "seed": 61,
+    "credentials": 3,
+    "networks": 2,
+    "burst": false,
+    "start": 1708697898000,
+    "detected": {
+      "combined": 1708732800000,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": 1708732800000
+    }
+  },
+  {
+    "incident": "s61d25x",
+    "seed": 61,
+    "credentials": 3,
+    "networks": 2,
+    "burst": true,
+    "start": 1708931209000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": 1708931520000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s61d28x",
+    "seed": 61,
+    "credentials": 7,
+    "networks": 2,
+    "burst": false,
+    "start": 1709217457000,
+    "detected": {
+      "combined": 1709222400000,
+      "shared_new_source": 1709222400000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s62d2x",
+    "seed": 62,
+    "credentials": 3,
+    "networks": 1,
+    "burst": true,
+    "start": 1706968693000,
+    "detected": {
+      "combined": 1706972400000,
+      "shared_new_source": 1706972400000,
+      "session_only": null,
+      "naive": 1706969040000,
+      "without_shared_new_source": 1706972400000
+    }
+  },
+  {
+    "incident": "s62d5x",
+    "seed": 62,
+    "credentials": 6,
+    "networks": 2,
+    "burst": true,
+    "start": 1707204509000,
+    "detected": {
+      "combined": 1707210000000,
+      "shared_new_source": 1707210000000,
+      "session_only": null,
+      "naive": 1707204780000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s62d8x",
+    "seed": 62,
+    "credentials": 6,
+    "networks": 1,
+    "burst": true,
+    "start": 1707496208000,
+    "detected": {
+      "combined": 1707498000000,
+      "shared_new_source": 1707498000000,
+      "session_only": null,
+      "naive": 1707496500000,
+      "without_shared_new_source": 1707498000000
+    }
+  },
+  {
+    "incident": "s62d11x",
+    "seed": 62,
+    "credentials": 2,
+    "networks": 1,
+    "burst": true,
+    "start": 1707711846000,
+    "detected": {
+      "combined": 1707714000000,
+      "shared_new_source": 1707714000000,
+      "session_only": null,
+      "naive": 1707712140000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s62d14x",
+    "seed": 62,
+    "credentials": 7,
+    "networks": 2,
+    "burst": true,
+    "start": 1707971784000,
+    "detected": {
+      "combined": 1707976800000,
+      "shared_new_source": 1707976800000,
+      "session_only": null,
+      "naive": 1707974760000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s62d17x",
+    "seed": 62,
+    "credentials": 6,
+    "networks": 1,
+    "burst": true,
+    "start": 1708225176000,
+    "detected": {
+      "combined": 1708228800000,
+      "shared_new_source": 1708228800000,
+      "session_only": null,
+      "naive": 1708225440000,
+      "without_shared_new_source": 1708239600000
+    }
+  },
+  {
+    "incident": "s62d20x",
+    "seed": 62,
+    "credentials": 4,
+    "networks": 1,
+    "burst": false,
+    "start": 1708545199000,
+    "detected": {
+      "combined": 1708545600000,
+      "shared_new_source": 1708545600000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s62d23x",
+    "seed": 62,
+    "credentials": 3,
+    "networks": 1,
+    "burst": true,
+    "start": 1708753769000,
+    "detected": {
+      "combined": 1708758000000,
+      "shared_new_source": 1708758000000,
+      "session_only": null,
+      "naive": 1708754940000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s62d26x",
+    "seed": 62,
+    "credentials": 7,
+    "networks": 1,
+    "burst": true,
+    "start": 1709069704000,
+    "detected": {
+      "combined": 1709074620000,
+      "shared_new_source": 1709074800000,
+      "session_only": 1709074620000,
+      "naive": 1709070000000,
+      "without_shared_new_source": 1709074620000
+    }
+  },
+  {
+    "incident": "s62d29x",
+    "seed": 62,
+    "credentials": 6,
+    "networks": 1,
+    "burst": true,
+    "start": 1709301707000,
+    "detected": {
+      "combined": 1709305200000,
+      "shared_new_source": 1709305200000,
+      "session_only": null,
+      "naive": 1709302080000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s63d0x",
+    "seed": 63,
+    "credentials": 3,
+    "networks": 2,
+    "burst": false,
+    "start": 1706780814000,
+    "detected": {
+      "combined": 1706785200000,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": 1706785200000
+    }
+  },
+  {
+    "incident": "s63d3x",
+    "seed": 63,
+    "credentials": 6,
+    "networks": 2,
+    "burst": false,
+    "start": 1707006545000,
+    "detected": {
+      "combined": 1707008400000,
+      "shared_new_source": 1707008400000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s63d6x",
+    "seed": 63,
+    "credentials": 7,
+    "networks": 1,
+    "burst": false,
+    "start": 1707314144000,
+    "detected": {
+      "combined": 1707318000000,
+      "shared_new_source": 1707318000000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s63d9x",
+    "seed": 63,
+    "credentials": 2,
+    "networks": 1,
+    "burst": false,
+    "start": 1707534564000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s63d12x",
+    "seed": 63,
+    "credentials": 3,
+    "networks": 2,
+    "burst": false,
+    "start": 1707848064000,
+    "detected": {
+      "combined": 1707850800000,
+      "shared_new_source": 1707850800000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s63d15x",
+    "seed": 63,
+    "credentials": 7,
+    "networks": 1,
+    "burst": false,
+    "start": 1708095967000,
+    "detected": {
+      "combined": 1708099200000,
+      "shared_new_source": 1708099200000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s63d18x",
+    "seed": 63,
+    "credentials": 2,
+    "networks": 1,
+    "burst": true,
+    "start": 1708364194000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": 1708364460000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s63d21x",
+    "seed": 63,
+    "credentials": 7,
+    "networks": 2,
+    "burst": false,
+    "start": 1708581916000,
+    "detected": {
+      "combined": 1708585200000,
+      "shared_new_source": 1708585200000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": 1708628400000
+    }
+  },
+  {
+    "incident": "s63d24x",
+    "seed": 63,
+    "credentials": 4,
+    "networks": 2,
+    "burst": true,
+    "start": 1708863033000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": 1708863360000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s63d27x",
+    "seed": 63,
+    "credentials": 6,
+    "networks": 2,
+    "burst": false,
+    "start": 1709137269000,
+    "detected": {
+      "combined": 1709137680000,
+      "shared_new_source": 1709139600000,
+      "session_only": 1709137680000,
+      "naive": 1709137800000,
+      "without_shared_new_source": 1709137680000
+    }
+  },
+  {
+    "incident": "s64d1x",
+    "seed": 64,
+    "credentials": 5,
+    "networks": 1,
+    "burst": false,
+    "start": 1706905287000,
+    "detected": {
+      "combined": 1706905620000,
+      "shared_new_source": 1706907600000,
+      "session_only": 1706905620000,
+      "naive": null,
+      "without_shared_new_source": 1706905620000
+    }
+  },
+  {
+    "incident": "s64d4x",
+    "seed": 64,
+    "credentials": 7,
+    "networks": 1,
+    "burst": true,
+    "start": 1707167670000,
+    "detected": {
+      "combined": 1707170400000,
+      "shared_new_source": 1707170400000,
+      "session_only": null,
+      "naive": 1707167940000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s64d7x",
+    "seed": 64,
+    "credentials": 8,
+    "networks": 2,
+    "burst": false,
+    "start": 1707354828000,
+    "detected": {
+      "combined": 1707357600000,
+      "shared_new_source": 1707357600000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": 1707364800000
+    }
+  },
+  {
+    "incident": "s64d10x",
+    "seed": 64,
+    "credentials": 4,
+    "networks": 1,
+    "burst": false,
+    "start": 1707669687000,
+    "detected": {
+      "combined": 1707670800000,
+      "shared_new_source": 1707670800000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s64d13x",
+    "seed": 64,
+    "credentials": 7,
+    "networks": 1,
+    "burst": true,
+    "start": 1707901260000,
+    "detected": {
+      "combined": 1707904800000,
+      "shared_new_source": 1707904800000,
+      "session_only": null,
+      "naive": 1707902940000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s64d16x",
+    "seed": 64,
+    "credentials": 7,
+    "networks": 1,
+    "burst": true,
+    "start": 1708154230000,
+    "detected": {
+      "combined": 1708150500000,
+      "shared_new_source": 1708156800000,
+      "session_only": 1708150500000,
+      "naive": 1708156080000,
+      "without_shared_new_source": 1708150500000
+    }
+  },
+  {
+    "incident": "s64d19x",
+    "seed": 64,
+    "credentials": 7,
+    "networks": 2,
+    "burst": false,
+    "start": 1708403944000,
+    "detected": {
+      "combined": 1708408800000,
+      "shared_new_source": 1708408800000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s64d22x",
+    "seed": 64,
+    "credentials": 7,
+    "networks": 1,
+    "burst": false,
+    "start": 1708711896000,
+    "detected": {
+      "combined": 1708714800000,
+      "shared_new_source": 1708714800000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s64d25x",
+    "seed": 64,
+    "credentials": 5,
+    "networks": 2,
+    "burst": false,
+    "start": 1708918342000,
+    "detected": {
+      "combined": 1708923600000,
+      "shared_new_source": 1708923600000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s64d28x",
+    "seed": 64,
+    "credentials": 2,
+    "networks": 1,
+    "burst": false,
+    "start": 1709184529000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s65d2x",
+    "seed": 65,
+    "credentials": 5,
+    "networks": 1,
+    "burst": false,
+    "start": 1706919067000,
+    "detected": {
+      "combined": 1706922000000,
+      "shared_new_source": 1706922000000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s65d5x",
+    "seed": 65,
+    "credentials": 2,
+    "networks": 1,
+    "burst": true,
+    "start": 1707238810000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": 1707239100000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s65d8x",
+    "seed": 65,
+    "credentials": 2,
+    "networks": 1,
+    "burst": false,
+    "start": 1707447759000,
+    "detected": {
+      "combined": 1707458400000,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": 1707458400000
+    }
+  },
+  {
+    "incident": "s65d11x",
+    "seed": 65,
+    "credentials": 7,
+    "networks": 2,
+    "burst": true,
+    "start": 1707734700000,
+    "detected": {
+      "combined": 1707739200000,
+      "shared_new_source": 1707739200000,
+      "session_only": null,
+      "naive": 1707737220000,
+      "without_shared_new_source": 1707739200000
+    }
+  },
+  {
+    "incident": "s65d14x",
+    "seed": 65,
+    "credentials": 5,
+    "networks": 1,
+    "burst": false,
+    "start": 1707956322000,
+    "detected": {
+      "combined": 1707958800000,
+      "shared_new_source": 1707958800000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s65d17x",
+    "seed": 65,
+    "credentials": 6,
+    "networks": 1,
+    "burst": true,
+    "start": 1708251362000,
+    "detected": {
+      "combined": 1708254000000,
+      "shared_new_source": 1708254000000,
+      "session_only": null,
+      "naive": 1708251780000,
+      "without_shared_new_source": 1708268400000
+    }
+  },
+  {
+    "incident": "s65d20x",
+    "seed": 65,
+    "credentials": 6,
+    "networks": 1,
+    "burst": true,
+    "start": 1708476625000,
+    "detected": {
+      "combined": 1708480800000,
+      "shared_new_source": 1708480800000,
+      "session_only": null,
+      "naive": 1708479060000,
+      "without_shared_new_source": 1708509600000
+    }
+  },
+  {
+    "incident": "s65d23x",
+    "seed": 65,
+    "credentials": 6,
+    "networks": 1,
+    "burst": true,
+    "start": 1708806841000,
+    "detected": {
+      "combined": 1708808400000,
+      "shared_new_source": 1708808400000,
+      "session_only": null,
+      "naive": 1708807200000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s65d26x",
+    "seed": 65,
+    "credentials": 5,
+    "networks": 1,
+    "burst": true,
+    "start": 1709062099000,
+    "detected": {
+      "combined": 1709064000000,
+      "shared_new_source": 1709064000000,
+      "session_only": null,
+      "naive": 1709062440000,
+      "without_shared_new_source": 1709064000000
+    }
+  },
+  {
+    "incident": "s65d29x",
+    "seed": 65,
+    "credentials": 2,
+    "networks": 1,
+    "burst": true,
+    "start": 1709316786000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": 1709317200000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s66d0x",
+    "seed": 66,
+    "credentials": 3,
+    "networks": 1,
+    "burst": false,
+    "start": 1706757220000,
+    "detected": {
+      "combined": 1706760000000,
+      "shared_new_source": 1706760000000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s66d3x",
+    "seed": 66,
+    "credentials": 8,
+    "networks": 1,
+    "burst": false,
+    "start": 1707064250000,
+    "detected": {
+      "combined": 1707066000000,
+      "shared_new_source": 1707066000000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s66d6x",
+    "seed": 66,
+    "credentials": 8,
+    "networks": 1,
+    "burst": true,
+    "start": 1707334163000,
+    "detected": {
+      "combined": 1707336000000,
+      "shared_new_source": 1707336000000,
+      "session_only": null,
+      "naive": 1707334440000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s66d9x",
+    "seed": 66,
+    "credentials": 7,
+    "networks": 1,
+    "burst": false,
+    "start": 1707575317000,
+    "detected": {
+      "combined": 1707576900000,
+      "shared_new_source": 1707577200000,
+      "session_only": 1707576900000,
+      "naive": null,
+      "without_shared_new_source": 1707576900000
+    }
+  },
+  {
+    "incident": "s66d12x",
+    "seed": 66,
+    "credentials": 3,
+    "networks": 1,
+    "burst": false,
+    "start": 1707821052000,
+    "detected": {
+      "combined": 1707822000000,
+      "shared_new_source": 1707822000000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s66d15x",
+    "seed": 66,
+    "credentials": 7,
+    "networks": 2,
+    "burst": false,
+    "start": 1708058430000,
+    "detected": {
+      "combined": 1708063200000,
+      "shared_new_source": 1708063200000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s66d18x",
+    "seed": 66,
+    "credentials": 4,
+    "networks": 1,
+    "burst": true,
+    "start": 1708341641000,
+    "detected": {
+      "combined": 1708344000000,
+      "shared_new_source": 1708344000000,
+      "session_only": null,
+      "naive": 1708341960000,
+      "without_shared_new_source": 1708344000000
+    }
+  },
+  {
+    "incident": "s66d21x",
+    "seed": 66,
+    "credentials": 7,
+    "networks": 2,
+    "burst": true,
+    "start": 1708617559000,
+    "detected": {
+      "combined": 1708621200000,
+      "shared_new_source": 1708621200000,
+      "session_only": null,
+      "naive": 1708617840000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s66d24x",
+    "seed": 66,
+    "credentials": 3,
+    "networks": 2,
+    "burst": true,
+    "start": 1708839530000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": 1708840560000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s66d27x",
+    "seed": 66,
+    "credentials": 5,
+    "networks": 2,
+    "burst": true,
+    "start": 1709145472000,
+    "detected": {
+      "combined": 1709150400000,
+      "shared_new_source": 1709150400000,
+      "session_only": null,
+      "naive": 1709145720000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s67d1x",
+    "seed": 67,
+    "credentials": 3,
+    "networks": 2,
+    "burst": true,
+    "start": 1706865030000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": 1706865300000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s67d4x",
+    "seed": 67,
+    "credentials": 8,
+    "networks": 2,
+    "burst": true,
+    "start": 1707138351000,
+    "detected": {
+      "combined": 1707141600000,
+      "shared_new_source": 1707141600000,
+      "session_only": null,
+      "naive": 1707139860000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s67d7x",
+    "seed": 67,
+    "credentials": 7,
+    "networks": 1,
+    "burst": true,
+    "start": 1707413644000,
+    "detected": {
+      "combined": 1707415200000,
+      "shared_new_source": 1707415200000,
+      "session_only": null,
+      "naive": 1707413880000,
+      "without_shared_new_source": 1707418800000
+    }
+  },
+  {
+    "incident": "s67d10x",
+    "seed": 67,
+    "credentials": 3,
+    "networks": 2,
+    "burst": true,
+    "start": 1707629306000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": 1707629580000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s67d13x",
+    "seed": 67,
+    "credentials": 5,
+    "networks": 2,
+    "burst": true,
+    "start": 1707906025000,
+    "detected": {
+      "combined": 1707912000000,
+      "shared_new_source": 1707912000000,
+      "session_only": null,
+      "naive": 1707906360000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s67d16x",
+    "seed": 67,
+    "credentials": 6,
+    "networks": 2,
+    "burst": true,
+    "start": 1708147174000,
+    "detected": {
+      "combined": 1708149600000,
+      "shared_new_source": 1708149600000,
+      "session_only": null,
+      "naive": 1708148460000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s67d19x",
+    "seed": 67,
+    "credentials": 5,
+    "networks": 1,
+    "burst": true,
+    "start": 1708421743000,
+    "detected": {
+      "combined": 1708426800000,
+      "shared_new_source": 1708426800000,
+      "session_only": null,
+      "naive": 1708424760000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s67d22x",
+    "seed": 67,
+    "credentials": 8,
+    "networks": 1,
+    "burst": true,
+    "start": 1708721996000,
+    "detected": {
+      "combined": 1708725600000,
+      "shared_new_source": 1708725600000,
+      "session_only": null,
+      "naive": 1708723980000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s67d25x",
+    "seed": 67,
+    "credentials": 3,
+    "networks": 1,
+    "burst": false,
+    "start": 1708927321000,
+    "detected": {
+      "combined": 1708930800000,
+      "shared_new_source": 1708930800000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s67d28x",
+    "seed": 67,
+    "credentials": 6,
+    "networks": 2,
+    "burst": false,
+    "start": 1709199688000,
+    "detected": {
+      "combined": 1709204400000,
+      "shared_new_source": 1709204400000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": 1709236800000
+    }
+  },
+  {
+    "incident": "s68d2x",
+    "seed": 68,
+    "credentials": 6,
+    "networks": 2,
+    "burst": true,
+    "start": 1706959999000,
+    "detected": {
+      "combined": 1706961600000,
+      "shared_new_source": 1706965200000,
+      "session_only": null,
+      "naive": 1706962080000,
+      "without_shared_new_source": 1706961600000
+    }
+  },
+  {
+    "incident": "s68d5x",
+    "seed": 68,
+    "credentials": 6,
+    "networks": 1,
+    "burst": false,
+    "start": 1707242289000,
+    "detected": {
+      "combined": 1707246000000,
+      "shared_new_source": 1707246000000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": 1707246000000
+    }
+  },
+  {
+    "incident": "s68d8x",
+    "seed": 68,
+    "credentials": 8,
+    "networks": 1,
+    "burst": true,
+    "start": 1707493496000,
+    "detected": {
+      "combined": 1707494400000,
+      "shared_new_source": 1707498000000,
+      "session_only": null,
+      "naive": 1707493740000,
+      "without_shared_new_source": 1707494400000
+    }
+  },
+  {
+    "incident": "s68d11x",
+    "seed": 68,
+    "credentials": 7,
+    "networks": 1,
+    "burst": true,
+    "start": 1707709434000,
+    "detected": {
+      "combined": 1707710400000,
+      "shared_new_source": 1707710400000,
+      "session_only": null,
+      "naive": 1707709680000,
+      "without_shared_new_source": 1707728400000
+    }
+  },
+  {
+    "incident": "s68d14x",
+    "seed": 68,
+    "credentials": 6,
+    "networks": 2,
+    "burst": true,
+    "start": 1708023092000,
+    "detected": {
+      "combined": 1708030800000,
+      "shared_new_source": 1708030800000,
+      "session_only": null,
+      "naive": 1708023360000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s68d17x",
+    "seed": 68,
+    "credentials": 3,
+    "networks": 2,
+    "burst": true,
+    "start": 1708223796000,
+    "detected": {
+      "combined": 1708254000000,
+      "shared_new_source": 1708254000000,
+      "session_only": null,
+      "naive": 1708225140000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s68d20x",
+    "seed": 68,
+    "credentials": 4,
+    "networks": 2,
+    "burst": false,
+    "start": 1708541842000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s68d23x",
+    "seed": 68,
+    "credentials": 5,
+    "networks": 2,
+    "burst": true,
+    "start": 1708745687000,
+    "detected": {
+      "combined": 1708747200000,
+      "shared_new_source": 1708747200000,
+      "session_only": null,
+      "naive": 1708747020000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s68d26x",
+    "seed": 68,
+    "credentials": 3,
+    "networks": 2,
+    "burst": true,
+    "start": 1708999253000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": 1708999560000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s68d29x",
+    "seed": 68,
+    "credentials": 8,
+    "networks": 1,
+    "burst": true,
+    "start": 1709312245000,
+    "detected": {
+      "combined": 1709316000000,
+      "shared_new_source": 1709316000000,
+      "session_only": null,
+      "naive": 1709312520000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s69d0x",
+    "seed": 69,
+    "credentials": 6,
+    "networks": 1,
+    "burst": true,
+    "start": 1706752945000,
+    "detected": {
+      "combined": 1706756400000,
+      "shared_new_source": 1706756400000,
+      "session_only": null,
+      "naive": 1706753340000,
+      "without_shared_new_source": 1706756400000
+    }
+  },
+  {
+    "incident": "s69d3x",
+    "seed": 69,
+    "credentials": 7,
+    "networks": 1,
+    "burst": true,
+    "start": 1707008547000,
+    "detected": {
+      "combined": 1707012000000,
+      "shared_new_source": 1707012000000,
+      "session_only": null,
+      "naive": 1707009720000,
+      "without_shared_new_source": 1707069600000
+    }
+  },
+  {
+    "incident": "s69d6x",
+    "seed": 69,
+    "credentials": 3,
+    "networks": 1,
+    "burst": true,
+    "start": 1707282065000,
+    "detected": {
+      "combined": 1707285600000,
+      "shared_new_source": 1707285600000,
+      "session_only": null,
+      "naive": 1707282300000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s69d9x",
+    "seed": 69,
+    "credentials": 5,
+    "networks": 1,
+    "burst": true,
+    "start": 1707539040000,
+    "detected": {
+      "combined": 1707541200000,
+      "shared_new_source": 1707541200000,
+      "session_only": null,
+      "naive": 1707539340000,
+      "without_shared_new_source": 1707588000000
+    }
+  },
+  {
+    "incident": "s69d12x",
+    "seed": 69,
+    "credentials": 4,
+    "networks": 1,
+    "burst": false,
+    "start": 1707805402000,
+    "detected": {
+      "combined": 1707807600000,
+      "shared_new_source": 1707807600000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s69d15x",
+    "seed": 69,
+    "credentials": 2,
+    "networks": 1,
+    "burst": false,
+    "start": 1708115326000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s69d18x",
+    "seed": 69,
+    "credentials": 2,
+    "networks": 1,
+    "burst": false,
+    "start": 1708327346000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s69d21x",
+    "seed": 69,
+    "credentials": 2,
+    "networks": 1,
+    "burst": true,
+    "start": 1708596808000,
+    "detected": {
+      "combined": null,
+      "shared_new_source": null,
+      "session_only": null,
+      "naive": 1708597080000,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s69d24x",
+    "seed": 69,
+    "credentials": 2,
+    "networks": 2,
+    "burst": false,
+    "start": 1708841217000,
+    "detected": {
+      "combined": 1708887600000,
+      "shared_new_source": 1708887600000,
+      "session_only": null,
+      "naive": null,
+      "without_shared_new_source": null
+    }
+  },
+  {
+    "incident": "s69d27x",
+    "seed": 69,
+    "credentials": 5,
+    "networks": 2,
+    "burst": true,
+    "start": 1709120631000,
+    "detected": {
+      "combined": 1709121600000,
+      "shared_new_source": 1709125200000,
+      "session_only": null,
+      "naive": 1709122800000,
+      "without_shared_new_source": 1709121600000
+    }
+  }
+]

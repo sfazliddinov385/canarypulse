@@ -300,7 +300,7 @@ def _signal_rows(batch):
         return {
             name: query_rows(db, name)
             for name in detector_names()
-            if name not in ("correlation", "slow_correlation")
+            if name not in ("correlation", "slow_correlation", "shared_new_source")
         }
 
 

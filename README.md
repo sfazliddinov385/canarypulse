@@ -16,11 +16,13 @@ CanaryPulse asks a different question. It does not ask "is this fast?" It asks "
 
 | Method | Fast attacks caught | Slow attacks caught | All attacks caught | False alarms per day |
 | --- | --- | --- | --- | ---: |
-| CanaryPulse (all rules together) | 210 of 240 (88%) | 206 of 241 (85%) | 522 of 600 (87%) | 0.6 |
-| Simple rate limit, best setting | 190 of 240 (79%) | 26 of 241 (11%) | 222 of 600 (37%) | 85.2 |
-| Simple rate limit, 55 calls a minute | 13 of 240 (5%) | 3 of 241 (1%) | 16 of 600 (3%) | 59.3 |
+| CanaryPulse (all rules together) | 201 of 242 (83%) | 209 of 239 (87%) | 518 of 600 (86%) | 0.7 |
+| Simple rate limit, best setting | 187 of 242 (77%) | 28 of 239 (12%) | 216 of 600 (36%) | 85.2 |
+| Simple rate limit, 55 calls a minute | 17 of 242 (7%) | 4 of 239 (2%) | 21 of 600 (4%) | 59.9 |
 
-These numbers come from a test on 8.1 million made-up log events across 20 pretend cloud accounts, 30 days each. The rules were tuned on 10 accounts and scored on 10 others that were never used for tuning, which held 600 planted attacks and 27,877 normal sessions. In two of every three attacks the attacker uses a long-lived key that its real owner also uses that day. A fast attack leaves 2 seconds or less between actions, or copies the timing AWS published for a real case. A slow attack waits a minute or more between actions. False alarms per day assumes the daily workload of a small company. A fast attack that is caught is typically flagged 4 minutes after it starts, most of which is AWS delivering its logs. A slow one takes about 49 minutes, because its evidence builds up over the day.
+These numbers come from a test on 8.2 million made-up log events across 20 pretend cloud accounts, 30 days each. The rules were tuned on 10 accounts and scored on 10 others that were never used for tuning, which held 600 planted attacks and 28,156 normal sessions. In two of every three attacks the attacker uses a long-lived key that its real owner also uses that day. A fast attack leaves 2 seconds or less between actions, or copies the timing AWS published for a real case. A slow attack waits a minute or more between actions. False alarms per day assumes the daily workload of a small company. A fast attack that is caught is typically flagged 3 minutes after it starts, most of which is AWS delivering its logs. A slow one takes about 40 minutes, because its evidence builds up over the day.
+
+A second kind of attack is counted on its own: one attacker trying several stolen keys a little each, the shape of a real break-in this project first missed. CanaryPulse catches 81 of 100 of those. Without the signal that looks across keys it catches 35 of 100.
 
 <!-- results:end -->
 
@@ -28,22 +30,24 @@ These numbers come from a test on 8.1 million made-up log events across 20 prete
 
 **How to read this**
 
-- CanaryPulse catches about 87 of every 100 attacks, fast or slow, and raises less than one false alarm a day.
-- A rate limit catches about four in five fast attacks and about one in ten slow ones. It also raises about 85 false alarms a day. No team can work with that.
+- CanaryPulse catches about 86 of every 100 attacks, fast or slow, and raises less than one false alarm a day.
+- A rate limit catches about three in four fast attacks and about one in ten slow ones. It also raises about 85 false alarms a day. No team can work with that.
 - Slow attacks are caught because the project also looks at each credential over a full day, using signals that do not depend on speed.
-- Most of the test attacks are the hard kind: the attacker steals a key that its real owner keeps using the same day. 343 of 400 of those are caught.
+- Most of the test attacks are the hard kind: the attacker steals a key that its real owner keeps using the same day. 348 of 400 of those are caught.
+- A second kind of attack, one attacker trying several stolen keys a little each, is caught 81 times in 100. Before a signal was added for it, that was 35 in 100.
 
 [Full results](eval/results/summary.md) · [One-minute demo video](docs/demo.mp4) · [Terminal recording](docs/demo.cast)
 
 ## What it does not do
 
 - All attack numbers come from made-up data. The rules for making that data are in the [test method](eval/README.md).
-- **It missed a real case.** A real AI-run AWS break-in from October 2026 was rebuilt from a public report and replayed. CanaryPulse raised no alarm, only three low-priority leads. The attacker used eight stolen identities for one to three calls each, all from one address, and these rules never look across identities. A plain rate limit caught that case's one burst. [What happened and why](docs/real-case-cyberstrikeai.md)
-- About 13 of every 100 attacks get through. Most of them use only the stolen account's normal calls and leave no name tag.
-- When the attacker works from inside the victim's own network, it catches 126 of 158. From outside it catches 396 of 442.
-- Stolen AI gateway keys are the weakest case: 158 of 200 caught.
-- Some normal work sets it off. A team shipping a new feature without telling anyone raised an alarm in 397 of 1500 sessions. An engineer fixing a permission problem did so in 108 of 817.
-- Slow attacks are caught slowly. The typical one is flagged after 49 minutes, and one in ten takes more than 8 hours.
+- **It missed a real case at first, and still misses part of it.** A real AI-run AWS break-in from October 2026 was rebuilt from a public report and replayed. The first time, CanaryPulse raised no alarm. The attacker used eight stolen identities for one to three calls each, and the rules only looked at one identity at a time. A signal that looks across identities was added because of this. It now raises an alarm on two of the attacker's four active days. It still misses the other two: a day with only one identity, and the attacker's return two weeks later, by which time the history had learned the attacker's address. [What happened and why](docs/real-case-cyberstrikeai.md)
+- About 14 of every 100 attacks get through. Most of them use only the stolen account's normal calls and leave no name tag.
+- When the attacker works from inside the victim's own network, it catches 109 of 153. From outside it catches 409 of 447.
+- Stolen AI gateway keys are the weakest case: 159 of 200 caught.
+- Some normal work sets it off. A team shipping a new feature without telling anyone raised an alarm in 401 of 1500 sessions. An engineer fixing a permission problem did so in 112 of 831. Several people moving to a new office on the same day raises one too, unless the move was registered first.
+- Slow attacks are caught slowly. The typical one is flagged after 40 minutes, and one in ten takes more than 6 hours.
+- An attacker who uses only one or two stolen keys lightly is still mostly missed: 4 of 15 in the test.
 - Shared keys are tested, but only at the volume of a small company: about three sessions a day on each engineer key. A busier key gives the daily view more chances to raise a false alarm.
 - An earlier version of this test failed its own false-alarm limit (1.04 a day against a limit of 1.0). The rules and the test were fixed and re-run on accounts never seen before. The failed run is recorded in the [test method](eval/README.md).
 - On [one hour of real logs](eval/results/public.json) the rate limit fired on a real Terraform account. Most CanaryPulse rules could not run there, because they need 30 days of history.
@@ -54,7 +58,7 @@ These numbers come from a test on 8.1 million made-up log events across 20 prete
 
 ## How it works
 
-**1. Eight signals.** Each one looks for one kind of odd behavior.
+**1. Nine signals.** Each one looks for one kind of odd behavior.
 
 | Signal | What it looks for | Works on slow attackers |
 | --- | --- | --- |
@@ -64,10 +68,11 @@ These numbers come from a test on 8.1 million made-up log events across 20 prete
 | Sensitive first use | An account does something powerful for the first time, such as making a new key | Yes |
 | Unfamiliar model | An AI gateway key asks for a model its owner never uses | Yes |
 | Name tags | Attack tools that label their own work, such as `pentest-i041` | Yes |
+| Shared new source | One address that is new to three or more identities on the same day | Yes |
 | Error pivots | An account is refused, then at once tries something a little different | No |
 | Machine cadence | Looking around, then making changes, in fast bursts with pauses | No |
 
-**2. Two must agree.** A trap being touched raises an alarm on its own. Anything else needs two signals on the same credential. One signal alone is only a lead to look into.
+**2. Two must agree.** A trap being touched raises an alarm on its own. So does one new address showing up on three or more identities in a day. Anything else needs two signals on the same credential. One signal alone is only a lead to look into.
 
 **The daily view.** Signals are checked twice: inside short sessions, and across the whole day for each credential, re-checked every hour. A patient attacker who waits an hour between steps is caught by the daily check. In the daily view a new network only counts when something else new was done from that network. Otherwise an engineer who works from a hotel in the morning and changes a permission from the office in the afternoon would look like an attacker.
 
@@ -113,13 +118,13 @@ More commands: `canarypulse --help`.
 
 ## How it was checked
 
-- **Tests.** 58 automated tests cover the signals, the response rules, the tarpit and the data generator.
-- **Splunk.** All ten queries were run in a real Splunk container and gave the same rows as the SQL version. A broken copy of each was correctly rejected. The ten searches that read raw CloudTrail records were checked the same way and matched the Python importer. [How to run it](docs/splunk-parity.md) · [Saved result](eval/results/parity.json)
-- **Fair scoring.** The test data never tells a signal the answer. Attacks and normal jobs are built from the same list of real AWS call names, and a test enforces this. The final numbers come from 10 accounts that were never looked at while the rules were being designed. Four earlier sets were looked at and thrown out, including one that failed. [Details](eval/README.md)
+- **Tests.** 59 automated tests cover the signals, the response rules, the tarpit and the data generator.
+- **Splunk.** All eleven queries were run in a real Splunk container and gave the same rows as the SQL version. A broken copy of each was correctly rejected. The eleven searches that read raw CloudTrail records were checked the same way and matched the Python importer. [How to run it](docs/splunk-parity.md) · [Saved result](eval/results/parity.json)
+- **Fair scoring.** The test data never tells a signal the answer. Attacks and normal jobs are built from the same list of real AWS call names, and a test enforces this. The final numbers come from 10 accounts that were never looked at while the rules were being designed. Five earlier sets were looked at and thrown out, including one that failed. [Details](eval/README.md)
 - **Repeatable.** Running the full test twice gives the same numbers.
 - **Response rules.** Random inputs are thrown at the policy to confirm it never auto-locks a protected account. Four incomplete response plans are each shown to leave the attacker a way in. Install OPA 1.23.0 and Regal 0.43.0, then run `python scripts/check_policy.py`.
 - **Traps.** `python scripts/check_bait.py` confirms the fake keys look real to two common secret scanners. [Trap setup, including a real AWS option](docs/deployment-notes.md)
-- **A real case.** The steps of a real AI-run break-in, taken from a public report, are replayed through the rules, and the result is saved as it came out: a miss. A test fails if the rules change and the saved result is not updated. [Write-up](docs/real-case-cyberstrikeai.md)
+- **A real case.** The steps of a real AI-run break-in, taken from a public report, are replayed through the rules. The first result was a miss, and a signal was added because of it. Both results are written up, and a test fails if the rules change and the saved result is not updated. [Write-up](docs/real-case-cyberstrikeai.md)
 - **Tarpit.** After a trap is touched, every later request from that source is slowed, up to a fixed time budget. Against a script, it added 4.0 seconds over six requests. [How it works](docs/deployment-notes.md) · [Saved measurement](eval/results/local-sensor.json)
 - **Agent timing.** A local model ran a small agent loop against the decoy. The saved run is short (four calls). A longer run of 50 calls is ready to record. [Measured gaps](eval/results/local-model-gaps.png)
 

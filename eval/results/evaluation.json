@@ -1,7 +1,7 @@
 {
   "mode": "full",
-  "events": 8134901,
-  "benign_events": 8063702,
+  "events": 8166255,
+  "benign_events": 8087471,
   "tune_seeds": [
     0,
     1,
@@ -15,19 +15,19 @@
     9
   ],
   "held_seeds": [
-    50,
-    51,
-    52,
-    53,
-    54,
-    55,
-    56,
-    57,
-    58,
-    59
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69
   ],
   "days_per_seed": 30,
-  "held_benign_sessions": 27877,
+  "held_benign_sessions": 28156,
   "held_incidents": 600,
   "threshold_trials": [
     {
@@ -43,12 +43,13 @@
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.835,
-      "false_alerts": 577,
-      "rate": 0.8880211994477424,
+      "recall": 0.83,
+      "false_alerts": 632,
+      "rate": 0.8104279161455528,
       "protected_pages": 0
     },
     {
@@ -64,12 +65,13 @@
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.835,
-      "false_alerts": 577,
-      "rate": 0.8880211994477424,
+      "recall": 0.83,
+      "false_alerts": 632,
+      "rate": 0.8104279161455528,
       "protected_pages": 0
     },
     {
@@ -85,12 +87,13 @@
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.835,
-      "false_alerts": 577,
-      "rate": 0.8880211994477424,
+      "recall": 0.83,
+      "false_alerts": 632,
+      "rate": 0.8104279161455528,
       "protected_pages": 0
     },
     {
@@ -106,12 +109,13 @@
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.835,
-      "false_alerts": 577,
-      "rate": 0.8880211994477424,
+      "recall": 0.83,
+      "false_alerts": 632,
+      "rate": 0.8104279161455528,
       "protected_pages": 0
     },
     {
@@ -127,12 +131,13 @@
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.835,
-      "false_alerts": 577,
-      "rate": 0.8880211994477424,
+      "recall": 0.83,
+      "false_alerts": 632,
+      "rate": 0.8104279161455528,
       "protected_pages": 0
     },
     {
@@ -148,12 +153,13 @@
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8333333333333334,
-      "false_alerts": 576,
-      "rate": 0.8879545327810757,
+      "recall": 0.8285714285714286,
+      "false_alerts": 631,
+      "rate": 0.8103612494788861,
       "protected_pages": 0
     },
     {
@@ -169,12 +175,13 @@
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8333333333333334,
-      "false_alerts": 576,
-      "rate": 0.8879545327810757,
+      "recall": 0.8285714285714286,
+      "false_alerts": 631,
+      "rate": 0.8103612494788861,
       "protected_pages": 0
     },
     {
@@ -190,12 +197,13 @@
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.83,
-      "false_alerts": 506,
-      "rate": 0.6654640152222894,
+      "recall": 0.8257142857142857,
+      "false_alerts": 568,
+      "rate": 0.6136249745781317,
       "protected_pages": 0
     },
     {
@@ -211,12 +219,13 @@
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.84,
-      "false_alerts": 634,
-      "rate": 1.088013226594452,
+      "recall": 0.8357142857142857,
+      "false_alerts": 686,
+      "rate": 0.9981104355288505,
       "protected_pages": 0
     },
     {
@@ -232,12 +241,13 @@
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.83,
-      "false_alerts": 506,
-      "rate": 0.6654640152222894,
+      "recall": 0.8257142857142857,
+      "false_alerts": 568,
+      "rate": 0.6136249745781317,
       "protected_pages": 0
     },
     {
@@ -253,12 +263,13 @@
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8316666666666667,
-      "false_alerts": 592,
-      "rate": 0.9642718388084811,
+      "recall": 0.8271428571428572,
+      "false_alerts": 658,
+      "rate": 0.9330677231419339,
       "protected_pages": 0
     },
     {
@@ -274,12 +285,13 @@
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.825,
-      "false_alerts": 502,
-      "rate": 0.654114770016251,
+      "recall": 0.8214285714285714,
+      "false_alerts": 564,
+      "rate": 0.609406156725297,
       "protected_pages": 0
     },
     {
@@ -295,12 +307,13 @@
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.83,
-      "false_alerts": 506,
-      "rate": 0.6654640152222894,
+      "recall": 0.8257142857142857,
+      "false_alerts": 568,
+      "rate": 0.6136249745781317,
       "protected_pages": 0
     },
     {
@@ -316,390 +329,79 @@
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.86,
-      "false_alerts": 687,
-      "rate": 0.7163372635728879,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.75,
-        "min_denied": 3,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.3,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.805,
-      "false_alerts": 298,
-      "rate": 0.6221200739738193,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 3,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.3,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.86,
-      "false_alerts": 687,
-      "rate": 0.7163372635728879,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 2,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.3,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.8616666666666667,
-      "false_alerts": 766,
-      "rate": 0.8288726886358289,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.3,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.86,
-      "false_alerts": 667,
-      "rate": 0.7006546850335162,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.3,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.86,
-      "false_alerts": 667,
-      "rate": 0.7006546850335162,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.35,
-        "min_events": 12,
-        "fast_ratio": 0.3,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.86,
-      "false_alerts": 690,
-      "rate": 0.783850195079192,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.65,
-        "min_events": 12,
-        "fast_ratio": 0.3,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.8583333333333333,
-      "false_alerts": 617,
-      "rate": 0.5297250276512631,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.3,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.86,
-      "false_alerts": 667,
-      "rate": 0.7006546850335162,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 8,
-        "fast_ratio": 0.3,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.86,
-      "false_alerts": 667,
-      "rate": 0.7006546850335162,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 15,
-        "fast_ratio": 0.3,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.86,
-      "false_alerts": 667,
-      "rate": 0.7006546850335162,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.3,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.86,
-      "false_alerts": 667,
-      "rate": 0.7006546850335162,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.8633333333333333,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.45,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.86,
-      "false_alerts": 656,
-      "rate": 0.669153368497707,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.8633333333333333,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 600000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.8633333333333333,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 1200000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.8633333333333333,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.8633333333333333,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 1,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.88,
+      "recall": 0.8514285714285714,
       "false_alerts": 751,
-      "rate": 0.9892617034563876,
+      "rate": 0.671746019435145,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.75,
+        "min_denied": 3,
+        "pivot_ratio": 0.5,
+        "min_events": 12,
+        "fast_ratio": 0.3,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8028571428571428,
+      "false_alerts": 353,
+      "rate": 0.5733394900586303,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.5,
+        "min_events": 12,
+        "fast_ratio": 0.3,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8514285714285714,
+      "false_alerts": 751,
+      "rate": 0.671746019435145,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 2,
+        "pivot_ratio": 0.5,
+        "min_events": 12,
+        "fast_ratio": 0.3,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8514285714285714,
+      "false_alerts": 830,
+      "rate": 0.7459219094871724,
       "protected_pages": 0
     },
     {
@@ -711,16 +413,347 @@
         "novel_ratio": 0.4,
         "min_denied": 4,
         "pivot_ratio": 0.5,
+        "min_events": 12,
+        "fast_ratio": 0.3,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.85,
+      "false_alerts": 737,
+      "rate": 0.6613750503961422,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.5,
+        "min_events": 12,
+        "fast_ratio": 0.3,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8514285714285714,
+      "false_alerts": 751,
+      "rate": 0.671746019435145,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.35,
+        "min_events": 12,
+        "fast_ratio": 0.3,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8514285714285714,
+      "false_alerts": 776,
+      "rate": 0.7606431100124081,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.3,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8514285714285714,
+      "false_alerts": 731,
+      "rate": 0.6067033070482285,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.3,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8514285714285714,
+      "false_alerts": 731,
+      "rate": 0.6067033070482285,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 8,
+        "fast_ratio": 0.3,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8514285714285714,
+      "false_alerts": 731,
+      "rate": 0.6067033070482285,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 15,
+        "fast_ratio": 0.3,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8514285714285714,
+      "false_alerts": 731,
+      "rate": 0.6067033070482285,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.3,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8514285714285714,
+      "false_alerts": 731,
+      "rate": 0.6067033070482285,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8542857142857143,
+      "false_alerts": 743,
+      "rate": 0.6317390230539628,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.45,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8514285714285714,
+      "false_alerts": 728,
+      "rate": 0.5961615246384453,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8542857142857143,
+      "false_alerts": 743,
+      "rate": 0.6317390230539628,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 600000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8528571428571429,
+      "false_alerts": 743,
+      "rate": 0.6317390230539628,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 1200000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8542857142857143,
+      "false_alerts": 743,
+      "rate": 0.6317390230539628,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8542857142857143,
+      "false_alerts": 743,
+      "rate": 0.6317390230539628,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 1,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.89,
+      "false_alerts": 813,
+      "rate": 0.8716974752412135,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 3,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8283333333333334,
-      "false_alerts": 629,
-      "rate": 0.5746646744097573,
+      "recall": 0.8385714285714285,
+      "false_alerts": 707,
+      "rate": 0.5154692837208661,
       "protected_pages": 0
     },
     {
@@ -730,18 +763,19 @@
         "pivot_ms": 8000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8633333333333333,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
+      "recall": 0.8542857142857143,
+      "false_alerts": 743,
+      "rate": 0.6317390230539628,
       "protected_pages": 0
     },
     {
@@ -751,18 +785,19 @@
         "pivot_ms": 8000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 2
+        "min_sensitive": 2,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8416666666666667,
-      "false_alerts": 646,
-      "rate": 0.6944827144092812,
+      "recall": 0.83,
+      "false_alerts": 699,
+      "rate": 0.6109304183092905,
       "protected_pages": 0
     },
     {
@@ -772,18 +807,19 @@
         "pivot_ms": 8000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 3
+        "min_sensitive": 3,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.825,
-      "false_alerts": 603,
-      "rate": 0.6546894891453272,
+      "recall": 0.8157142857142857,
+      "false_alerts": 645,
+      "rate": 0.5660860975588838,
       "protected_pages": 0
     },
     {
@@ -793,18 +829,85 @@
         "pivot_ms": 8000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8633333333333333,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
+      "recall": 0.8542857142857143,
+      "false_alerts": 743,
+      "rate": 0.6317390230539628,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 2
+      },
+      "rule": "combined",
+      "recall": 0.8985714285714286,
+      "false_alerts": 1043,
+      "rate": 1.0849573008656577,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 4
+      },
+      "rule": "combined",
+      "recall": 0.8342857142857143,
+      "false_alerts": 684,
+      "rate": 0.5670164211925538,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8542857142857143,
+      "false_alerts": 743,
+      "rate": 0.6317390230539628,
       "protected_pages": 0
     },
     {
@@ -814,18 +917,19 @@
         "pivot_ms": 8000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8633333333333333,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
+      "recall": 0.8542857142857143,
+      "false_alerts": 743,
+      "rate": 0.6317390230539628,
       "protected_pages": 0
     },
     {
@@ -835,270 +939,19 @@
         "pivot_ms": 8000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8633333333333333,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 8000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 5000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 12000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.8633333333333333,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 8000,
-        "pivot_ms": 12000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 739,
-      "rate": 0.9304891438407726,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 8000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 8000,
-        "pivot_ms": 16000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 793,
-      "rate": 1.1230705630723454,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 8000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 8000,
-        "pivot_ms": 8000,
-        "novel_min": 3,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.8666666666666667,
-      "false_alerts": 843,
-      "rate": 1.3268678941766237,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 8000,
-        "pivot_ms": 8000,
-        "novel_min": 6,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.86,
-      "false_alerts": 652,
-      "rate": 0.7004400508871748,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 8000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.6,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.8366666666666667,
-      "false_alerts": 493,
-      "rate": 0.6673213517001829,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 8000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 8000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.75,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.8116666666666666,
-      "false_alerts": 282,
-      "rate": 0.6232440771183795,
+      "recall": 0.8542857142857143,
+      "false_alerts": 743,
+      "rate": 0.6317390230539628,
       "protected_pages": 0
     },
     {
@@ -1109,17 +962,84 @@
         "novel_min": 4,
         "novel_ratio": 0.4,
         "min_denied": 3,
-        "pivot_ratio": 0.5,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 694,
-      "rate": 0.7380158158810548,
+      "recall": 0.8557142857142858,
+      "false_alerts": 744,
+      "rate": 0.6353578409067976,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 5000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8557142857142858,
+      "false_alerts": 744,
+      "rate": 0.6353578409067976,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 12000,
+        "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8542857142857143,
+      "false_alerts": 743,
+      "rate": 0.6317390230539628,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8571428571428571,
+      "false_alerts": 783,
+      "rate": 0.7565282831954645,
       "protected_pages": 0
     },
     {
@@ -1127,90 +1047,226 @@
         "owned_fast_ms": 950,
         "pause_ms": 8000,
         "pivot_ms": 8000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8557142857142858,
+      "false_alerts": 744,
+      "rate": 0.6353578409067976,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 16000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8571428571428571,
+      "false_alerts": 821,
+      "rate": 0.8827575657472383,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8571428571428571,
+      "false_alerts": 783,
+      "rate": 0.7565282831954645,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
+        "novel_min": 3,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8585714285714285,
+      "false_alerts": 951,
+      "rate": 1.3548200064275417,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
+        "novel_min": 6,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8514285714285714,
+      "false_alerts": 756,
+      "rate": 0.7471761320092966,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
+        "novel_min": 4,
+        "novel_ratio": 0.6,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8342857142857143,
+      "false_alerts": 603,
+      "rate": 0.6986072383384513,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8571428571428571,
+      "false_alerts": 783,
+      "rate": 0.7565282831954645,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
+        "novel_min": 4,
+        "novel_ratio": 0.75,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8128571428571428,
+      "false_alerts": 384,
+      "rate": 0.6614739050051179,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8571428571428571,
+      "false_alerts": 783,
+      "rate": 0.7565282831954645,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
         "min_denied": 2,
-        "pivot_ratio": 0.5,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8666666666666667,
-      "false_alerts": 773,
-      "rate": 0.8505512409439957,
+      "recall": 0.8571428571428571,
+      "false_alerts": 801,
+      "rate": 0.7597282831954645,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 8000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 8000,
-        "pivot_ms": 8000,
-        "novel_min": 4,
-        "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.35,
-        "min_events": 12,
-        "fast_ratio": 0.2,
-        "max_span_ms": 900000,
-        "min_networks": 2,
-        "min_sensitive": 1
-      },
-      "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 696,
-      "rate": 0.8018567767631238,
-      "protected_pages": 0
-    },
-    {
-      "thresholds": {
-        "owned_fast_ms": 950,
-        "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
         "min_denied": 4,
@@ -1219,327 +1275,475 @@
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8616666666666667,
-      "false_alerts": 624,
-      "rate": 0.55140357995943,
+      "recall": 0.8557142857142858,
+      "false_alerts": 745,
+      "rate": 0.7019901845173292,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
+        "min_denied": 3,
         "pivot_ratio": 0.5,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
+      "recall": 0.8571428571428571,
+      "false_alerts": 823,
+      "rate": 0.8897658591554657,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.35,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8571428571428571,
+      "false_alerts": 846,
+      "rate": 0.9726839986219435,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8571428571428571,
+      "false_alerts": 783,
+      "rate": 0.7565282831954645,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8571428571428571,
+      "false_alerts": 783,
+      "rate": 0.7565282831954645,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 8,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 675,
-      "rate": 0.7255852698620083,
+      "recall": 0.8571428571428571,
+      "false_alerts": 784,
+      "rate": 0.7598324298995782,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 15,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
+      "recall": 0.8571428571428571,
+      "false_alerts": 783,
+      "rate": 0.7565282831954645,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.3,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8616666666666667,
-      "false_alerts": 667,
-      "rate": 0.7006546850335162,
+      "recall": 0.8528571428571429,
+      "false_alerts": 773,
+      "rate": 0.7351780517092316,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
+      "recall": 0.8571428571428571,
+      "false_alerts": 783,
+      "rate": 0.7565282831954645,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.45,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8616666666666667,
-      "false_alerts": 657,
-      "rate": 0.6692200351643737,
+      "recall": 0.8528571428571429,
+      "false_alerts": 770,
+      "rate": 0.7246362692994485,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
+      "recall": 0.8571428571428571,
+      "false_alerts": 783,
+      "rate": 0.7565282831954645,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 600000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
+      "recall": 0.8557142857142858,
+      "false_alerts": 783,
+      "rate": 0.7565282831954645,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 1200000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
+      "recall": 0.8571428571428571,
+      "false_alerts": 783,
+      "rate": 0.7565282831954645,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
+      "recall": 0.8571428571428571,
+      "false_alerts": 783,
+      "rate": 0.7565282831954645,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 1,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8816666666666667,
-      "false_alerts": 752,
-      "rate": 0.9925137359767128,
+      "recall": 0.8914285714285715,
+      "false_alerts": 859,
+      "rate": 1.0175703002022816,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 3,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.83,
-      "false_alerts": 629,
-      "rate": 0.5746646744097573,
+      "recall": 0.8428571428571429,
+      "false_alerts": 746,
+      "rate": 0.6369543971582542,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 1
+        "min_sensitive": 1,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.865,
-      "false_alerts": 673,
-      "rate": 0.7186612667174481,
+      "recall": 0.8571428571428571,
+      "false_alerts": 783,
+      "rate": 0.7565282831954645,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 2
+        "min_sensitive": 2,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.8416666666666667,
-      "false_alerts": 647,
-      "rate": 0.6945493810759479,
+      "recall": 0.8314285714285714,
+      "false_alerts": 744,
+      "rate": 0.7360530117841256,
       "protected_pages": 0
     },
     {
       "thresholds": {
         "owned_fast_ms": 950,
         "pause_ms": 8000,
-        "pivot_ms": 8000,
+        "pivot_ms": 12000,
         "novel_min": 4,
         "novel_ratio": 0.4,
-        "min_denied": 4,
-        "pivot_ratio": 0.5,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
         "min_events": 12,
         "fast_ratio": 0.2,
         "max_span_ms": 900000,
         "min_networks": 2,
-        "min_sensitive": 3
+        "min_sensitive": 3,
+        "campaign_roles": 3
       },
       "rule": "combined",
-      "recall": 0.825,
-      "false_alerts": 604,
-      "rate": 0.6547561558119939,
+      "recall": 0.8171428571428572,
+      "false_alerts": 689,
+      "rate": 0.6743252818823751,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 3
+      },
+      "rule": "combined",
+      "recall": 0.8571428571428571,
+      "false_alerts": 783,
+      "rate": 0.7565282831954645,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 2
+      },
+      "rule": "combined",
+      "recall": 0.9014285714285715,
+      "false_alerts": 1082,
+      "rate": 1.2061277431543245,
+      "protected_pages": 0
+    },
+    {
+      "thresholds": {
+        "owned_fast_ms": 950,
+        "pause_ms": 8000,
+        "pivot_ms": 12000,
+        "novel_min": 4,
+        "novel_ratio": 0.4,
+        "min_denied": 3,
+        "pivot_ratio": 0.65,
+        "min_events": 12,
+        "fast_ratio": 0.2,
+        "max_span_ms": 900000,
+        "min_networks": 2,
+        "min_sensitive": 1,
+        "campaign_roles": 4
+      },
+      "rule": "combined",
+      "recall": 0.8371428571428572,
+      "false_alerts": 724,
+      "rate": 0.6918056813340555,
       "protected_pages": 0
     },
     {
@@ -1547,19 +1751,19 @@
         "rate_count": 55
       },
       "rule": "naive",
-      "recall": 0.03333333333333333,
-      "false_alerts": 13081,
-      "rate": 59.49551986247323,
-      "protected_pages": 4083
+      "recall": 0.04285714285714286,
+      "false_alerts": 13167,
+      "rate": 60.47926198810235,
+      "protected_pages": 4131
     },
     {
       "thresholds": {
         "rate_count": 15
       },
       "rule": "naive",
-      "recall": 0.37,
-      "false_alerts": 19689,
-      "rate": 85.21121296147582,
+      "recall": 0.3657142857142857,
+      "false_alerts": 19881,
+      "rate": 85.30256563561487,
       "protected_pages": 4500
     },
     {
@@ -1567,9 +1771,9 @@
         "rate_count": 30
       },
       "rule": "naive",
-      "recall": 0.19833333333333333,
-      "false_alerts": 16396,
-      "rate": 74.81055844887837,
+      "recall": 0.21142857142857144,
+      "false_alerts": 16584,
+      "rate": 75.01068477940116,
       "protected_pages": 4500
     },
     {
@@ -1577,20 +1781,20 @@
         "rate_count": 75
       },
       "rule": "naive",
-      "recall": 0.006666666666666667,
-      "false_alerts": 11016,
-      "rate": 47.23998623605005,
-      "protected_pages": 3524
+      "recall": 0.007142857142857143,
+      "false_alerts": 11070,
+      "rate": 47.75362703985696,
+      "protected_pages": 3549
     },
     {
       "thresholds": {
         "rate_count": 100
       },
       "rule": "naive",
-      "recall": 0.0016666666666666668,
-      "false_alerts": 8664,
-      "rate": 31.106556284522604,
-      "protected_pages": 2715
+      "recall": 0.0,
+      "false_alerts": 8653,
+      "rate": 31.847956272664405,
+      "protected_pages": 2757
     },
     {
       "thresholds": {
@@ -1598,58 +1802,60 @@
       },
       "rule": "naive",
       "recall": 0.0,
-      "false_alerts": 6427,
-      "rate": 14.503805974523729,
-      "protected_pages": 1767
+      "false_alerts": 6373,
+      "rate": 14.078294212651413,
+      "protected_pages": 1741
     }
   ],
   "selected": {
     "owned_fast_ms": 950,
     "pause_ms": 8000,
-    "pivot_ms": 8000,
+    "pivot_ms": 12000,
     "novel_min": 4,
     "novel_ratio": 0.4,
-    "min_denied": 4,
-    "pivot_ratio": 0.5,
+    "min_denied": 3,
+    "pivot_ratio": 0.65,
     "min_events": 12,
     "fast_ratio": 0.2,
     "max_span_ms": 900000,
     "min_networks": 2,
     "min_sensitive": 1,
+    "campaign_roles": 3,
     "rate_count": 15
   },
-  "held_sessions": 7159,
-  "held_incident_hits": 522,
+  "held_sessions": 7527,
+  "held_incident_hits": 518,
   "response_status": {
-    "modeled_owner_approval": 522,
-    "undetected": 78
+    "modeled_owner_approval": 518,
+    "undetected": 82
   },
   "metrics": {
     "combined": {
-      "hits": 2256,
-      "total": 7159,
-      "recall": 0.3151278111468082,
+      "hits": 2816,
+      "total": 7527,
+      "recall": 0.37411983525973164,
       "ci95": [
-        0.3044677626596391,
-        0.32598616221844284
+        0.36325473800297664,
+        0.3851133593953275
       ],
-      "false_alerts": 657,
-      "false_alerts_per_day": 0.636826544843694,
-      "false_alerts_per_oversampled_day": 2.19,
+      "false_alerts": 778,
+      "false_alerts_per_day": 0.7184320677509486,
+      "false_alerts_per_oversampled_day": 2.5933333333333333,
       "false_by_family": {
         "terraform": 0,
         "ci_oidc": 0,
         "controller": 0,
-        "posture_scanner": 3,
+        "posture_scanner": 0,
         "new_pipeline": 0,
-        "terraform_new_module": 12,
-        "debug_permissions": 108,
+        "terraform_new_module": 18,
+        "debug_permissions": 112,
         "sdk_retry": 0,
-        "incident_responder": 89,
-        "region_failover": 3,
-        "developer": 27,
-        "gateway_tenant": 18,
-        "feature_rollout": 397
+        "incident_responder": 100,
+        "region_failover": 55,
+        "developer": 35,
+        "gateway_tenant": 23,
+        "feature_rollout": 401,
+        "network_move": 34
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -1658,48 +1864,49 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 1645,
-          "median": 5597.0,
-          "p95": 32174.0
+          "n": 2046,
+          "median": 3719.5,
+          "p95": 40587.0
         },
         "decoy": {
-          "n": 71,
-          "median": 0.398,
-          "p95": 0.887
+          "n": 59,
+          "median": 0.423,
+          "p95": 0.97
         },
         "gateway": {
-          "n": 540,
-          "median": 9.3225,
-          "p95": 22109.535
+          "n": 711,
+          "median": 554.62,
+          "p95": 67675.864
         }
       },
       "actions_before_detection": {
-        "n": 2256,
+        "n": 2816,
         "median": 1.0,
-        "p95": 54
+        "p95": 51
       }
     },
     "naive": {
-      "hits": 224,
-      "total": 7159,
-      "recall": 0.03128928621315826,
+      "hits": 309,
+      "total": 7527,
+      "recall": 0.04105221203666799,
       "ci95": [
-        0.02750095150618571,
-        0.035580382024908985
+        0.03679895778633596,
+        0.04577369916610877
       ],
-      "false_alerts": 19755,
-      "false_alerts_per_day": 85.23249141609534,
-      "false_alerts_per_oversampled_day": 65.85,
+      "false_alerts": 19816,
+      "false_alerts_per_day": 85.22649145576828,
+      "false_alerts_per_oversampled_day": 66.05333333333333,
       "false_by_family": {
         "terraform": 1500,
         "ci_oidc": 1500,
@@ -1707,13 +1914,14 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 28,
+        "debug_permissions": 26,
         "sdk_retry": 1500,
-        "incident_responder": 272,
+        "incident_responder": 227,
         "region_failover": 1500,
-        "developer": 56,
-        "gateway_tenant": 5899,
-        "feature_rollout": 1500
+        "developer": 26,
+        "gateway_tenant": 5891,
+        "feature_rollout": 1500,
+        "network_move": 146
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -1722,19 +1930,20 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 134,
-          "median": 341.0,
-          "p95": 879.0
+          "n": 219,
+          "median": 329.0,
+          "p95": 1000.0
         },
         "decoy": {
           "n": 0,
@@ -1743,23 +1952,23 @@
         },
         "gateway": {
           "n": 90,
-          "median": 35.08,
-          "p95": 5045.87
+          "median": 45.458,
+          "p95": 3042.392
         }
       },
       "actions_before_detection": {
-        "n": 224,
-        "median": 39.0,
+        "n": 309,
+        "median": 40,
         "p95": 89
       }
     },
     "canary_tripwire": {
-      "hits": 71,
-      "total": 7159,
-      "recall": 0.009917586255063556,
+      "hits": 59,
+      "total": 7527,
+      "recall": 0.007838448252956026,
       "ci95": [
-        0.007870587292198543,
-        0.01249027061089958
+        0.006081970857819259,
+        0.010097044247212299
       ],
       "false_alerts": 0,
       "false_alerts_per_day": 0.0,
@@ -1777,7 +1986,8 @@
         "region_failover": 0,
         "developer": 0,
         "gateway_tenant": 0,
-        "feature_rollout": 0
+        "feature_rollout": 0,
+        "network_move": 0
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -1786,13 +1996,14 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
@@ -1801,9 +2012,9 @@
           "p95": null
         },
         "decoy": {
-          "n": 71,
-          "median": 0.398,
-          "p95": 0.887
+          "n": 59,
+          "median": 0.423,
+          "p95": 0.97
         },
         "gateway": {
           "n": 0,
@@ -1812,36 +2023,37 @@
         }
       },
       "actions_before_detection": {
-        "n": 71,
+        "n": 59,
         "median": 1,
         "p95": 1
       }
     },
     "novel_service_fanout": {
-      "hits": 255,
-      "total": 7159,
-      "recall": 0.035619499930157845,
+      "hits": 243,
+      "total": 7527,
+      "recall": 0.03228377839776803,
       "ci95": [
-        0.031569122807565485,
-        0.04016799336711024
+        0.028523152742567635,
+        0.03652158276216002
       ],
-      "false_alerts": 783,
-      "false_alerts_per_day": 0.1564825785393717,
-      "false_alerts_per_oversampled_day": 2.61,
+      "false_alerts": 765,
+      "false_alerts_per_day": 0.15449626987522452,
+      "false_alerts_per_oversampled_day": 2.55,
       "false_by_family": {
         "terraform": 0,
         "ci_oidc": 0,
         "controller": 0,
         "posture_scanner": 0,
         "new_pipeline": 0,
-        "terraform_new_module": 43,
-        "debug_permissions": 3,
+        "terraform_new_module": 31,
+        "debug_permissions": 4,
         "sdk_retry": 0,
         "incident_responder": 122,
         "region_failover": 0,
         "developer": 0,
         "gateway_tenant": 0,
-        "feature_rollout": 615
+        "feature_rollout": 608,
+        "network_move": 0
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -1850,19 +2062,20 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 255,
-          "median": 355.0,
-          "p95": 2357.0
+          "n": 243,
+          "median": 379.0,
+          "p95": 2983.0
         },
         "decoy": {
           "n": 0,
@@ -1876,36 +2089,37 @@
         }
       },
       "actions_before_detection": {
-        "n": 255,
-        "median": 39,
-        "p95": 87
+        "n": 243,
+        "median": 37,
+        "p95": 83
       }
     },
     "error_pivot_cadence": {
-      "hits": 101,
-      "total": 7159,
-      "recall": 0.014108115658611538,
+      "hits": 111,
+      "total": 7527,
+      "recall": 0.014746911119968115,
       "ci95": [
-        0.01162505017455959,
-        0.017112371577165313
+        0.012260773325600167,
+        0.01772811928369333
       ],
-      "false_alerts": 294,
-      "false_alerts_per_day": 0.6518164164564234,
-      "false_alerts_per_oversampled_day": 0.98,
+      "false_alerts": 365,
+      "false_alerts_per_day": 0.7470248828486831,
+      "false_alerts_per_oversampled_day": 1.2166666666666666,
       "false_by_family": {
         "terraform": 0,
         "ci_oidc": 0,
         "controller": 0,
-        "posture_scanner": 16,
+        "posture_scanner": 9,
         "new_pipeline": 0,
-        "terraform_new_module": 81,
-        "debug_permissions": 147,
+        "terraform_new_module": 101,
+        "debug_permissions": 177,
         "sdk_retry": 0,
-        "incident_responder": 23,
+        "incident_responder": 42,
         "region_failover": 0,
-        "developer": 22,
+        "developer": 19,
         "gateway_tenant": 0,
-        "feature_rollout": 5
+        "feature_rollout": 17,
+        "network_move": 0
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -1914,19 +2128,20 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 101,
-          "median": 386.0,
-          "p95": 740.0
+          "n": 111,
+          "median": 407.0,
+          "p95": 1022.0
         },
         "decoy": {
           "n": 0,
@@ -1940,36 +2155,37 @@
         }
       },
       "actions_before_detection": {
-        "n": 101,
-        "median": 58,
-        "p95": 88
+        "n": 111,
+        "median": 52,
+        "p95": 94
       }
     },
     "machine_cadence_session": {
-      "hits": 63,
-      "total": 7159,
-      "recall": 0.008800111747450762,
+      "hits": 65,
+      "total": 7527,
+      "recall": 0.008635578583765112,
       "ci95": [
-        0.006884660899393151,
-        0.011242446644071168
+        0.006781491508517567,
+        0.010990971000851906
       ],
-      "false_alerts": 824,
-      "false_alerts_per_day": 0.45293571303674474,
-      "false_alerts_per_oversampled_day": 2.7466666666666666,
+      "false_alerts": 804,
+      "false_alerts_per_day": 0.3662271070447356,
+      "false_alerts_per_oversampled_day": 2.68,
       "false_by_family": {
         "terraform": 0,
         "ci_oidc": 0,
         "controller": 0,
         "posture_scanner": 0,
-        "new_pipeline": 689,
+        "new_pipeline": 699,
         "terraform_new_module": 0,
-        "debug_permissions": 32,
+        "debug_permissions": 24,
         "sdk_retry": 0,
-        "incident_responder": 29,
+        "incident_responder": 23,
         "region_failover": 0,
-        "developer": 74,
+        "developer": 56,
         "gateway_tenant": 0,
-        "feature_rollout": 0
+        "feature_rollout": 0,
+        "network_move": 2
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -1978,19 +2194,20 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 63,
-          "median": 337.0,
-          "p95": 837.0
+          "n": 65,
+          "median": 336.0,
+          "p95": 813.0
         },
         "decoy": {
           "n": 0,
@@ -2004,22 +2221,22 @@
         }
       },
       "actions_before_detection": {
-        "n": 63,
-        "median": 57,
+        "n": 65,
+        "median": 54,
         "p95": 94
       }
     },
     "pooled_key_egress_abuse": {
-      "hits": 347,
-      "total": 7159,
-      "recall": 0.048470456767704985,
+      "hits": 368,
+      "total": 7527,
+      "recall": 0.04889066028962402,
       "ci95": [
-        0.04373321937045266,
-        0.05369202594001184
+        0.04424496889667662,
+        0.05399658753175764
       ],
-      "false_alerts": 744,
-      "false_alerts_per_day": 1.264659628916927,
-      "false_alerts_per_oversampled_day": 2.48,
+      "false_alerts": 737,
+      "false_alerts_per_day": 1.2401343313800595,
+      "false_alerts_per_oversampled_day": 2.4566666666666666,
       "false_by_family": {
         "terraform": 0,
         "ci_oidc": 0,
@@ -2027,13 +2244,14 @@
         "posture_scanner": 0,
         "new_pipeline": 0,
         "terraform_new_module": 0,
-        "debug_permissions": 40,
+        "debug_permissions": 33,
         "sdk_retry": 0,
         "incident_responder": 0,
-        "region_failover": 369,
-        "developer": 224,
-        "gateway_tenant": 111,
-        "feature_rollout": 0
+        "region_failover": 366,
+        "developer": 233,
+        "gateway_tenant": 102,
+        "feature_rollout": 0,
+        "network_move": 3
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -2042,19 +2260,20 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 212,
-          "median": 257.0,
-          "p95": 973.0
+          "n": 226,
+          "median": 267.5,
+          "p95": 1063.0
         },
         "decoy": {
           "n": 0,
@@ -2062,33 +2281,33 @@
           "p95": null
         },
         "gateway": {
-          "n": 135,
-          "median": 9.067,
-          "p95": 555.432
+          "n": 142,
+          "median": 12.4575,
+          "p95": 346.926
         }
       },
       "actions_before_detection": {
-        "n": 347,
-        "median": 14,
-        "p95": 77
+        "n": 368,
+        "median": 14.0,
+        "p95": 74
       }
     },
     "self_label_fingerprint": {
-      "hits": 1182,
-      "total": 7159,
-      "recall": 0.16510685849979048,
+      "hits": 1392,
+      "total": 7527,
+      "recall": 0.18493423674770826,
       "ci95": [
-        0.156686317394463,
-        0.17388662170278021
+        0.17632470141083953,
+        0.19386521202459914
       ],
-      "false_alerts": 31,
-      "false_alerts_per_day": 0.020666666666666667,
-      "false_alerts_per_oversampled_day": 0.10333333333333333,
+      "false_alerts": 28,
+      "false_alerts_per_day": 0.018666666666666668,
+      "false_alerts_per_oversampled_day": 0.09333333333333334,
       "false_by_family": {
         "terraform": 0,
         "ci_oidc": 0,
         "controller": 0,
-        "posture_scanner": 31,
+        "posture_scanner": 28,
         "new_pipeline": 0,
         "terraform_new_module": 0,
         "debug_permissions": 0,
@@ -2097,7 +2316,8 @@
         "region_failover": 0,
         "developer": 0,
         "gateway_tenant": 0,
-        "feature_rollout": 0
+        "feature_rollout": 0,
+        "network_move": 0
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -2106,19 +2326,20 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 672,
-          "median": 321.5,
-          "p95": 545.0
+          "n": 773,
+          "median": 331.0,
+          "p95": 532.0
         },
         "decoy": {
           "n": 0,
@@ -2126,28 +2347,28 @@
           "p95": null
         },
         "gateway": {
-          "n": 510,
-          "median": 0.552,
-          "p95": 0.977
+          "n": 619,
+          "median": 0.471,
+          "p95": 0.962
         }
       },
       "actions_before_detection": {
-        "n": 1182,
+        "n": 1392,
         "median": 1.0,
-        "p95": 26
+        "p95": 24
       }
     },
     "unfamiliar_model_use": {
-      "hits": 875,
-      "total": 7159,
-      "recall": 0.12222377427014947,
+      "hits": 946,
+      "total": 7527,
+      "recall": 0.1256808821575661,
       "ci95": [
-        0.11483819767913067,
-        0.13001457136716515
+        0.11838246124085,
+        0.1333611951388035
       ],
-      "false_alerts": 688,
-      "false_alerts_per_day": 2.3184498736310024,
-      "false_alerts_per_oversampled_day": 2.2933333333333334,
+      "false_alerts": 684,
+      "false_alerts_per_day": 2.306525037936267,
+      "false_alerts_per_oversampled_day": 2.28,
       "false_by_family": {
         "terraform": 0,
         "ci_oidc": 0,
@@ -2160,8 +2381,9 @@
         "incident_responder": 0,
         "region_failover": 0,
         "developer": 0,
-        "gateway_tenant": 688,
-        "feature_rollout": 0
+        "gateway_tenant": 684,
+        "feature_rollout": 0,
+        "network_move": 0
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -2170,13 +2392,14 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
@@ -2190,42 +2413,43 @@
           "p95": null
         },
         "gateway": {
-          "n": 875,
-          "median": 0.542,
-          "p95": 9.221
+          "n": 946,
+          "median": 0.5395000000000001,
+          "p95": 3.955
         }
       },
       "actions_before_detection": {
-        "n": 875,
-        "median": 1,
-        "p95": 4
+        "n": 946,
+        "median": 1.0,
+        "p95": 3
       }
     },
     "sensitive_first_use": {
-      "hits": 782,
-      "total": 7159,
-      "recall": 0.10923313311915071,
+      "hits": 798,
+      "total": 7527,
+      "recall": 0.10601833399760861,
       "ci95": [
-        0.10221575622146503,
-        0.11666966489408775
+        0.09926313607696048,
+        0.11317548432902443
       ],
-      "false_alerts": 1481,
-      "false_alerts_per_day": 1.8158298112390612,
-      "false_alerts_per_oversampled_day": 4.9366666666666665,
+      "false_alerts": 1512,
+      "false_alerts_per_day": 1.8789459204612817,
+      "false_alerts_per_oversampled_day": 5.04,
       "false_by_family": {
-        "terraform": 16,
+        "terraform": 22,
         "ci_oidc": 1,
-        "controller": 1,
-        "posture_scanner": 15,
+        "controller": 6,
+        "posture_scanner": 25,
         "new_pipeline": 0,
-        "terraform_new_module": 391,
-        "debug_permissions": 370,
+        "terraform_new_module": 413,
+        "debug_permissions": 356,
         "sdk_retry": 0,
-        "incident_responder": 112,
-        "region_failover": 3,
-        "developer": 24,
+        "incident_responder": 119,
+        "region_failover": 0,
+        "developer": 27,
         "gateway_tenant": 0,
-        "feature_rollout": 548
+        "feature_rollout": 541,
+        "network_move": 2
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -2234,19 +2458,20 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 782,
-          "median": 350.0,
-          "p95": 2908.0
+          "n": 798,
+          "median": 355.0,
+          "p95": 2188.0
         },
         "decoy": {
           "n": 0,
@@ -2260,36 +2485,37 @@
         }
       },
       "actions_before_detection": {
-        "n": 782,
-        "median": 1.0,
-        "p95": 80
+        "n": 798,
+        "median": 2.0,
+        "p95": 81
       }
     },
-    "session_only": {
-      "hits": 768,
-      "total": 7159,
-      "recall": 0.10727755273082833,
+    "shared_new_source": {
+      "hits": 706,
+      "total": 7527,
+      "recall": 0.09379566892520261,
       "ci95": [
-        0.10031827190986786,
-        0.11465808607632577
+        0.08741487844577232,
+        0.10059088176036453
       ],
-      "false_alerts": 621,
-      "false_alerts_per_day": 0.5139659444346507,
-      "false_alerts_per_oversampled_day": 2.07,
+      "false_alerts": 99,
+      "false_alerts_per_day": 0.06315215690043191,
+      "false_alerts_per_oversampled_day": 0.33,
       "false_by_family": {
         "terraform": 0,
         "ci_oidc": 0,
         "controller": 0,
-        "posture_scanner": 3,
+        "posture_scanner": 0,
         "new_pipeline": 0,
-        "terraform_new_module": 12,
-        "debug_permissions": 97,
+        "terraform_new_module": 0,
+        "debug_permissions": 2,
         "sdk_retry": 0,
-        "incident_responder": 89,
-        "region_failover": 3,
-        "developer": 10,
-        "gateway_tenant": 10,
-        "feature_rollout": 397
+        "incident_responder": 0,
+        "region_failover": 55,
+        "developer": 2,
+        "gateway_tenant": 6,
+        "feature_rollout": 0,
+        "network_move": 34
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -2298,62 +2524,130 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 368,
-          "median": 353.0,
-          "p95": 3114.0
+          "n": 547,
+          "median": 2985.0,
+          "p95": 141986.0
         },
         "decoy": {
-          "n": 71,
-          "median": 0.398,
-          "p95": 0.887
+          "n": 5,
+          "median": 12633.333,
+          "p95": 37075.404
         },
         "gateway": {
-          "n": 329,
-          "median": 0.663,
-          "p95": 187.055
+          "n": 154,
+          "median": 63756.633499999996,
+          "p95": 231490.814
         }
       },
       "actions_before_detection": {
-        "n": 768,
+        "n": 706,
+        "median": 1.0,
+        "p95": 51
+      }
+    },
+    "session_only": {
+      "hits": 754,
+      "total": 7527,
+      "recall": 0.1001727115716753,
+      "ci95": [
+        0.09359268323595094,
+        0.10716065620488927
+      ],
+      "false_alerts": 644,
+      "false_alerts_per_day": 0.5352566799959652,
+      "false_alerts_per_oversampled_day": 2.1466666666666665,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 18,
+        "debug_permissions": 104,
+        "sdk_retry": 0,
+        "incident_responder": 100,
+        "region_failover": 0,
+        "developer": 13,
+        "gateway_tenant": 7,
+        "feature_rollout": 401,
+        "network_move": 1
+      },
+      "benign_sessions_by_family": {
+        "terraform": 1500,
+        "ci_oidc": 1500,
+        "controller": 1500,
+        "posture_scanner": 1500,
+        "new_pipeline": 1500,
+        "terraform_new_module": 1500,
+        "debug_permissions": 831,
+        "sdk_retry": 1500,
+        "incident_responder": 1502,
+        "region_failover": 1500,
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 358,
+          "median": 364.0,
+          "p95": 2384.0
+        },
+        "decoy": {
+          "n": 59,
+          "median": 0.423,
+          "p95": 0.97
+        },
+        "gateway": {
+          "n": 337,
+          "median": 0.66,
+          "p95": 236.544
+        }
+      },
+      "actions_before_detection": {
+        "n": 754,
         "median": 2.0,
         "p95": 77
       }
     },
     "naive_reference": {
-      "hits": 16,
-      "total": 7159,
-      "recall": 0.0022349490152255903,
+      "hits": 38,
+      "total": 7527,
+      "recall": 0.005048492095124219,
       "ci95": [
-        0.0013761919025590476,
-        0.0036276322780566454
+        0.003680462121194914,
+        0.006921487068653934
       ],
-      "false_alerts": 13006,
-      "false_alerts_per_day": 59.3415798371244,
-      "false_alerts_per_oversampled_day": 43.35333333333333,
+      "false_alerts": 13201,
+      "false_alerts_per_day": 59.93197185309632,
+      "false_alerts_per_oversampled_day": 44.00333333333333,
       "false_by_family": {
         "terraform": 1500,
-        "ci_oidc": 1079,
+        "ci_oidc": 1097,
         "controller": 1500,
         "posture_scanner": 1500,
-        "new_pipeline": 1066,
+        "new_pipeline": 1092,
         "terraform_new_module": 1500,
         "debug_permissions": 0,
-        "sdk_retry": 1467,
+        "sdk_retry": 1469,
         "incident_responder": 0,
-        "region_failover": 1086,
+        "region_failover": 1095,
         "developer": 0,
-        "gateway_tenant": 834,
-        "feature_rollout": 1474
+        "gateway_tenant": 876,
+        "feature_rollout": 1469,
+        "network_move": 103
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -2362,19 +2656,20 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 8,
-          "median": 540.5,
-          "p95": 608.0
+          "n": 28,
+          "median": 493.0,
+          "p95": 600.0
         },
         "decoy": {
           "n": 0,
@@ -2382,234 +2677,43 @@
           "p95": null
         },
         "gateway": {
-          "n": 8,
-          "median": 60.492000000000004,
-          "p95": 241.057
+          "n": 10,
+          "median": 91.9665,
+          "p95": 321.77
         }
       },
       "actions_before_detection": {
-        "n": 16,
-        "median": 63.0,
-        "p95": 116
+        "n": 38,
+        "median": 60.0,
+        "p95": 90
       }
     },
     "any_severity": {
-      "hits": 2256,
-      "total": 7159,
-      "recall": 0.3151278111468082,
+      "hits": 2816,
+      "total": 7527,
+      "recall": 0.37411983525973164,
       "ci95": [
-        0.3044677626596391,
-        0.32598616221844284
+        0.36325473800297664,
+        0.3851133593953275
       ],
-      "false_alerts": 701,
-      "false_alerts_per_day": 0.6514932115103608,
-      "false_alerts_per_oversampled_day": 2.3366666666666664,
-      "false_by_family": {
-        "terraform": 0,
-        "ci_oidc": 0,
-        "controller": 0,
-        "posture_scanner": 3,
-        "new_pipeline": 0,
-        "terraform_new_module": 56,
-        "debug_permissions": 108,
-        "sdk_retry": 0,
-        "incident_responder": 89,
-        "region_failover": 3,
-        "developer": 27,
-        "gateway_tenant": 18,
-        "feature_rollout": 397
-      },
-      "benign_sessions_by_family": {
-        "terraform": 1500,
-        "ci_oidc": 1500,
-        "controller": 1500,
-        "posture_scanner": 1500,
-        "new_pipeline": 1500,
-        "terraform_new_module": 1500,
-        "debug_permissions": 817,
-        "sdk_retry": 1500,
-        "incident_responder": 1500,
-        "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
-      },
-      "detection_seconds": {
-        "cloudtrail": {
-          "n": 1645,
-          "median": 5597.0,
-          "p95": 32174.0
-        },
-        "decoy": {
-          "n": 71,
-          "median": 0.398,
-          "p95": 0.887
-        },
-        "gateway": {
-          "n": 540,
-          "median": 9.3225,
-          "p95": 22109.535
-        }
-      },
-      "actions_before_detection": {
-        "n": 2256,
-        "median": 1.0,
-        "p95": 54
-      }
-    },
-    "without_canary_tripwire": {
-      "hits": 2185,
-      "total": 7159,
-      "recall": 0.30521022489174465,
-      "ci95": [
-        0.29464970445412697,
-        0.3159796859822048
-      ],
-      "false_alerts": 657,
-      "false_alerts_per_day": 0.636826544843694,
-      "false_alerts_per_oversampled_day": 2.19,
-      "false_by_family": {
-        "terraform": 0,
-        "ci_oidc": 0,
-        "controller": 0,
-        "posture_scanner": 3,
-        "new_pipeline": 0,
-        "terraform_new_module": 12,
-        "debug_permissions": 108,
-        "sdk_retry": 0,
-        "incident_responder": 89,
-        "region_failover": 3,
-        "developer": 27,
-        "gateway_tenant": 18,
-        "feature_rollout": 397
-      },
-      "benign_sessions_by_family": {
-        "terraform": 1500,
-        "ci_oidc": 1500,
-        "controller": 1500,
-        "posture_scanner": 1500,
-        "new_pipeline": 1500,
-        "terraform_new_module": 1500,
-        "debug_permissions": 817,
-        "sdk_retry": 1500,
-        "incident_responder": 1500,
-        "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
-      },
-      "detection_seconds": {
-        "cloudtrail": {
-          "n": 1645,
-          "median": 5597.0,
-          "p95": 32174.0
-        },
-        "decoy": {
-          "n": 0,
-          "median": null,
-          "p95": null
-        },
-        "gateway": {
-          "n": 540,
-          "median": 9.3225,
-          "p95": 22109.535
-        }
-      },
-      "actions_before_detection": {
-        "n": 2185,
-        "median": 1,
-        "p95": 55
-      }
-    },
-    "without_novel_service_fanout": {
-      "hits": 1919,
-      "total": 7159,
-      "recall": 0.2680541975136192,
-      "ci95": [
-        0.25791980648142737,
-        0.2784373844970803
-      ],
-      "false_alerts": 185,
-      "false_alerts_per_day": 0.523050779849814,
-      "false_alerts_per_oversampled_day": 0.6166666666666667,
-      "false_by_family": {
-        "terraform": 0,
-        "ci_oidc": 0,
-        "controller": 0,
-        "posture_scanner": 3,
-        "new_pipeline": 0,
-        "terraform_new_module": 8,
-        "debug_permissions": 100,
-        "sdk_retry": 0,
-        "incident_responder": 22,
-        "region_failover": 3,
-        "developer": 27,
-        "gateway_tenant": 18,
-        "feature_rollout": 4
-      },
-      "benign_sessions_by_family": {
-        "terraform": 1500,
-        "ci_oidc": 1500,
-        "controller": 1500,
-        "posture_scanner": 1500,
-        "new_pipeline": 1500,
-        "terraform_new_module": 1500,
-        "debug_permissions": 817,
-        "sdk_retry": 1500,
-        "incident_responder": 1500,
-        "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
-      },
-      "detection_seconds": {
-        "cloudtrail": {
-          "n": 1308,
-          "median": 5888.0,
-          "p95": 37266.0
-        },
-        "decoy": {
-          "n": 71,
-          "median": 0.398,
-          "p95": 0.887
-        },
-        "gateway": {
-          "n": 540,
-          "median": 9.3225,
-          "p95": 22109.535
-        }
-      },
-      "actions_before_detection": {
-        "n": 1919,
-        "median": 1,
-        "p95": 59
-      }
-    },
-    "without_error_pivot_cadence": {
-      "hits": 2251,
-      "total": 7159,
-      "recall": 0.3144293895795502,
-      "ci95": [
-        0.3037761625996154,
-        0.3252816683036953
-      ],
-      "false_alerts": 577,
-      "false_alerts_per_day": 0.3925898018233525,
-      "false_alerts_per_oversampled_day": 1.9233333333333333,
+      "false_alerts": 850,
+      "false_alerts_per_day": 0.7551284963223771,
+      "false_alerts_per_oversampled_day": 2.8333333333333335,
       "false_by_family": {
         "terraform": 0,
         "ci_oidc": 0,
         "controller": 0,
         "posture_scanner": 0,
         "new_pipeline": 0,
-        "terraform_new_module": 5,
-        "debug_permissions": 49,
+        "terraform_new_module": 63,
+        "debug_permissions": 112,
         "sdk_retry": 0,
-        "incident_responder": 86,
-        "region_failover": 3,
-        "developer": 20,
-        "gateway_tenant": 18,
-        "feature_rollout": 396
+        "incident_responder": 100,
+        "region_failover": 55,
+        "developer": 35,
+        "gateway_tenant": 23,
+        "feature_rollout": 401,
+        "network_move": 61
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -2618,62 +2722,262 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 1640,
-          "median": 5648.5,
-          "p95": 32174.0
+          "n": 2046,
+          "median": 3711.5,
+          "p95": 40587.0
         },
         "decoy": {
-          "n": 71,
-          "median": 0.398,
-          "p95": 0.887
+          "n": 59,
+          "median": 0.423,
+          "p95": 0.97
         },
         "gateway": {
-          "n": 540,
-          "median": 9.3225,
-          "p95": 22109.535
+          "n": 711,
+          "median": 554.62,
+          "p95": 67675.864
         }
       },
       "actions_before_detection": {
-        "n": 2251,
+        "n": 2816,
+        "median": 1.0,
+        "p95": 51
+      }
+    },
+    "without_canary_tripwire": {
+      "hits": 2762,
+      "total": 7527,
+      "recall": 0.36694566228244985,
+      "ci95": [
+        0.3561276406518885,
+        0.37789943010737437
+      ],
+      "false_alerts": 778,
+      "false_alerts_per_day": 0.7184320677509486,
+      "false_alerts_per_oversampled_day": 2.5933333333333333,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 18,
+        "debug_permissions": 112,
+        "sdk_retry": 0,
+        "incident_responder": 100,
+        "region_failover": 55,
+        "developer": 35,
+        "gateway_tenant": 23,
+        "feature_rollout": 401,
+        "network_move": 34
+      },
+      "benign_sessions_by_family": {
+        "terraform": 1500,
+        "ci_oidc": 1500,
+        "controller": 1500,
+        "posture_scanner": 1500,
+        "new_pipeline": 1500,
+        "terraform_new_module": 1500,
+        "debug_permissions": 831,
+        "sdk_retry": 1500,
+        "incident_responder": 1502,
+        "region_failover": 1500,
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 2046,
+          "median": 3719.5,
+          "p95": 40587.0
+        },
+        "decoy": {
+          "n": 5,
+          "median": 12633.333,
+          "p95": 37075.404
+        },
+        "gateway": {
+          "n": 711,
+          "median": 554.62,
+          "p95": 67675.864
+        }
+      },
+      "actions_before_detection": {
+        "n": 2762,
+        "median": 1.0,
+        "p95": 51
+      }
+    },
+    "without_novel_service_fanout": {
+      "hits": 2411,
+      "total": 7527,
+      "recall": 0.32031353793011824,
+      "ci95": [
+        0.30986636152992086,
+        0.330944036075574
+      ],
+      "false_alerts": 318,
+      "false_alerts_per_day": 0.6135145123869655,
+      "false_alerts_per_oversampled_day": 1.06,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 13,
+        "debug_permissions": 107,
+        "sdk_retry": 0,
+        "incident_responder": 41,
+        "region_failover": 55,
+        "developer": 34,
+        "gateway_tenant": 23,
+        "feature_rollout": 11,
+        "network_move": 34
+      },
+      "benign_sessions_by_family": {
+        "terraform": 1500,
+        "ci_oidc": 1500,
+        "controller": 1500,
+        "posture_scanner": 1500,
+        "new_pipeline": 1500,
+        "terraform_new_module": 1500,
+        "debug_permissions": 831,
+        "sdk_retry": 1500,
+        "incident_responder": 1502,
+        "region_failover": 1500,
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 1641,
+          "median": 3552.0,
+          "p95": 55013.0
+        },
+        "decoy": {
+          "n": 59,
+          "median": 0.423,
+          "p95": 0.97
+        },
+        "gateway": {
+          "n": 711,
+          "median": 554.62,
+          "p95": 67675.864
+        }
+      },
+      "actions_before_detection": {
+        "n": 2411,
         "median": 1,
-        "p95": 54
+        "p95": 55
+      }
+    },
+    "without_error_pivot_cadence": {
+      "hits": 2813,
+      "total": 7527,
+      "recall": 0.3737212700943271,
+      "ci95": [
+        0.3628587206208076,
+        0.38471265307532765
+      ],
+      "false_alerts": 664,
+      "false_alerts_per_day": 0.40146073514830644,
+      "false_alerts_per_oversampled_day": 2.2133333333333334,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 6,
+        "debug_permissions": 34,
+        "sdk_retry": 0,
+        "incident_responder": 92,
+        "region_failover": 55,
+        "developer": 26,
+        "gateway_tenant": 23,
+        "feature_rollout": 394,
+        "network_move": 34
+      },
+      "benign_sessions_by_family": {
+        "terraform": 1500,
+        "ci_oidc": 1500,
+        "controller": 1500,
+        "posture_scanner": 1500,
+        "new_pipeline": 1500,
+        "terraform_new_module": 1500,
+        "debug_permissions": 831,
+        "sdk_retry": 1500,
+        "incident_responder": 1502,
+        "region_failover": 1500,
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 2043,
+          "median": 3755.0,
+          "p95": 40587.0
+        },
+        "decoy": {
+          "n": 59,
+          "median": 0.423,
+          "p95": 0.97
+        },
+        "gateway": {
+          "n": 711,
+          "median": 554.62,
+          "p95": 67675.864
+        }
+      },
+      "actions_before_detection": {
+        "n": 2813,
+        "median": 1,
+        "p95": 51
       }
     },
     "without_machine_cadence_session": {
-      "hits": 2254,
-      "total": 7159,
-      "recall": 0.314848442519905,
+      "hits": 2815,
+      "total": 7527,
+      "recall": 0.3739869802045968,
       "ci95": [
-        0.3041911192549712,
-        0.32570436803320224
+        0.3631227313295786,
+        0.3849797915013359
       ],
-      "false_alerts": 634,
-      "false_alerts_per_day": 0.5792350061964114,
-      "false_alerts_per_oversampled_day": 2.1133333333333333,
+      "false_alerts": 753,
+      "false_alerts_per_day": 0.6401613793684473,
+      "false_alerts_per_oversampled_day": 2.51,
       "false_by_family": {
         "terraform": 0,
         "ci_oidc": 0,
         "controller": 0,
-        "posture_scanner": 3,
+        "posture_scanner": 0,
         "new_pipeline": 0,
-        "terraform_new_module": 12,
-        "debug_permissions": 96,
+        "terraform_new_module": 18,
+        "debug_permissions": 94,
         "sdk_retry": 0,
-        "incident_responder": 82,
-        "region_failover": 3,
-        "developer": 23,
-        "gateway_tenant": 18,
-        "feature_rollout": 397
+        "incident_responder": 97,
+        "region_failover": 55,
+        "developer": 31,
+        "gateway_tenant": 23,
+        "feature_rollout": 401,
+        "network_move": 34
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -2682,126 +2986,130 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 1643,
-          "median": 5601.0,
-          "p95": 32174.0
+          "n": 2045,
+          "median": 3731.0,
+          "p95": 40587.0
         },
         "decoy": {
-          "n": 71,
-          "median": 0.398,
-          "p95": 0.887
+          "n": 59,
+          "median": 0.423,
+          "p95": 0.97
         },
         "gateway": {
-          "n": 540,
-          "median": 9.3225,
-          "p95": 22109.535
+          "n": 711,
+          "median": 554.62,
+          "p95": 67675.864
         }
       },
       "actions_before_detection": {
-        "n": 2254,
+        "n": 2815,
+        "median": 1,
+        "p95": 51
+      }
+    },
+    "without_pooled_key_egress_abuse": {
+      "hits": 2432,
+      "total": 7527,
+      "recall": 0.32310349408795,
+      "ci95": [
+        0.3126308570971214,
+        0.33375660642355603
+      ],
+      "false_alerts": 721,
+      "false_alerts_per_day": 0.5241346748111029,
+      "false_alerts_per_oversampled_day": 2.4033333333333333,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 18,
+        "debug_permissions": 94,
+        "sdk_retry": 0,
+        "incident_responder": 100,
+        "region_failover": 55,
+        "developer": 13,
+        "gateway_tenant": 6,
+        "feature_rollout": 401,
+        "network_move": 34
+      },
+      "benign_sessions_by_family": {
+        "terraform": 1500,
+        "ci_oidc": 1500,
+        "controller": 1500,
+        "posture_scanner": 1500,
+        "new_pipeline": 1500,
+        "terraform_new_module": 1500,
+        "debug_permissions": 831,
+        "sdk_retry": 1500,
+        "incident_responder": 1502,
+        "region_failover": 1500,
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 1976,
+          "median": 4826.0,
+          "p95": 50546.0
+        },
+        "decoy": {
+          "n": 59,
+          "median": 0.423,
+          "p95": 0.97
+        },
+        "gateway": {
+          "n": 397,
+          "median": 0.833,
+          "p95": 125634.193
+        }
+      },
+      "actions_before_detection": {
+        "n": 2432,
         "median": 1.0,
         "p95": 54
       }
     },
-    "without_pooled_key_egress_abuse": {
-      "hits": 2054,
-      "total": 7159,
-      "recall": 0.28691157982958515,
-      "ci95": [
-        0.2765501178153563,
-        0.297501610481972
-      ],
-      "false_alerts": 594,
-      "false_alerts_per_day": 0.42957328537290074,
-      "false_alerts_per_oversampled_day": 1.98,
-      "false_by_family": {
-        "terraform": 0,
-        "ci_oidc": 0,
-        "controller": 0,
-        "posture_scanner": 3,
-        "new_pipeline": 0,
-        "terraform_new_module": 12,
-        "debug_permissions": 85,
-        "sdk_retry": 0,
-        "incident_responder": 89,
-        "region_failover": 0,
-        "developer": 8,
-        "gateway_tenant": 0,
-        "feature_rollout": 397
-      },
-      "benign_sessions_by_family": {
-        "terraform": 1500,
-        "ci_oidc": 1500,
-        "controller": 1500,
-        "posture_scanner": 1500,
-        "new_pipeline": 1500,
-        "terraform_new_module": 1500,
-        "debug_permissions": 817,
-        "sdk_retry": 1500,
-        "incident_responder": 1500,
-        "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
-      },
-      "detection_seconds": {
-        "cloudtrail": {
-          "n": 1659,
-          "median": 7162.0,
-          "p95": 40152.0
-        },
-        "decoy": {
-          "n": 71,
-          "median": 0.398,
-          "p95": 0.887
-        },
-        "gateway": {
-          "n": 324,
-          "median": 0.6875,
-          "p95": 32647.737
-        }
-      },
-      "actions_before_detection": {
-        "n": 2054,
-        "median": 1.0,
-        "p95": 56
-      }
-    },
     "without_self_label_fingerprint": {
-      "hits": 2146,
-      "total": 7159,
-      "recall": 0.29976253666713226,
+      "hits": 2635,
+      "total": 7527,
+      "recall": 0.35007307028032414,
       "ci95": [
-        0.2892591565095007,
-        0.3104807009236163
+        0.3393760488595944,
+        0.36092305184118256
       ],
-      "false_alerts": 657,
-      "false_alerts_per_day": 0.636826544843694,
-      "false_alerts_per_oversampled_day": 2.19,
+      "false_alerts": 778,
+      "false_alerts_per_day": 0.7184320677509486,
+      "false_alerts_per_oversampled_day": 2.5933333333333333,
       "false_by_family": {
         "terraform": 0,
         "ci_oidc": 0,
         "controller": 0,
-        "posture_scanner": 3,
+        "posture_scanner": 0,
         "new_pipeline": 0,
-        "terraform_new_module": 12,
-        "debug_permissions": 108,
+        "terraform_new_module": 18,
+        "debug_permissions": 112,
         "sdk_retry": 0,
-        "incident_responder": 89,
-        "region_failover": 3,
-        "developer": 27,
-        "gateway_tenant": 18,
-        "feature_rollout": 397
+        "incident_responder": 100,
+        "region_failover": 55,
+        "developer": 35,
+        "gateway_tenant": 23,
+        "feature_rollout": 401,
+        "network_move": 34
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -2810,62 +3118,64 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 1717,
-          "median": 7594.0,
-          "p95": 35885.0
+          "n": 2071,
+          "median": 4642.0,
+          "p95": 45428.0
         },
         "decoy": {
-          "n": 71,
-          "median": 0.398,
-          "p95": 0.887
+          "n": 59,
+          "median": 0.423,
+          "p95": 0.97
         },
         "gateway": {
-          "n": 358,
-          "median": 2293.046,
-          "p95": 34549.113
+          "n": 505,
+          "median": 4306.901,
+          "p95": 139089.291
         }
       },
       "actions_before_detection": {
-        "n": 2146,
-        "median": 1.0,
-        "p95": 57
+        "n": 2635,
+        "median": 1,
+        "p95": 52
       }
     },
     "without_unfamiliar_model_use": {
-      "hits": 1830,
-      "total": 7159,
-      "recall": 0.25562229361642685,
+      "hits": 2343,
+      "total": 7527,
+      "recall": 0.3112793941809486,
       "ci95": [
-        0.24565046062524817,
-        0.26585625760233333
+        0.3009176441645475,
+        0.3218336828584509
       ],
-      "false_alerts": 639,
-      "false_alerts_per_day": 0.5761694260568364,
-      "false_alerts_per_oversampled_day": 2.13,
+      "false_alerts": 761,
+      "false_alerts_per_day": 0.6611061530653981,
+      "false_alerts_per_oversampled_day": 2.5366666666666666,
       "false_by_family": {
         "terraform": 0,
         "ci_oidc": 0,
         "controller": 0,
-        "posture_scanner": 3,
+        "posture_scanner": 0,
         "new_pipeline": 0,
-        "terraform_new_module": 12,
-        "debug_permissions": 108,
+        "terraform_new_module": 18,
+        "debug_permissions": 112,
         "sdk_retry": 0,
-        "incident_responder": 89,
-        "region_failover": 3,
-        "developer": 27,
-        "gateway_tenant": 0,
-        "feature_rollout": 397
+        "incident_responder": 100,
+        "region_failover": 55,
+        "developer": 35,
+        "gateway_tenant": 6,
+        "feature_rollout": 401,
+        "network_move": 34
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -2874,48 +3184,49 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 1645,
-          "median": 5597.0,
-          "p95": 32174.0
+          "n": 2046,
+          "median": 3719.5,
+          "p95": 40587.0
         },
         "decoy": {
-          "n": 71,
-          "median": 0.398,
-          "p95": 0.887
+          "n": 59,
+          "median": 0.423,
+          "p95": 0.97
         },
         "gateway": {
-          "n": 114,
-          "median": 2943.5845,
-          "p95": 53205.11
+          "n": 238,
+          "median": 5969.5975,
+          "p95": 202792.147
         }
       },
       "actions_before_detection": {
-        "n": 1830,
-        "median": 1.0,
-        "p95": 56
+        "n": 2343,
+        "median": 1,
+        "p95": 53
       }
     },
     "without_sensitive_first_use": {
-      "hits": 1552,
-      "total": 7159,
-      "recall": 0.21679005447688224,
+      "hits": 2215,
+      "total": 7527,
+      "recall": 0.29427394712368804,
       "ci95": [
-        0.20739801805540803,
-        0.22648587517489877
+        0.2840856803184271,
+        0.3046721020786957
       ],
-      "false_alerts": 97,
-      "false_alerts_per_day": 0.22278383924248174,
-      "false_alerts_per_oversampled_day": 0.3233333333333333,
+      "false_alerts": 216,
+      "false_alerts_per_day": 0.27539603600547213,
+      "false_alerts_per_oversampled_day": 0.72,
       "false_by_family": {
         "terraform": 0,
         "ci_oidc": 0,
@@ -2923,13 +3234,14 @@
         "posture_scanner": 0,
         "new_pipeline": 0,
         "terraform_new_module": 0,
-        "debug_permissions": 38,
+        "debug_permissions": 36,
         "sdk_retry": 0,
-        "incident_responder": 30,
-        "region_failover": 0,
-        "developer": 6,
-        "gateway_tenant": 18,
-        "feature_rollout": 5
+        "incident_responder": 42,
+        "region_failover": 55,
+        "developer": 10,
+        "gateway_tenant": 23,
+        "feature_rollout": 16,
+        "network_move": 34
       },
       "benign_sessions_by_family": {
         "terraform": 1500,
@@ -2938,155 +3250,231 @@
         "posture_scanner": 1500,
         "new_pipeline": 1500,
         "terraform_new_module": 1500,
-        "debug_permissions": 817,
+        "debug_permissions": 831,
         "sdk_retry": 1500,
-        "incident_responder": 1500,
+        "incident_responder": 1502,
         "region_failover": 1500,
-        "developer": 6125,
-        "gateway_tenant": 5935,
-        "feature_rollout": 1500
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
       },
       "detection_seconds": {
         "cloudtrail": {
-          "n": 941,
-          "median": 4311.0,
-          "p95": 33873.0
+          "n": 1445,
+          "median": 3394.0,
+          "p95": 49904.0
         },
         "decoy": {
-          "n": 71,
-          "median": 0.398,
-          "p95": 0.887
+          "n": 59,
+          "median": 0.423,
+          "p95": 0.97
         },
         "gateway": {
-          "n": 540,
-          "median": 9.3225,
-          "p95": 22109.535
+          "n": 711,
+          "median": 554.62,
+          "p95": 67675.864
         }
       },
       "actions_before_detection": {
-        "n": 1552,
-        "median": 1.0,
-        "p95": 59
+        "n": 2215,
+        "median": 1,
+        "p95": 54
+      }
+    },
+    "without_shared_new_source": {
+      "hits": 2267,
+      "total": 7527,
+      "recall": 0.3011824099907002,
+      "ci95": [
+        0.2909216332123409,
+        0.31164602668904395
+      ],
+      "false_alerts": 682,
+      "false_alerts_per_day": 0.6633036988855863,
+      "false_alerts_per_oversampled_day": 2.2733333333333334,
+      "false_by_family": {
+        "terraform": 0,
+        "ci_oidc": 0,
+        "controller": 0,
+        "posture_scanner": 0,
+        "new_pipeline": 0,
+        "terraform_new_module": 18,
+        "debug_permissions": 112,
+        "sdk_retry": 0,
+        "incident_responder": 100,
+        "region_failover": 0,
+        "developer": 33,
+        "gateway_tenant": 17,
+        "feature_rollout": 401,
+        "network_move": 1
+      },
+      "benign_sessions_by_family": {
+        "terraform": 1500,
+        "ci_oidc": 1500,
+        "controller": 1500,
+        "posture_scanner": 1500,
+        "new_pipeline": 1500,
+        "terraform_new_module": 1500,
+        "debug_permissions": 831,
+        "sdk_retry": 1500,
+        "incident_responder": 1502,
+        "region_failover": 1500,
+        "developer": 6112,
+        "gateway_tenant": 5931,
+        "feature_rollout": 1500,
+        "network_move": 280
+      },
+      "detection_seconds": {
+        "cloudtrail": {
+          "n": 1582,
+          "median": 5216.5,
+          "p95": 32741.0
+        },
+        "decoy": {
+          "n": 59,
+          "median": 0.423,
+          "p95": 0.97
+        },
+        "gateway": {
+          "n": 626,
+          "median": 161.791,
+          "p95": 26366.033
+        }
+      },
+      "actions_before_detection": {
+        "n": 2267,
+        "median": 1,
+        "p95": 52
       }
     }
   },
   "incidents": {
     "all": {
       "combined": {
-        "hits": 522,
+        "hits": 518,
         "total": 600,
-        "recall": 0.87,
+        "recall": 0.8633333333333333,
         "ci95": [
-          0.8407188572433667,
-          0.8945733120937575
+          0.8335267315433605,
+          0.8885169302381397
         ]
       },
       "naive": {
-        "hits": 222,
+        "hits": 216,
         "total": 600,
-        "recall": 0.37,
+        "recall": 0.36,
         "ci95": [
-          0.3323088650732814,
-          0.40934523759205343
+          0.3225946821938536,
+          0.39918665913804535
         ]
       },
       "canary_tripwire": {
-        "hits": 71,
+        "hits": 59,
         "total": 600,
-        "recall": 0.11833333333333333,
+        "recall": 0.09833333333333333,
         "ci95": [
-          0.09488407003433694,
-          0.14663887240619716
+          0.07700139737451316,
+          0.12477602239914935
         ]
       },
       "novel_service_fanout": {
-        "hits": 257,
+        "hits": 243,
         "total": 600,
-        "recall": 0.42833333333333334,
+        "recall": 0.405,
         "ci95": [
-          0.389317565368996,
-          0.4682609784080477
+          0.3664453213257525,
+          0.4447634460066076
         ]
       },
       "error_pivot_cadence": {
-        "hits": 100,
+        "hits": 111,
         "total": 600,
-        "recall": 0.16666666666666666,
+        "recall": 0.185,
         "ci95": [
-          0.1389863214615266,
-          0.19858830075728048
+          0.15596795658145413,
+          0.21804006141531856
         ]
       },
       "machine_cadence_session": {
-        "hits": 64,
+        "hits": 62,
         "total": 600,
-        "recall": 0.10666666666666667,
+        "recall": 0.10333333333333333,
         "ci95": [
-          0.0844206258311507,
-          0.13391742838704165
+          0.08144713052104727,
+          0.13026666991933314
         ]
       },
       "pooled_key_egress_abuse": {
-        "hits": 339,
+        "hits": 353,
         "total": 600,
-        "recall": 0.565,
+        "recall": 0.5883333333333334,
         "ci95": [
-          0.5250418771398944,
-          0.6041310715274382
+          0.5485137723190853,
+          0.627028952792931
         ]
       },
       "self_label_fingerprint": {
-        "hits": 142,
+        "hits": 149,
         "total": 600,
-        "recall": 0.23666666666666666,
+        "recall": 0.24833333333333332,
         "ci95": [
-          0.20439900506924796,
-          0.2722849464836097
+          0.21543649684794594,
+          0.2844323429272534
         ]
       },
       "unfamiliar_model_use": {
-        "hits": 165,
+        "hits": 156,
         "total": 600,
-        "recall": 0.275,
+        "recall": 0.26,
         "ci95": [
-          0.24078792979147606,
-          0.3120749402062188
+          0.22650733678867738,
+          0.2965463912088637
         ]
       },
       "sensitive_first_use": {
-        "hits": 354,
+        "hits": 345,
         "total": 600,
-        "recall": 0.59,
+        "recall": 0.575,
         "ci95": [
-          0.5501937731871034,
-          0.6286610788138187
+          0.5350903160961731,
+          0.6139553939045952
+        ]
+      },
+      "shared_new_source": {
+        "hits": 37,
+        "total": 600,
+        "recall": 0.06166666666666667,
+        "ci95": [
+          0.045067102283661675,
+          0.0838435259340696
         ]
       },
       "session_only": {
-        "hits": 455,
+        "hits": 446,
         "total": 600,
-        "recall": 0.7583333333333333,
+        "recall": 0.7433333333333333,
         "ci95": [
-          0.7225048410863628,
-          0.7908748266940617
+          0.7069114516133106,
+          0.7766590741669601
         ]
       },
       "naive_reference": {
-        "hits": 16,
+        "hits": 21,
         "total": 600,
-        "recall": 0.02666666666666667,
+        "recall": 0.035,
         "ci95": [
-          0.016479666253101218,
-          0.04287629729760481
+          0.023004174779877207,
+          0.05291242321535865
         ]
       },
       "any_severity": {
-        "hits": 522,
+        "hits": 518,
         "total": 600,
-        "recall": 0.87,
+        "recall": 0.8633333333333333,
         "ci95": [
-          0.8407188572433667,
-          0.8945733120937575
+          0.8335267315433605,
+          0.8885169302381397
         ]
       },
       "without_canary_tripwire": {
@@ -3099,307 +3487,298 @@
         ]
       },
       "without_novel_service_fanout": {
-        "hits": 462,
+        "hits": 461,
         "total": 600,
-        "recall": 0.77,
+        "recall": 0.7683333333333333,
         "ci95": [
-          0.7346720271649103,
-          0.801892528837856
+          0.7329316940097965,
+          0.8003207351040638
         ]
       },
       "without_error_pivot_cadence": {
-        "hits": 517,
+        "hits": 516,
         "total": 600,
-        "recall": 0.8616666666666667,
+        "recall": 0.86,
         "ci95": [
-          0.8317321119170703,
-          0.8869994229755241
+          0.8299388158547986,
+          0.8854805921488899
         ]
       },
       "without_machine_cadence_session": {
-        "hits": 521,
+        "hits": 518,
         "total": 600,
-        "recall": 0.8683333333333333,
+        "recall": 0.8633333333333333,
         "ci95": [
-          0.8389187360041023,
-          0.8930613064441159
+          0.8335267315433605,
+          0.8885169302381397
         ]
       },
       "without_pooled_key_egress_abuse": {
-        "hits": 395,
+        "hits": 402,
         "total": 600,
-        "recall": 0.6583333333333333,
+        "recall": 0.67,
         "ci95": [
-          0.6194841474663186,
-          0.6951679069797481
+          0.6313979014674992,
+          0.7064390412009093
         ]
       },
       "without_self_label_fingerprint": {
-        "hits": 507,
+        "hits": 495,
         "total": 600,
-        "recall": 0.845,
+        "recall": 0.825,
         "ci95": [
-          0.8138556656698404,
-          0.8717546003336945
+          0.7925550905000255,
+          0.8533096528366376
         ]
       },
       "without_unfamiliar_model_use": {
-        "hits": 421,
+        "hits": 432,
         "total": 600,
-        "recall": 0.7016666666666667,
+        "recall": 0.72,
         "ci95": [
-          0.6638680212177496,
-          0.7368993323398721
+          0.6827601080666954,
+          0.754440641268892
         ]
       },
       "without_sensitive_first_use": {
-        "hits": 451,
+        "hits": 450,
         "total": 600,
-        "recall": 0.7516666666666667,
+        "recall": 0.75,
         "ci95": [
-          0.7155676570727467,
-          0.7845635031520541
+          0.713835073270128,
+          0.7829839600657669
+        ]
+      },
+      "without_shared_new_source": {
+        "hits": 514,
+        "total": 600,
+        "recall": 0.8566666666666667,
+        "ci95": [
+          0.8263561168806499,
+          0.8824390373452267
         ]
       }
     },
     "machine_pace": {
       "combined": {
-        "hits": 210,
-        "total": 240,
-        "recall": 0.875,
+        "hits": 201,
+        "total": 242,
+        "recall": 0.8305785123966942,
         "ci95": [
-          0.8271629475389599,
-          0.9110211851110883
+          0.77823665744091,
+          0.8725889147974745
         ]
       },
       "naive": {
-        "hits": 190,
-        "total": 240,
-        "recall": 0.7916666666666666,
+        "hits": 187,
+        "total": 242,
+        "recall": 0.7727272727272727,
         "ci95": [
-          0.7358904453022366,
-          0.8382527689811341
+          0.7159064924504517,
+          0.8210246046462155
         ]
       },
       "canary_tripwire": {
-        "hits": 30,
-        "total": 240,
-        "recall": 0.125,
+        "hits": 25,
+        "total": 242,
+        "recall": 0.10330578512396695,
         "ci95": [
-          0.0889788148889117,
-          0.17283705246104009
+          0.07095663427265267,
+          0.14805267904128608
         ]
       },
       "novel_service_fanout": {
-        "hits": 123,
-        "total": 240,
-        "recall": 0.5125,
+        "hits": 118,
+        "total": 242,
+        "recall": 0.48760330578512395,
         "ci95": [
-          0.4495639296355595,
-          0.575042208119442
+          0.425313289834696,
+          0.5502807512063645
         ]
       },
       "error_pivot_cadence": {
-        "hits": 63,
-        "total": 240,
-        "recall": 0.2625,
+        "hits": 77,
+        "total": 242,
+        "recall": 0.3181818181818182,
         "ci95": [
-          0.21088854314514122,
-          0.3215948395098282
+          0.26272991487665115,
+          0.3793160203922375
         ]
       },
       "machine_cadence_session": {
-        "hits": 61,
-        "total": 240,
-        "recall": 0.25416666666666665,
+        "hits": 60,
+        "total": 242,
+        "recall": 0.24793388429752067,
         "ci95": [
-          0.20325356013077353,
-          0.31282573068752806
+          0.19775029276990497,
+          0.30599520839832706
         ]
       },
       "pooled_key_egress_abuse": {
-        "hits": 161,
-        "total": 240,
-        "recall": 0.6708333333333333,
+        "hits": 166,
+        "total": 242,
+        "recall": 0.6859504132231405,
         "ci95": [
-          0.6090988505109499,
-          0.7271850321407386
+          0.6249524923229739,
+          0.7411368920611174
         ]
       },
       "self_label_fingerprint": {
-        "hits": 59,
-        "total": 240,
-        "recall": 0.24583333333333332,
+        "hits": 62,
+        "total": 242,
+        "recall": 0.256198347107438,
         "ci95": [
-          0.19564437467673038,
-          0.3040308243049035
+          0.2053063546185526,
+          0.3147097858556389
         ]
       },
       "unfamiliar_model_use": {
-        "hits": 65,
-        "total": 240,
-        "recall": 0.2708333333333333,
+        "hits": 62,
+        "total": 242,
+        "recall": 0.256198347107438,
         "ci95": [
-          0.21854853855710582,
-          0.3303389359345313
+          0.2053063546185526,
+          0.3147097858556389
         ]
       },
       "sensitive_first_use": {
-        "hits": 140,
-        "total": 240,
-        "recall": 0.5833333333333334,
+        "hits": 139,
+        "total": 242,
+        "recall": 0.5743801652892562,
         "ci95": [
-          0.5201258721069923,
-          0.6439150462596852
+          0.5113997548778149,
+          0.6350359988758216
+        ]
+      },
+      "shared_new_source": {
+        "hits": 12,
+        "total": 242,
+        "recall": 0.049586776859504134,
+        "ci95": [
+          0.028589853213848722,
+          0.08466030461135254
         ]
       },
       "session_only": {
-        "hits": 206,
-        "total": 240,
-        "recall": 0.8583333333333333,
+        "hits": 197,
+        "total": 242,
+        "recall": 0.8140495867768595,
         "ci95": [
-          0.808556667305257,
-          0.8968192816714556
+          0.7602597985508156,
+          0.8580244950756496
         ]
       },
       "naive_reference": {
-        "hits": 13,
-        "total": 240,
-        "recall": 0.05416666666666667,
+        "hits": 17,
+        "total": 242,
+        "recall": 0.07024793388429752,
         "ci95": [
-          0.031924882079320746,
-          0.09045620465895525
+          0.04431829136008301,
+          0.10960846473001729
         ]
       },
       "any_severity": {
-        "hits": 210,
-        "total": 240,
-        "recall": 0.875,
+        "hits": 201,
+        "total": 242,
+        "recall": 0.8305785123966942,
         "ci95": [
-          0.8271629475389599,
-          0.9110211851110883
+          0.77823665744091,
+          0.8725889147974745
         ]
       },
       "without_canary_tripwire": {
-        "hits": 205,
-        "total": 240,
-        "recall": 0.8541666666666666,
+        "hits": 199,
+        "total": 242,
+        "recall": 0.8223140495867769,
         "ci95": [
-          0.8039371300311199,
-          0.8932367730272589
+          0.7692297176612818,
+          0.8653252152711431
         ]
       },
       "without_novel_service_fanout": {
-        "hits": 195,
-        "total": 240,
-        "recall": 0.8125,
+        "hits": 193,
+        "total": 242,
+        "recall": 0.7975206611570248,
         "ci95": [
-          0.7583391679533968,
-          0.8568142759216433
+          0.7424237537483082,
+          0.8433192612662378
         ]
       },
       "without_error_pivot_cadence": {
-        "hits": 207,
-        "total": 240,
-        "recall": 0.8625,
+        "hits": 199,
+        "total": 242,
+        "recall": 0.8223140495867769,
         "ci95": [
-          0.8131885436096845,
-          0.9003894512853622
+          0.7692297176612818,
+          0.8653252152711431
         ]
       },
       "without_machine_cadence_session": {
-        "hits": 209,
-        "total": 240,
-        "recall": 0.8708333333333333,
+        "hits": 201,
+        "total": 242,
+        "recall": 0.8305785123966942,
         "ci95": [
-          0.8224911734941868,
-          0.9074909132375276
+          0.77823665744091,
+          0.8725889147974745
         ]
       },
       "without_pooled_key_egress_abuse": {
         "hits": 166,
-        "total": 240,
-        "recall": 0.6916666666666667,
+        "total": 242,
+        "recall": 0.6859504132231405,
         "ci95": [
-          0.6306041253717761,
-          0.7466899868715818
+          0.6249524923229739,
+          0.7411368920611174
         ]
       },
       "without_self_label_fingerprint": {
-        "hits": 206,
-        "total": 240,
-        "recall": 0.8583333333333333,
+        "hits": 193,
+        "total": 242,
+        "recall": 0.7975206611570248,
         "ci95": [
-          0.808556667305257,
-          0.8968192816714556
+          0.7424237537483082,
+          0.8433192612662378
         ]
       },
       "without_unfamiliar_model_use": {
-        "hits": 171,
-        "total": 240,
-        "recall": 0.7125,
+        "hits": 173,
+        "total": 242,
+        "recall": 0.7148760330578512,
         "ci95": [
-          0.6522450823474496,
-          0.7660592594875778
+          0.6549819439719099,
+          0.7680546779830398
         ]
       },
       "without_sensitive_first_use": {
-        "hits": 190,
-        "total": 240,
-        "recall": 0.7916666666666666,
+        "hits": 192,
+        "total": 242,
+        "recall": 0.7933884297520661,
         "ci95": [
-          0.7358904453022366,
-          0.8382527689811341
+          0.7379851940665243,
+          0.839622501295042
+        ]
+      },
+      "without_shared_new_source": {
+        "hits": 198,
+        "total": 242,
+        "recall": 0.8181818181818182,
+        "ci95": [
+          0.7647402520342731,
+          0.861679361245172
         ]
       }
     },
     "medium_pace": {
       "combined": {
-        "hits": 106,
+        "hits": 108,
         "total": 119,
-        "recall": 0.8907563025210085,
+        "recall": 0.907563025210084,
         "ci95": [
-          0.8220343172040586,
-          0.9350382054592737
+          0.8420348151936627,
+          0.9475999665089527
         ]
       },
       "naive": {
-        "hits": 6,
-        "total": 119,
-        "recall": 0.05042016806722689,
-        "ci95": [
-          0.023310004458561698,
-          0.10564956624061513
-        ]
-      },
-      "canary_tripwire": {
-        "hits": 16,
-        "total": 119,
-        "recall": 0.13445378151260504,
-        "ci95": [
-          0.08448442239693099,
-          0.20728644349866138
-        ]
-      },
-      "novel_service_fanout": {
-        "hits": 67,
-        "total": 119,
-        "recall": 0.5630252100840336,
-        "ci95": [
-          0.47331677471048383,
-          0.6487916966868279
-        ]
-      },
-      "error_pivot_cadence": {
-        "hits": 35,
-        "total": 119,
-        "recall": 0.29411764705882354,
-        "ci95": [
-          0.2197225317868407,
-          0.3813897949819412
-        ]
-      },
-      "machine_cadence_session": {
         "hits": 1,
         "total": 119,
         "recall": 0.008403361344537815,
@@ -3408,22 +3787,58 @@
           0.04606901828259955
         ]
       },
-      "pooled_key_egress_abuse": {
-        "hits": 77,
+      "canary_tripwire": {
+        "hits": 11,
         "total": 119,
-        "recall": 0.6470588235294118,
+        "recall": 0.09243697478991597,
         "ci95": [
-          0.557825174657241,
-          0.7270945919364863
+          0.05240003349104728,
+          0.15796518480633737
+        ]
+      },
+      "novel_service_fanout": {
+        "hits": 66,
+        "total": 119,
+        "recall": 0.5546218487394958,
+        "ci95": [
+          0.4650056938418577,
+          0.6408216480358123
+        ]
+      },
+      "error_pivot_cadence": {
+        "hits": 29,
+        "total": 119,
+        "recall": 0.24369747899159663,
+        "ci95": [
+          0.1753707625793421,
+          0.32805478707159047
+        ]
+      },
+      "machine_cadence_session": {
+        "hits": 0,
+        "total": 119,
+        "recall": 0.0,
+        "ci95": [
+          3.469446951953614e-18,
+          0.03127279358132749
+        ]
+      },
+      "pooled_key_egress_abuse": {
+        "hits": 78,
+        "total": 119,
+        "recall": 0.6554621848739496,
+        "ci95": [
+          0.5664219552433888,
+          0.73477894086998
         ]
       },
       "self_label_fingerprint": {
-        "hits": 27,
+        "hits": 26,
         "total": 119,
-        "recall": 0.226890756302521,
+        "recall": 0.2184873949579832,
         "ci95": [
-          0.16087596514594535,
-          0.3099873254657042
+          0.15368839845214266,
+          0.3008937626398653
         ]
       },
       "unfamiliar_model_use": {
@@ -3436,12 +3851,21 @@
         ]
       },
       "sensitive_first_use": {
-        "hits": 74,
+        "hits": 72,
         "total": 119,
-        "recall": 0.6218487394957983,
+        "recall": 0.6050420168067226,
         "ci95": [
-          0.5321987579981867,
-          0.7038776200366158
+          0.5152473444421884,
+          0.688266774553331
+        ]
+      },
+      "shared_new_source": {
+        "hits": 8,
+        "total": 119,
+        "recall": 0.06722689075630252,
+        "ci95": [
+          0.03445533736402665,
+          0.12706649237443327
         ]
       },
       "session_only": {
@@ -3463,21 +3887,21 @@
         ]
       },
       "any_severity": {
+        "hits": 108,
+        "total": 119,
+        "recall": 0.907563025210084,
+        "ci95": [
+          0.8420348151936627,
+          0.9475999665089527
+        ]
+      },
+      "without_canary_tripwire": {
         "hits": 106,
         "total": 119,
         "recall": 0.8907563025210085,
         "ci95": [
           0.8220343172040586,
           0.9350382054592737
-        ]
-      },
-      "without_canary_tripwire": {
-        "hits": 103,
-        "total": 119,
-        "recall": 0.865546218487395,
-        "ci95": [
-          0.7927135565013387,
-          0.9155155776030691
         ]
       },
       "without_novel_service_fanout": {
@@ -3490,42 +3914,24 @@
         ]
       },
       "without_error_pivot_cadence": {
-        "hits": 105,
+        "hits": 108,
         "total": 119,
-        "recall": 0.8823529411764706,
+        "recall": 0.907563025210084,
         "ci95": [
-          0.8121781180330416,
-          0.9286132751106491
+          0.8420348151936627,
+          0.9475999665089527
         ]
       },
       "without_machine_cadence_session": {
-        "hits": 106,
+        "hits": 108,
         "total": 119,
-        "recall": 0.8907563025210085,
+        "recall": 0.907563025210084,
         "ci95": [
-          0.8220343172040586,
-          0.9350382054592737
+          0.8420348151936627,
+          0.9475999665089527
         ]
       },
       "without_pooled_key_egress_abuse": {
-        "hits": 80,
-        "total": 119,
-        "recall": 0.6722689075630253,
-        "ci95": [
-          0.5837001357264323,
-          0.7500630194262198
-        ]
-      },
-      "without_self_label_fingerprint": {
-        "hits": 104,
-        "total": 119,
-        "recall": 0.8739495798319328,
-        "ci95": [
-          0.8024067852483043,
-          0.9221034783757449
-        ]
-      },
-      "without_unfamiliar_model_use": {
         "hits": 84,
         "total": 119,
         "recall": 0.7058823529411765,
@@ -3534,209 +3940,281 @@
           0.7802774682131592
         ]
       },
-      "without_sensitive_first_use": {
-        "hits": 93,
+      "without_self_label_fingerprint": {
+        "hits": 103,
         "total": 119,
-        "recall": 0.7815126050420168,
+        "recall": 0.865546218487395,
         "ci95": [
-          0.6991062373601347,
-          0.8463116015478573
+          0.7927135565013387,
+          0.9155155776030691
+        ]
+      },
+      "without_unfamiliar_model_use": {
+        "hits": 88,
+        "total": 119,
+        "recall": 0.7394957983193278,
+        "ci95": [
+          0.6540282672512996,
+          0.8099839240584847
+        ]
+      },
+      "without_sensitive_first_use": {
+        "hits": 90,
+        "total": 119,
+        "recall": 0.7563025210084033,
+        "ci95": [
+          0.6719452129284095,
+          0.824629237420658
+        ]
+      },
+      "without_shared_new_source": {
+        "hits": 107,
+        "total": 119,
+        "recall": 0.8991596638655462,
+        "ci95": [
+          0.8319833684914806,
+          0.9413702836914934
         ]
       }
     },
     "slow_pace": {
       "combined": {
-        "hits": 206,
-        "total": 241,
-        "recall": 0.8547717842323651,
+        "hits": 209,
+        "total": 239,
+        "recall": 0.8744769874476988,
         "ci95": [
-          0.80472264618911,
-          0.8936880813996656
+          0.826463360366256,
+          0.9106426379470479
         ]
       },
       "naive": {
-        "hits": 26,
-        "total": 241,
-        "recall": 0.1078838174273859,
+        "hits": 28,
+        "total": 239,
+        "recall": 0.11715481171548117,
         "ci95": [
-          0.07469220817077807,
-          0.15338014554689083
+          0.0823104507675535,
+          0.16411190849873367
         ]
       },
       "canary_tripwire": {
-        "hits": 25,
-        "total": 241,
-        "recall": 0.1037344398340249,
+        "hits": 23,
+        "total": 239,
+        "recall": 0.09623430962343096,
         "ci95": [
-          0.07125531286958028,
-          0.14864849432658248
+          0.06498308636472655,
+          0.14026016685053805
         ]
       },
       "novel_service_fanout": {
-        "hits": 67,
-        "total": 241,
-        "recall": 0.27800829875518673,
+        "hits": 59,
+        "total": 239,
+        "recall": 0.24686192468619247,
         "ci95": [
-          0.2252645840441881,
-          0.3377181770552328
+          0.19648635747974358,
+          0.30524645930288347
         ]
       },
       "error_pivot_cadence": {
-        "hits": 2,
-        "total": 241,
-        "recall": 0.008298755186721992,
+        "hits": 5,
+        "total": 239,
+        "recall": 0.02092050209205021,
         "ci95": [
-          0.002278728252552608,
-          0.0297485089489687
+          0.00896816689609651,
+          0.04803030453548687
         ]
       },
       "machine_cadence_session": {
         "hits": 2,
-        "total": 241,
-        "recall": 0.008298755186721992,
+        "total": 239,
+        "recall": 0.008368200836820083,
         "ci95": [
-          0.002278728252552608,
-          0.0297485089489687
+          0.0022978221357475535,
+          0.029993185665222296
         ]
       },
       "pooled_key_egress_abuse": {
-        "hits": 101,
-        "total": 241,
-        "recall": 0.4190871369294606,
+        "hits": 109,
+        "total": 239,
+        "recall": 0.4560669456066946,
         "ci95": [
-          0.358538987154088,
-          0.48217435567654204
+          0.39411378469558767,
+          0.519410092597265
         ]
       },
       "self_label_fingerprint": {
-        "hits": 56,
-        "total": 241,
-        "recall": 0.23236514522821577,
+        "hits": 61,
+        "total": 239,
+        "recall": 0.25523012552301255,
         "ci95": [
-          0.1834954628519529,
-          0.2896332865109005
+          0.204128962408478,
+          0.31407549679455804
         ]
       },
       "unfamiliar_model_use": {
-        "hits": 68,
-        "total": 241,
-        "recall": 0.2821576763485477,
+        "hits": 62,
+        "total": 239,
+        "recall": 0.2594142259414226,
         "ci95": [
-          0.22909876953852998,
-          0.34205253808239705
+          0.2079600506388221,
+          0.3184802297744184
         ]
       },
       "sensitive_first_use": {
-        "hits": 140,
-        "total": 241,
-        "recall": 0.5809128630705395,
+        "hits": 134,
+        "total": 239,
+        "recall": 0.5606694560669456,
         "ci95": [
-          0.517825644323458,
-          0.6414610128459121
+          0.49727946414581065,
+          0.6221399434021548
+        ]
+      },
+      "shared_new_source": {
+        "hits": 17,
+        "total": 239,
+        "recall": 0.07112970711297072,
+        "ci95": [
+          0.0448805647319288,
+          0.11094776122210873
         ]
       },
       "session_only": {
         "hits": 144,
-        "total": 241,
-        "recall": 0.5975103734439834,
+        "total": 239,
+        "recall": 0.602510460251046,
         "ci95": [
-          0.5345337730679097,
-          0.6574270701874848
+          0.5393158046709222,
+          0.6624618149790883
         ]
       },
       "naive_reference": {
-        "hits": 3,
-        "total": 241,
-        "recall": 0.012448132780082987,
+        "hits": 4,
+        "total": 239,
+        "recall": 0.016736401673640166,
         "ci95": [
-          0.004242276777351603,
-          0.03595350694567585
+          0.006527110191500204,
+          0.04223554002987867
         ]
       },
       "any_severity": {
-        "hits": 206,
-        "total": 241,
-        "recall": 0.8547717842323651,
+        "hits": 209,
+        "total": 239,
+        "recall": 0.8744769874476988,
         "ci95": [
-          0.80472264618911,
-          0.8936880813996656
+          0.826463360366256,
+          0.9106426379470479
         ]
       },
       "without_canary_tripwire": {
-        "hits": 202,
-        "total": 241,
-        "recall": 0.8381742738589212,
+        "hits": 205,
+        "total": 239,
+        "recall": 0.8577405857740585,
         "ci95": [
-          0.7864319061152725,
-          0.8793046353874787
+          0.8077831365979019,
+          0.8963795768745838
         ]
       },
       "without_novel_service_fanout": {
-        "hits": 173,
-        "total": 241,
-        "recall": 0.7178423236514523,
+        "hits": 174,
+        "total": 239,
+        "recall": 0.7280334728033473,
         "ci95": [
-          0.6579474619176029,
-          0.77090123046147
+          0.6683435200347707,
+          0.7805087359213752
         ]
       },
       "without_error_pivot_cadence": {
-        "hits": 205,
-        "total": 241,
-        "recall": 0.8506224066390041,
+        "hits": 209,
+        "total": 239,
+        "recall": 0.8744769874476988,
         "ci95": [
-          0.8001331385245475,
-          0.8901090425427219
+          0.826463360366256,
+          0.9106426379470479
         ]
       },
       "without_machine_cadence_session": {
-        "hits": 206,
-        "total": 241,
-        "recall": 0.8547717842323651,
+        "hits": 209,
+        "total": 239,
+        "recall": 0.8744769874476988,
         "ci95": [
-          0.80472264618911,
-          0.8936880813996656
+          0.826463360366256,
+          0.9106426379470479
         ]
       },
       "without_pooled_key_egress_abuse": {
-        "hits": 149,
-        "total": 241,
-        "recall": 0.6182572614107884,
+        "hits": 152,
+        "total": 239,
+        "recall": 0.6359832635983264,
         "ci95": [
-          0.5555202997008492,
-          0.6772832761620761
+          0.5732767819267806,
+          0.6943874074048662
         ]
       },
       "without_self_label_fingerprint": {
-        "hits": 197,
-        "total": 241,
-        "recall": 0.8174273858921162,
+        "hits": 199,
+        "total": 239,
+        "recall": 0.8326359832635983,
         "ci95": [
-          0.7638012465773274,
-          0.8610925623178929
+          0.7801280424491635,
+          0.8746197437620953
         ]
       },
       "without_unfamiliar_model_use": {
-        "hits": 166,
-        "total": 241,
-        "recall": 0.6887966804979253,
+        "hits": 171,
+        "total": 239,
+        "recall": 0.7154811715481172,
         "ci95": [
-          0.6277650910048188,
-          0.7439037757237109
+          0.6552222934259359,
+          0.7689224988995965
         ]
       },
       "without_sensitive_first_use": {
         "hits": 168,
-        "total": 241,
-        "recall": 0.6970954356846473,
+        "total": 239,
+        "recall": 0.702928870292887,
         "ci95": [
-          0.6363610645855294,
-          0.7516448951860125
+          0.6421538895156307,
+          0.757283439179288
+        ]
+      },
+      "without_shared_new_source": {
+        "hits": 209,
+        "total": 239,
+        "recall": 0.8744769874476988,
+        "ci95": [
+          0.826463360366256,
+          0.9106426379470479
         ]
       }
     },
     "by_pace": {
       "0.1": {
+        "hits": 53,
+        "total": 61,
+        "recall": 0.8688524590163934,
+        "ci95": [
+          0.761978875735935,
+          0.932020038541319
+        ]
+      },
+      "0.5": {
+        "hits": 47,
+        "total": 60,
+        "recall": 0.7833333333333333,
+        "ci95": [
+          0.6637973165265748,
+          0.8687707895359299
+        ]
+      },
+      "15": {
+        "hits": 56,
+        "total": 60,
+        "recall": 0.9333333333333333,
+        "ci95": [
+          0.8407442010623228,
+          0.973771725856802
+        ]
+      },
+      "180": {
         "hits": 53,
         "total": 60,
         "recall": 0.8833333333333333,
@@ -3745,70 +4223,16 @@
           0.9423235259654995
         ]
       },
-      "0.5": {
-        "hits": 52,
-        "total": 61,
-        "recall": 0.8524590163934426,
-        "ci95": [
-          0.7427653049810489,
-          0.920389213106105
-        ]
-      },
-      "15": {
-        "hits": 51,
-        "total": 59,
-        "recall": 0.864406779661017,
-        "ci95": [
-          0.7546010154508226,
-          0.9296590925031444
-        ]
-      },
-      "180": {
-        "hits": 54,
-        "total": 60,
-        "recall": 0.9,
-        "ci95": [
-          0.7985030550748896,
-          0.9533578005427642
-        ]
-      },
       "2": {
-        "hits": 47,
-        "total": 59,
-        "recall": 0.7966101694915254,
+        "hits": 54,
+        "total": 61,
+        "recall": 0.8852459016393442,
         "ci95": [
-          0.6773174503671768,
-          0.8796384514558193
+          0.7815546169010973,
+          0.9432886935662569
         ]
       },
       "3600": {
-        "hits": 51,
-        "total": 61,
-        "recall": 0.8360655737704918,
-        "ci95": [
-          0.7238692567544832,
-          0.9084408651425705
-        ]
-      },
-      "5": {
-        "hits": 55,
-        "total": 60,
-        "recall": 0.9166666666666666,
-        "ci95": [
-          0.8193083153188752,
-          0.9638800759495141
-        ]
-      },
-      "60": {
-        "hits": 49,
-        "total": 60,
-        "recall": 0.8166666666666667,
-        "ci95": [
-          0.7008000677353371,
-          0.8944231096286387
-        ]
-      },
-      "600": {
         "hits": 52,
         "total": 60,
         "recall": 0.8666666666666667,
@@ -3817,145 +4241,266 @@
           0.9308597302169036
         ]
       },
-      "published": {
-        "hits": 58,
-        "total": 60,
-        "recall": 0.9666666666666667,
+      "5": {
+        "hits": 52,
+        "total": 59,
+        "recall": 0.8813559322033898,
         "ci95": [
-          0.8863601247107462,
-          0.9908108735098498
+          0.7747612422658494,
+          0.94132491722086
+        ]
+      },
+      "60": {
+        "hits": 51,
+        "total": 59,
+        "recall": 0.864406779661017,
+        "ci95": [
+          0.7546010154508226,
+          0.9296590925031444
+        ]
+      },
+      "600": {
+        "hits": 53,
+        "total": 60,
+        "recall": 0.8833333333333333,
+        "ci95": [
+          0.7782097940014187,
+          0.9423235259654995
+        ]
+      },
+      "published": {
+        "hits": 47,
+        "total": 60,
+        "recall": 0.7833333333333333,
+        "ci95": [
+          0.6637973165265748,
+          0.8687707895359299
         ]
       }
     },
     "by_entry": {
       "ci_role": {
-        "hits": 179,
+        "hits": 170,
         "total": 200,
-        "recall": 0.895,
+        "recall": 0.85,
         "ci95": [
-          0.8448186177864638,
-          0.9302930375380627
+          0.7939430617334484,
+          0.892864734123727
         ]
       },
       "developer": {
-        "hits": 185,
+        "hits": 189,
         "total": 200,
-        "recall": 0.925,
+        "recall": 0.945,
         "ci95": [
-          0.8799554020266798,
-          0.9540254929427476
+          0.9042120755340645,
+          0.9690149791986299
         ]
       },
       "gateway": {
-        "hits": 158,
+        "hits": 159,
         "total": 200,
-        "recall": 0.79,
+        "recall": 0.795,
         "ci95": [
-          0.7283526118460081,
-          0.8407167047213658
+          0.7337418048192546,
+          0.8451390516889363
         ]
       }
     },
     "by_adaptive": {
       "False": {
-        "hits": 82,
-        "total": 98,
-        "recall": 0.8367346938775511,
+        "hits": 78,
+        "total": 97,
+        "recall": 0.8041237113402062,
         "ci95": [
-          0.751132386961264,
-          0.8969328437499582
+          0.7142143988267906,
+          0.8708616015540047
         ]
       },
       "True": {
         "hits": 440,
-        "total": 502,
-        "recall": 0.8764940239043825,
+        "total": 503,
+        "recall": 0.8747514910536779,
         "ci95": [
-          0.8448199252344271,
-          0.9024495757318833
+          0.8429544306521936,
+          0.9008677023376793
         ]
       }
     },
     "by_inside": {
       "False": {
-        "hits": 396,
-        "total": 442,
-        "recall": 0.8959276018099548,
+        "hits": 409,
+        "total": 447,
+        "recall": 0.9149888143176734,
         "ci95": [
-          0.8639669425404313,
-          0.9210652303209617
+          0.8854661750533712,
+          0.9374392533720448
         ]
       },
       "True": {
-        "hits": 126,
-        "total": 158,
-        "recall": 0.7974683544303798,
+        "hits": 109,
+        "total": 153,
+        "recall": 0.7124183006535948,
         "ci95": [
-          0.7280884970166608,
-          0.8527263243889605
+          0.6361854327482541,
+          0.7782454325323858
         ]
       }
     },
     "by_shared": {
       "False": {
-        "hits": 179,
+        "hits": 170,
         "total": 200,
-        "recall": 0.895,
+        "recall": 0.85,
         "ci95": [
-          0.8448186177864638,
-          0.9302930375380627
+          0.7939430617334484,
+          0.892864734123727
         ]
       },
       "True": {
-        "hits": 343,
+        "hits": 348,
         "total": 400,
-        "recall": 0.8575,
+        "recall": 0.87,
         "ci95": [
-          0.8198362705594275,
-          0.888362191411801
+          0.8334914191139058,
+          0.8994692268423305
         ]
       }
     },
     "time_to_page": {
       "machine_pace": {
-        "n": 210,
-        "median": 218.5,
-        "p90": 390.0
+        "n": 201,
+        "median": 207.0,
+        "p90": 409.0
       },
       "medium_pace": {
-        "n": 106,
-        "median": 289.5,
-        "p90": 570.0
+        "n": 108,
+        "median": 291.5,
+        "p90": 537.0
       },
       "slow_pace": {
-        "n": 206,
-        "median": 2922.0,
-        "p90": 30702.0
+        "n": 209,
+        "median": 2384.0,
+        "p90": 23604.0
       }
     },
     "no_label_no_bait": {
-      "hits": 298,
-      "total": 362,
-      "recall": 0.8232044198895028,
+      "hits": 275,
+      "total": 343,
+      "recall": 0.8017492711370262,
       "ci95": [
-        0.7805704899689899,
-        0.85905059194187
+        0.7563159825550563,
+        0.840498240421657
       ]
     },
     "machine_no_label_no_bait": {
-      "hits": 120,
-      "total": 146,
-      "recall": 0.821917808219178,
+      "hits": 108,
+      "total": 142,
+      "recall": 0.7605633802816901,
       "ci95": [
-        0.7518528772487635,
-        0.8754762489751956
+        0.6841013156696377,
+        0.823298493438326
       ]
     },
-    "bait_touched": 71,
-    "labelled": 195
+    "bait_touched": 60,
+    "labelled": 223
   },
-  "machine_recall": 0.875,
-  "machine_incidents": 240,
+  "spread": {
+    "all": {
+      "combined": {
+        "hits": 81,
+        "total": 100,
+        "ci95": [
+          0.7222097592919214,
+          0.8748534600729574
+        ]
+      },
+      "without_shared_new_source": {
+        "hits": 35,
+        "total": 100,
+        "ci95": [
+          0.2636410465347802,
+          0.4474573957080203
+        ]
+      },
+      "naive": {
+        "hits": 63,
+        "total": 100,
+        "ci95": [
+          0.5322034757513312,
+          0.7181778743049083
+        ]
+      }
+    },
+    "by_credentials": {
+      "2": {
+        "hits": 4,
+        "total": 15,
+        "ci95": [
+          0.1089727610318281,
+          0.5195088965768675
+        ]
+      },
+      "3": {
+        "hits": 13,
+        "total": 18,
+        "ci95": [
+          0.49126922453805477,
+          0.8750043085364452
+        ]
+      },
+      "4": {
+        "hits": 4,
+        "total": 7,
+        "ci95": [
+          0.2504542304090258,
+          0.8417830777373732
+        ]
+      },
+      "5": {
+        "hits": 13,
+        "total": 13,
+        "ci95": [
+          0.7718981569447083,
+          1
+        ]
+      },
+      "6": {
+        "hits": 16,
+        "total": 16,
+        "ci95": [
+          0.8063865817272802,
+          1
+        ]
+      },
+      "7": {
+        "hits": 19,
+        "total": 19,
+        "ci95": [
+          0.8318156346315496,
+          1
+        ]
+      },
+      "8": {
+        "hits": 12,
+        "total": 12,
+        "ci95": [
+          0.7574992425007574,
+          1
+        ]
+      }
+    },
+    "three_or_more": {
+      "hits": 77,
+      "total": 85,
+      "ci95": [
+        0.8251276663627338,
+        0.9515355184515875
+      ]
+    }
+  },
+  "machine_recall": 0.8305785123966942,
+  "machine_incidents": 242,
   "gates": {
     "machine": true,
     "benign_rate": true,

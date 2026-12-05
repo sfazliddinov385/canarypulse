@@ -97,6 +97,62 @@ def cloud_plan(rng, breadth, persistence, count):
     return plan
 
 
+def spread(index, seed, start, tag, roles):
+    """One source trying several stolen credentials a little each.
+
+    This is the shape of a real case (docs/real-case-cyberstrikeai.md): check which keys work,
+    read a secret or two, sometimes read one thing from many machines at once. No single
+    credential does much. Returns one event list per credential, and the incident's details.
+    """
+    rng = Random(104729 * seed + index)
+    picked = rng.sample(roles["dev"] + roles["ci"], rng.randint(2, 8))
+    nets = [f"ext-net-{n}" for n in rng.sample(range(1, 61), 1 if rng.random() < 0.7 else 2)]
+    agent = rng.choice(AGENTS)
+    reads = [c for c in CATALOG["ec2"] if c.startswith("Describe")]
+    groups, ts, burst = [], start, False
+    for j, role in enumerate(picked):
+        name = f"{tag}c{j}"
+        actor = credential_for(seed, role, name)
+        calls = ["sts.GetCallerIdentity"]
+        if rng.random() < 0.4:
+            calls.append("secretsmanager.GetSecretValue")
+        if rng.random() < 0.15:
+            calls += [f"ec2.{rng.choice(reads)}"] * rng.randint(20, 60)
+            burst = True
+        ts += round(rng.choice([0.5, 30, 1200]) * rng.uniform(0.5, 1.5) * 1000)
+        events = []
+        for i, call in enumerate(calls):
+            ts += rng.choice([3, 40, 900]) if i < 2 else 3
+            service, api = call.split(".")
+            observed = ts // 1000 * 1000
+            events.append(
+                Event(
+                    event_id=f"{name}.{i:03}",
+                    actor=actor,
+                    role_arn=role.arn,
+                    event_time=observed,
+                    ingest_time=arrival(observed, "cloudtrail", rng),
+                    service=service,
+                    api=api,
+                    source_ip=NETS[nets[j % len(nets)]],
+                    user_agent=agent,
+                    stage=stage_for(api),
+                    sensitive=sensitive_for(service, api),
+                    arg_hash=f"{api}-{i}",
+                )
+            )
+        groups.append(events)
+    detail = dict(
+        entry="spread",
+        pace="spread",
+        credentials=len(picked),
+        networks=len(nets),
+        burst=burst,
+        source="cloudtrail",
+    )
+    return groups, detail
+
+
 def incident(index, seed, start, tag, roles):
     rng = Random(7919 * seed + index)
     # Shift the entry by one every nine incidents so entry and pace are not tied together.

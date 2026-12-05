@@ -24,7 +24,7 @@ def packet(events):
         rules = {name: query_rows(db, name) for name in detector_names()}
     alerts = []
     views = (("session", "correlation"), ("day", "slow_correlation"))
-    combined = {name for _, name in views}
+    combined = {name for _, name in views} | {"shared_new_source"}
     for view, rule in views:
         for actor, ids in rules[rule]:
             keys = ids.split(",")
@@ -61,6 +61,29 @@ def packet(events):
                     all_evidence_arrived=max(e.ingest_time for e in group),
                 )
             )
+    # Cross-credential view: one network that is new to several roles on the same day.
+    for network, ids in rules.get("shared_new_source", []):
+        keys = ids.split(",")
+        group = [evidence[key] for key in keys]
+        roles = sorted({e.role_arn for e in group})
+        alerts.append(
+            dict(
+                actor=network,
+                role=f"{len(roles)} roles",
+                roles=roles,
+                severity="medium" if all(e.change_window for e in group) else "high",
+                view="source",
+                evidence_ids=keys,
+                session_id=f"{network}/{min(e.event_time for e in group)}",
+                baseline_state="established",
+                distinct_source_ips=len({e.source_ip for e in group if e.source_ip}),
+                distinct_user_agents=len({e.user_agent for e in group if e.user_agent}),
+                signals=["shared_new_source"],
+                first_event=min(e.event_time for e in group),
+                last_event=max(e.event_time for e in group),
+                all_evidence_arrived=max(e.ingest_time for e in group),
+            )
+        )
     return dict(
         records=len(events),
         alerts=alerts,

@@ -1,0 +1,236 @@
+[
+  {
+    "actor": "net-shared",
+    "positive": true,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "ingest_time": 1704067500000,
+        "warm": 1,
+        "role_arn": "role/mail",
+        "actor": "key-mail",
+        "network": "net-shared",
+        "new_network": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      },
+      {
+        "event_time": 1704067260000,
+        "ingest_time": 1704067560000,
+        "warm": 1,
+        "role_arn": "role/certs",
+        "actor": "key-certs",
+        "network": "net-shared",
+        "new_network": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      },
+      {
+        "event_time": 1704069600000,
+        "ingest_time": 1704069900000,
+        "warm": 1,
+        "role_arn": "role/logs",
+        "actor": "key-logs",
+        "network": "net-shared",
+        "new_network": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      },
+      {
+        "event_time": 1704069660000,
+        "ingest_time": 1704069960000,
+        "warm": 1,
+        "role_arn": "role/logs",
+        "actor": "key-logs",
+        "network": "net-shared",
+        "new_network": 1,
+        "service": "secretsmanager",
+        "api": "GetSecretValue"
+      }
+    ]
+  },
+  {
+    "actor": "net-two",
+    "positive": false,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "ingest_time": 1704067500000,
+        "warm": 1,
+        "role_arn": "role/mail",
+        "actor": "key-mail",
+        "network": "net-two",
+        "new_network": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      },
+      {
+        "event_time": 1704067260000,
+        "ingest_time": 1704067560000,
+        "warm": 1,
+        "role_arn": "role/certs",
+        "actor": "key-certs",
+        "network": "net-two",
+        "new_network": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      }
+    ]
+  },
+  {
+    "actor": "net-onerole",
+    "positive": false,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "ingest_time": 1704067500000,
+        "warm": 1,
+        "role_arn": "role/mail",
+        "actor": "key-mail",
+        "network": "net-onerole",
+        "new_network": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      },
+      {
+        "event_time": 1704067260000,
+        "ingest_time": 1704067560000,
+        "warm": 1,
+        "role_arn": "role/mail",
+        "actor": "key-mail-2",
+        "network": "net-onerole",
+        "new_network": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      },
+      {
+        "event_time": 1704067320000,
+        "ingest_time": 1704067620000,
+        "warm": 1,
+        "role_arn": "role/mail",
+        "actor": "key-mail-3",
+        "network": "net-onerole",
+        "new_network": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      }
+    ]
+  },
+  {
+    "actor": "net-known",
+    "positive": false,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "ingest_time": 1704067500000,
+        "warm": 1,
+        "role_arn": "role/mail",
+        "actor": "key-mail",
+        "network": "net-known",
+        "new_network": 0,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      },
+      {
+        "event_time": 1704067260000,
+        "ingest_time": 1704067560000,
+        "warm": 1,
+        "role_arn": "role/certs",
+        "actor": "key-certs",
+        "network": "net-known",
+        "new_network": 0,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      },
+      {
+        "event_time": 1704067320000,
+        "ingest_time": 1704067620000,
+        "warm": 1,
+        "role_arn": "role/logs",
+        "actor": "key-logs",
+        "network": "net-known",
+        "new_network": 0,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      }
+    ]
+  },
+  {
+    "actor": "net-cold",
+    "positive": false,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "ingest_time": 1704067500000,
+        "warm": 0,
+        "role_arn": "role/new-a",
+        "actor": "key-new-a",
+        "network": "net-cold",
+        "new_network": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      },
+      {
+        "event_time": 1704067260000,
+        "ingest_time": 1704067560000,
+        "warm": 0,
+        "role_arn": "role/new-b",
+        "actor": "key-new-b",
+        "network": "net-cold",
+        "new_network": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      },
+      {
+        "event_time": 1704067320000,
+        "ingest_time": 1704067620000,
+        "warm": 0,
+        "role_arn": "role/new-c",
+        "actor": "key-new-c",
+        "network": "net-cold",
+        "new_network": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      }
+    ]
+  },
+  {
+    "actor": "net-days",
+    "positive": false,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "ingest_time": 1704067500000,
+        "warm": 1,
+        "role_arn": "role/mail",
+        "actor": "key-mail",
+        "network": "net-days",
+        "new_network": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      },
+      {
+        "event_time": 1704157200000,
+        "ingest_time": 1704157500000,
+        "warm": 1,
+        "role_arn": "role/certs",
+        "actor": "key-certs",
+        "network": "net-days",
+        "new_network": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      },
+      {
+        "event_time": 1704247200000,
+        "ingest_time": 1704247500000,
+        "warm": 1,
+        "role_arn": "role/logs",
+        "actor": "key-logs",
+        "network": "net-days",
+        "new_network": 1,
+        "service": "sts",
+        "api": "GetCallerIdentity"
+      }
+    ]
+  }
+]

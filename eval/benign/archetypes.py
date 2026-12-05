@@ -87,6 +87,7 @@ NETS.update({f"runner-{i}": f"203.0.113.{10 + i}" for i in range(4)})
 NETS.update({f"isp-{i}": f"198.18.0.{10 + i}" for i in range(30)})
 NETS.update({f"nat-{i}": f"198.18.1.{10 + i}" for i in range(10)})
 NETS.update({f"ext-net-{i}": f"198.51.100.{i}" for i in range(1, 61)})
+NETS.update({f"office-{i}": f"198.18.2.{10 + i}" for i in range(10)})
 CORP = [NETS[f"corp-{i}"] for i in range(8)]
 # Engineers and gateway tenants hold long-lived keys, so every session of one of these roles,
 # and anyone who steals the key, shows up under the same credential ID. CI, Terraform,
@@ -249,3 +250,28 @@ def benign_events(workload, role, start, actor, rng: Random, tag=None):
             bulk=int(batch and role.kind == "tenant" and index % 5 == 0),
             change_window=registered,
         )
+
+
+# Several roles start working from one new place on the same day: a new office, a new VPN
+# exit, a new runner range. It is generated on one day in five so there are enough samples,
+# and weighted back to about once every three weeks. Half are registered as planned change.
+MOVE = Workload("network_move", "dev", (10, 40), (4000, 60000), 0.03, 0.225, human=True)
+MOVE_CHANCE = 0.2
+MOVE_REGISTERED = 0.5
+
+
+def move_sessions(roles, start, tag, seed, rng: Random):
+    """One network move: (role, events) for three to six engineer and CI roles."""
+    place = NETS[f"office-{rng.randrange(10)}"]
+    registered = int(rng.random() < MOVE_REGISTERED)
+    jobs = {w.name: w for w in WORKLOADS}
+    picked = rng.sample(roles["dev"] + roles["ci"], rng.randint(3, 6))
+    for n, role in enumerate(picked):
+        job = jobs["developer" if role.kind == "dev" else "ci_oidc"]
+        name = f"{tag}m{n}"
+        begin = start + n * rng.randrange(60000, 3600000)
+        events = list(benign_events(job, role, begin, credential_for(seed, role, name), rng, name))
+        for e in events:
+            e.source_ip = place
+            e.change_window = registered
+        yield events

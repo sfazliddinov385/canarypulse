@@ -13,6 +13,7 @@ from eval.attacks.families import published_gaps
 from eval.run_eval import SIGNALS
 
 NAMES = {
+    "shared_new_source": "New source on several roles",
     "canary_tripwire": "Canary use",
     "novel_service_fanout": "Unfamiliar APIs",
     "error_pivot_cadence": "Error pivots",

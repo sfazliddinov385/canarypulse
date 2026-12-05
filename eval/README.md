@@ -1,14 +1,15 @@
 # Evaluation protocol
 
-Twenty independent synthetic accounts each contribute 30 days. Tuning uses seeds 0–9. All reported quality metrics use seeds 50–59, which no design or tuning step has seen. The 30-day warm-up is outside scored exposure.
+Twenty independent synthetic accounts each contribute 30 days. Tuning uses seeds 0–9. All reported quality metrics use seeds 60–69, which no design or tuning step has seen. The 30-day warm-up is outside scored exposure.
 
-Four earlier held-out sets are retired. Each was looked at, something was changed because of it, and it can no longer be called unseen.
+Five earlier held-out sets are retired. Each was looked at, something was changed because of it, and it can no longer be called unseen.
 
 | Seeds | What happened | What changed afterwards |
 | --- | --- | --- |
 | 10–19 | Inspected while the network, model and sensitive-operation signals and the daily view were designed. | Those signals. |
 | 20–29 | 513 of 600 incidents at 0.77 false pages a day, but 7 pages in 4,500 routine Terraform, CI and controller sessions. Failed the routine-automation gate. | The machine-paced-role rule. |
 | 30–39 | 518 of 600 incidents at 0.68 false pages a day, with every session on its own credential. Passed, and was the published result for a while. | Long-lived shared keys were added to the benchmark, which makes it harder. |
+| 50–59 | 522 of 600 incidents at 0.64 false pages a day, after the fixes below. Passed. Then a real case replayed from a public report showed the rules could not see one source using several credentials a little each. | A cross-credential signal, a matching group of test incidents and a matching benign job. See "One source, several credentials". |
 | 40–49 | First shared-key run: 492 of 600 incidents at 1.04 false pages a day. Failed the false-page gate of 1.0. | Shared-key jobs now run at their real daily count, the daily view links unfamiliar networks to other new activity, the daily view is re-run hourly in the replay, a page only counts for an incident if it came after the intruder's first action, and tuning stops at 0.8 false pages a day. |
 
 ## What the generators may and may not do
@@ -20,6 +21,16 @@ Each account has 29 roles across eight kinds. Each role has its own set of calls
 Normal work also shows up on unfamiliar networks. Half the CI roles run on hosted runners. Engineers have a home provider, 10% of their sessions add a hotspot, and 5% come from two or three new networks while travelling. A failover arrives from two or three new addresses. Gateway tenants change a NAT address in 3% of sessions and move to a new NAT pool in 2%.
 
 An incident steals one existing developer role, CI role or gateway key. Half the CI incidents, a fifth of the developer incidents and a tenth of the gateway incidents run from inside the victim's own network, so the network signal cannot see them. Its parameters are pace, number of actions (20 to 94), services touched (2 to 8), share of calls inside the stolen role's own set, source networks (1 to 10 of 60), self-label (35% of incidents, in the user agent, the session name or created resource names), persistence, and whether the caller retries with a neighbouring call after a denial (85%). GetCallerIdentity comes first in 80% of cloud incidents, later in 10% and never in 10%. Registered bait is exposed in half the incidents and used in a quarter of those, the share one published study reports. A bait touch is a separate credential on the decoy sensor.
+
+## One source, several credentials
+
+A replay of a real intrusion (docs/real-case-cyberstrikeai.md) raised no page: one address used eight identities for one to three calls each. Three things were added because of it.
+
+- A ninth signal, `shared_new_source`: for each network and UTC day, the number of roles with history for which that network is new. Three or more page. It is re-run hourly in the replay like the daily view.
+- A second group of incidents. Every third day in each account, one source tries two to eight stolen engineer and CI credentials. Each gets a GetCallerIdentity, 40% also read a secret, and 15% also make one burst of 20 to 60 identical reads. 70% use one address and the rest two. These incidents are reported on their own. They are not part of the 600, because they have a different shape and adding them would change what the headline number means.
+- A benign job that looks the same from the network side. Three to six engineer and CI roles start working from one new office address on the same day. It is generated on one day in five and weighted back to about once every three weeks. Half are registered as planned change and are a lead, the other half page.
+
+The signal was designed after looking at the real case, so the replay result is not evidence that it works. The held-out result on this group is.
 
 ## History and poisoning
 

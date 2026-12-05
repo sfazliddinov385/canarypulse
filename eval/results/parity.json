@@ -85,6 +85,15 @@
       ],
       "negative_control_rejected": true
     },
+    "shared_new_source": {
+      "rows": [
+        [
+          "net-shared",
+          "net-shared-000,net-shared-001,net-shared-002,net-shared-003"
+        ]
+      ],
+      "negative_control_rejected": true
+    },
     "slow_correlation": {
       "rows": [
         [
@@ -117,13 +126,13 @@
       "canary_tripwire": [
         [
           "111122223333/AKIAEXAMPLECANARY001",
-          "now-00048"
+          "now-00050"
         ]
       ],
       "correlation": [
         [
           "111122223333/AKIAEXAMPLECANARY001",
-          "now-00048"
+          "now-00050"
         ],
         [
           "111122223333/AKIAEXAMPLEDANA00001",
@@ -157,13 +166,19 @@
       "self_label_fingerprint": [
         [
           "111122223333/ASIAEXAMPLEOPSLABEL1",
-          "now-00049"
+          "now-00051"
         ]
       ],
       "sensitive_first_use": [
         [
           "111122223333/AKIAEXAMPLEDANA00001",
           "now-00031,now-00032,now-00033,now-00034,now-00035,now-00036,now-00037,now-00038,now-00039,now-00040,now-00041,now-00042,now-00043,now-00044,now-00045,now-attack-last"
+        ]
+      ],
+      "shared_new_source": [
+        [
+          "192.0.2.0/24",
+          "now-00031,now-00032,now-00033,now-00034,now-00035,now-00036,now-00037,now-00038,now-00039,now-00048,now-00049"
         ]
       ],
       "slow_correlation": [

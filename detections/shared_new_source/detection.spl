@@ -1,0 +1,6 @@
+| where warm=1 AND new_network=1 AND len(network)>0
+| eval day=floor(event_time/{day_ms})
+| stats values(event_id) AS ids dc(role_arn) AS roles by network day
+| where roles>={campaign_roles}
+| eval evidence=mvjoin(ids,","), actor=network
+| table actor evidence

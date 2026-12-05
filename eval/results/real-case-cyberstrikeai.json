@@ -17,7 +17,16 @@
           "logship-user-1",
           "logship-user-2"
         ],
-        "pages": [],
+        "pages": [
+          {
+            "credential": "203.0.113.0/24",
+            "view": "source",
+            "signals": [
+              "shared_new_source"
+            ],
+            "severity": "high"
+          }
+        ],
         "pages_on_normal_work": [],
         "single_signals": {
           "app-role": [
@@ -38,7 +47,16 @@
           "logship-user-2",
           "nonprod-role"
         ],
-        "pages": [],
+        "pages": [
+          {
+            "credential": "203.0.113.0/24",
+            "view": "source",
+            "signals": [
+              "shared_new_source"
+            ],
+            "severity": "high"
+          }
+        ],
         "pages_on_normal_work": [],
         "single_signals": {
           "app-role": [
@@ -90,7 +108,16 @@
           "logship-user-1",
           "logship-user-2"
         ],
-        "pages": [],
+        "pages": [
+          {
+            "credential": "203.0.113.0/24",
+            "view": "source",
+            "signals": [
+              "shared_new_source"
+            ],
+            "severity": "high"
+          }
+        ],
         "pages_on_normal_work": [],
         "single_signals": {
           "app-role": [
@@ -111,7 +138,16 @@
           "logship-user-2",
           "nonprod-role"
         ],
-        "pages": [],
+        "pages": [
+          {
+            "credential": "203.0.113.0/24",
+            "view": "source",
+            "signals": [
+              "shared_new_source"
+            ],
+            "severity": "high"
+          }
+        ],
         "pages_on_normal_work": [],
         "single_signals": {
           "app-role": [

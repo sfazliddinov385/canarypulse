@@ -8,7 +8,7 @@ from pathlib import Path
 from canarypulse import ROOT
 from eval.datasets.fetch_public import evaluate
 from eval.figures import render
-from eval.run_eval import SIGNALS, run
+from eval.run_eval import ALL_SIGNALS, CROSS, run
 
 
 def pct(cell):
@@ -81,6 +81,14 @@ def readme_block(report):
         f"starts, most of which is AWS delivering its logs. A slow one takes about "
         f"{wait('slow_pace')}, because its evidence builds up over the day."
     )
+    spread = report["spread"]
+    with_it, without = spread["all"]["combined"], spread["all"]["without_" + CROSS]
+    note += (
+        f"\n\nA second kind of attack is counted on its own: one attacker trying several stolen "
+        f"keys a little each, the shape of a real break-in this project first missed. "
+        f"CanaryPulse catches {with_it['hits']} of {with_it['total']} of those. Without the signal "
+        f"that looks across keys it catches {without['hits']} of {without['total']}."
+    )
     return "\n".join(table) + "\n\n" + note
 
 
@@ -129,6 +137,29 @@ def report_tables(report, out):
         )
     lines.append(f"| Medium pace (5 to 15 s) | {pct(found['medium_pace']['combined'])} |")
     lines.append(f"| Slow pace (60 s or more) | {pct(found['slow_pace']['combined'])} |")
+    spread = report["spread"]
+
+    def cell(c):
+        lo, hi = c["ci95"]
+        rate = c["hits"] / c["total"] if c["total"] else 0
+        return f"{c['hits']}/{c['total']} ({rate:.1%}, {lo:.1%}–{hi:.1%})"
+
+    lines += [
+        "",
+        "## One source, several credentials",
+        "",
+        "These incidents use two to eight stolen credentials for one to three calls each, "
+        "sometimes with one burst of reads. They are separate from the incidents above.",
+        "",
+        "| Slice | Incidents found |",
+        "| --- | --- |",
+        f"| All rules | {cell(spread['all']['combined'])} |",
+        f"| Without the cross-credential signal | {cell(spread['all']['without_' + CROSS])} |",
+        f"| Rate rule (tuned) | {cell(spread['all']['naive'])} |",
+        f"| Three or more credentials | {cell(spread['three_or_more'])} |",
+    ]
+    for n, c in spread["by_credentials"].items():
+        lines.append(f"| {n} credentials | {cell(c)} |")
     lines += [
         "",
         f"{found['labelled']} of {report['held_incidents']} incidents carried a self-label and "
@@ -140,7 +171,7 @@ def report_tables(report, out):
         "| --- | ---: | ---: |",
     ]
     base = found["all"]["combined"]["hits"]
-    for name in SIGNALS:
+    for name in ALL_SIGNALS:
         cell = found["all"]["without_" + name]
         lines.append(f"| {name} | {cell['hits']} | {base - cell['hits']} |")
     cell = found["all"]["session_only"]
@@ -168,7 +199,7 @@ def report_tables(report, out):
         "| Detector | Incidents with the signal | False signals/day |",
         "| --- | --- | ---: |",
     ]
-    for name in SIGNALS:
+    for name in ALL_SIGNALS:
         lines.append(
             f"| {name} | {pct(found['all'][name])} | {result[name]['false_alerts_per_day']:.2f} |"
         )

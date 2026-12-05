@@ -29,6 +29,9 @@ def test_raw_trail_reaches_the_expected_alerts():
     evening = rows["correlation"][-1][1].split(",")
     whole_day = rows["slow_correlation"][0][1].split(",")
     assert len(evening) == 16 and len(whole_day) == 20 and set(evening) < set(whole_day)
+    # One new network on three roles: the stolen key, a deploy session and an ops session.
+    ((place, seen),) = rows["shared_new_source"]
+    assert place == "192.0.2.0/24" and len(seen.split(",")) == 11
     assert [a.rsplit("/", 1)[1] for a, _ in rows["self_label_fingerprint"]] == [
         "ASIAEXAMPLEOPSLABEL1"
     ]

@@ -172,6 +172,12 @@ def build():
     today.records[-1]["eventID"] = "now-attack-last"
     # The same record delivered twice.
     today.records.append(dict(today.records[-1]))
+    # The same source also tries two more credentials once each. Neither does enough to page
+    # on its own. Together with Dana's key that is one new network on three roles.
+    deploy = session("deploy", "run-0", "ASIAEXAMPLEDEPLOY000")
+    ops = session("ops", "oncall", "ASIAEXAMPLEOPS000000", issuer=False)
+    today.add(at + timedelta(minutes=3), deploy, "sts", "GetCallerIdentity", "192.0.2.80")
+    today.add(at + timedelta(minutes=4), ops, "sts", "GetCallerIdentity", "192.0.2.81")
     # A registered canary key used once.
     stranger = user(f"arn:aws:iam::{ACCOUNT}:user/backup-reader", CANARY_KEY)
     today.add(DAY0 + timedelta(hours=20), stranger, "sts", "GetCallerIdentity", "192.0.2.99")

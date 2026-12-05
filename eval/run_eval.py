@@ -17,13 +17,16 @@ import duckdb
 from canarypulse import ROOT
 from canarypulse.detect.engine import config, day_view, store_events
 from canarypulse.ingest.loader import DAY, History
-from eval.attacks.families import MACHINE_PACES, incident
+from eval.attacks.families import MACHINE_PACES, incident, spread
 from eval.benign.archetypes import (
+    MOVE,
+    MOVE_CHANCE,
     SHARED_KINDS,
     WORKLOADS,
     benign_events,
     credential_for,
     environment,
+    move_sessions,
     warm_history,
 )
 from eval.response import response_outcome
@@ -40,6 +43,9 @@ SIGNALS = {
     "sensitive_first_use": "sensitive_hit",
 }
 VOTES = list(SIGNALS.values())[1:]
+# The ninth signal looks across credentials, so it is not a per-session field.
+CROSS = "shared_new_source"
+ALL_SIGNALS = [*SIGNALS, CROSS]
 # Signals that do not depend on speed. In the day view two of these on one credential page.
 # Unfamiliar networks count there only when something else new came from those networks.
 DAY_VOTES = ["fanout", "fingerprint", "model_hit", "sensitive_hit"]
@@ -57,12 +63,16 @@ TUNE_SEEDS = list(range(0, 10))
 #   machine-paced-role rule.
 # - 30-39 were scored with every session on its own credential (518 of 600 incidents found
 #   at 0.68 false pages a day). Shared long-lived keys were then added to the benchmark.
+# - 50-59 were scored after those fixes: 522 of 600 incidents at 0.64 false pages a day. Then a
+#   real case replayed from a public report showed the rules could not see one source using
+#   several credentials a little each. A cross-credential signal, a matching attack family
+#   and a matching benign job (several roles moving to a new network) were added.
 # - 40-49 were the first shared-key run: 492 of 600 incidents at 1.04 false pages a day, over
 #   the 1.0 gate. Two causes were fixed afterwards. Jobs on shared keys were generated five a
 #   day and then reweighted, which overcounted day-view pages, so they now run at their real
 #   daily count. And thresholds were tuned right up to the gate, so tuning now stops at 0.8.
-RETIRED_SEEDS = list(range(10, 50))
-HELD_SEEDS = list(range(50, 60))
+RETIRED_SEEDS = list(range(10, 60))
+HELD_SEEDS = list(range(60, 70))
 NETWORKS = json.loads((ROOT / "eval/benign/networks.json").read_text())
 
 
@@ -101,6 +111,15 @@ def cohorts(seed, days, repeats):
                     day=day,
                     start=times[0],
                     times=times,
+                    # Networks this record used that its role had not used before. The scorer
+                    # needs them to tell which sessions a cross-credential alert points at.
+                    new_nets=sorted(
+                        {
+                            (e.network, e.event_time // DAY)
+                            for e in group
+                            if e.warm and e.new_network
+                        }
+                    ),
                     **metadata,
                 )
             )
@@ -141,12 +160,38 @@ def cohorts(seed, days, repeats):
                         **{**detail, "source": "decoy"},
                     ),
                 )
+        if day % 3 == seed % 3:
+            # One source trying several stolen credentials a little each.
+            tag = f"s{seed}d{day}x"
+            groups, detail = spread(day, seed, cutoff + rng.randrange(DAY - 2 * HOUR), tag, roles)
+            for group in groups:
+                collect(group, dict(kind="incident", family="spread", incident=tag, **detail))
+        if rng.random() < MOVE_CHANCE:
+            # Several roles start working from one new place the same day.
+            tag = f"s{seed}d{day}n"
+            for group in move_sessions(roles, cutoff + rng.randrange(DAY // 2), tag, seed, rng):
+                collect(group, dict(kind="benign", family=MOVE.name, source="cloudtrail"))
         pending.extend(events)
         yield events, truth
 
 
-def prepare_snapshots(db, events, cfg, first):
+def prepare_snapshots(db, events, cfg, first, seed=0):
     store_events(db, events)
+    # Cross-credential view: for each network and day, the order in which roles first showed
+    # up there as a network new to them, and the hourly run at which each one was visible.
+    db.execute(
+        ("CREATE TABLE campaign AS " if first else "INSERT INTO campaign ")
+        + f"""WITH hits AS (
+          SELECT network, event_time // {DAY} AS day, role_arn, min(ingest_time) AS seen,
+            min(change_window) AS registered
+          FROM events WHERE warm=1 AND new_network=1 AND network<>'' GROUP BY 1,2,3
+        )
+        SELECT {seed} AS seed, network, day,
+          row_number() OVER (PARTITION BY network, day ORDER BY seen, role_arn) AS roles,
+          ((seen + {HOUR} - 1) // {HOUR}) * {HOUR} AS tick,
+          min(registered) OVER (PARTITION BY network, day) AS change_all
+        FROM hits"""
+    )
     # Session view: replay each credential session at every polling instant at which one of its
     # events arrived, using only what had arrived by then. Sessions are found on the full
     # stream first so a long-lived key is not replayed in full at every poll.
@@ -260,6 +305,7 @@ def truth_sessions(records, idle_ms):
                     "end": chunk[-1][0],
                     "times": [moment for moment, _ in chunk],
                     "session_key": (actor, chunk[0][0]),
+                    "new_nets": sorted({n for r in members for n in r.get("new_nets", ())}),
                 }
             )
     return sessions
@@ -268,6 +314,7 @@ def truth_sessions(records, idle_ms):
 HOUR = 3600000
 TRUTH = {}
 ATTACK = {}
+PLACES = {}
 
 
 def attach_truth(db, truth):
@@ -298,12 +345,17 @@ def attach_truth(db, truth):
         JOIN (SELECT DISTINCT actor, seed FROM truth_windows) s ON f.actor=s.actor""")
     TRUTH.clear()
     ATTACK.clear()
+    PLACES.clear()
     for row in sorted(truth, key=lambda r: r["start"]):
         TRUTH.setdefault(row["actor"], []).append(
             (row["start"], row["end"], row["session_key"], row["attack_start"])
         )
         if row["attack_start"] is not None:
             ATTACK[row["session_key"]] = row["attack_start"]
+        for network, day in row["new_nets"]:
+            PLACES.setdefault((row["seed"], network, day), []).append(
+                (row["start"], row["end"], row["session_key"], row["attack_start"])
+            )
 
 
 def earliest(*ticks):
@@ -402,22 +454,43 @@ def score(db, cfg, seeds, all_rules=True):
             found = [t for t in attacks if t[3] < tick]
             for _, _, key, _ in found or normal:
                 by_day[key][name] = earliest(by_day[key].get(name), tick)
+    # Cross-credential view: one network new to several roles on one day. Credit goes to the
+    # intruder's sessions on that network if the intruder had acted by then, else it is a
+    # false page on the first normal session there.
+    by_place = defaultdict(dict)
+    rows = db.execute(
+        f"SELECT seed, network, day, tick, change_all FROM campaign "
+        f"WHERE roles={cfg['campaign_roles']} AND seed IN ({chosen})"
+    ).fetchall()
+    for seed, network, bucket, tick, change_all in rows:
+        there = sorted(PLACES.get((seed, network, bucket), ()))
+        found = [t for t in there if t[3] is not None and t[3] < tick]
+        normal = [t for t in there if t[3] is None][:1]
+        for _, _, key, _ in found or normal:
+            names = ["any_place"] if change_all else ["any_place", "place"]
+            for name in names:
+                by_place[key][name] = earliest(by_place[key].get(name), tick)
     result = {}
     for key, row in by_session.items():
         wide = by_day.get(key, {})
+        place = by_place.get(key, {})
         merged = {
-            "combined": earliest(row["session_only"], wide.get("day_only")),
+            "combined": earliest(row["session_only"], wide.get("day_only"), place.get("place")),
             "naive": row["naive"],
         }
         if all_rules:
             merged.update({name: row[name] for name in SIGNALS})
+            merged[CROSS] = place.get("place")
             merged["session_only"] = row["session_only"]
             merged["naive_reference"] = row["naive_reference"]
-            merged["any_severity"] = earliest(row["any_session"], wide.get("any_day"))
+            merged["any_severity"] = earliest(
+                row["any_session"], wide.get("any_day"), place.get("any_place")
+            )
             for signal in SIGNALS:
                 merged["without_" + signal] = earliest(
-                    row["s_without_" + signal], wide.get("d_without_" + signal)
+                    row["s_without_" + signal], wide.get("d_without_" + signal), place.get("place")
                 )
+            merged["without_" + CROSS] = earliest(row["session_only"], wide.get("day_only"))
         result[key] = merged
     return result
 
@@ -483,7 +556,8 @@ def wilson(hits, n, z=1.96):
     return [max(0, center - width), min(1, center + width)]
 
 
-MIX = {w.name: w.per_day for w in WORKLOADS}
+FAMILIES = [*WORKLOADS, MOVE]
+MIX = {w.name: w.per_day for w in FAMILIES}
 PROTECTED = ["terraform", "ci_oidc", "controller"]
 
 
@@ -531,8 +605,8 @@ def metrics(truth, scores, rule, exposure):
         false_alerts=sum(fp.values()),
         false_alerts_per_day=weighted,
         false_alerts_per_oversampled_day=sum(fp.values()) / exposure,
-        false_by_family={w.name: fp[w.name] for w in WORKLOADS},
-        benign_sessions_by_family={w.name: sessions_by_family[w.name] for w in WORKLOADS},
+        false_by_family={w.name: fp[w.name] for w in FAMILIES},
+        benign_sessions_by_family={w.name: sessions_by_family[w.name] for w in FAMILIES},
         detection_seconds={
             source: stats(delay[source]) for source in ["cloudtrail", "decoy", "gateway"]
         },
@@ -562,7 +636,7 @@ def run(out, quick=False, scale=None):
                 truth.extend(records)
                 batch.extend(events)
                 if (day + 1) % 5 == 0 or day == days - 1:
-                    prepare_snapshots(db, batch, cfg, first=first)
+                    prepare_snapshots(db, batch, cfg, first=first, seed=seed)
                     first = False
                     batch = []
             print(f"Prepared account {position + 1}/{len(all_seeds)}: {count:,} events", flush=True)
@@ -592,9 +666,47 @@ def run(out, quick=False, scale=None):
                 "detected": {k: v for k, v in ticks.items() if not k.startswith("without_")},
             }
         )
+    # Spread incidents use several credentials, so they have several truth records each. They
+    # are reported on their own and are not part of the 600 single-credential incidents.
+    spread_rows = {}
+    for r in truth:
+        if r["seed"] in held_seeds and r.get("entry") == "spread":
+            ticks = [t for t in incident_ticks[r["incident"]]]
+            row = spread_rows.setdefault(
+                r["incident"],
+                dict(
+                    incident=r["incident"],
+                    seed=r["seed"],
+                    credentials=r["credentials"],
+                    networks=r["networks"],
+                    burst=r["burst"],
+                    start=r["start"],
+                    detected={
+                        k: min((t[k] for t in ticks if t[k] is not None), default=None)
+                        for k in ("combined", CROSS, "session_only", "naive", "without_" + CROSS)
+                    },
+                ),
+            )
+            row["start"] = min(row["start"], r["start"])
+    spread_list = list(spread_rows.values())
+
+    def spread_share(rows, rule="combined"):
+        hits = sum(r["detected"][rule] is not None for r in rows)
+        return dict(hits=hits, total=len(rows), ci95=wilson(hits, len(rows)))
+
+    spread_report = dict(
+        all={k: spread_share(spread_list, k) for k in ("combined", "without_" + CROSS, "naive")},
+        by_credentials={
+            str(n): spread_share([r for r in spread_list if r["credentials"] == n])
+            for n in sorted({r["credentials"] for r in spread_list})
+        },
+        three_or_more=spread_share([r for r in spread_list if r["credentials"] >= 3]),
+    )
     incidents = []
     for r in truth:
         if r["seed"] not in held_seeds or r["kind"] != "incident" or r.get("bait_record"):
+            continue
+        if r.get("entry") == "spread":
             continue
         rows = incident_ticks[r["incident"]]
         ticks = {
@@ -690,6 +802,7 @@ def run(out, quick=False, scale=None):
         response_status=dict(Counter(r["response_status"] for r in incidents)),
         metrics=by_rule,
         incidents=by_incident,
+        spread=spread_report,
         machine_recall=machine_recall,
         machine_incidents=len(machine),
         gates=dict(
@@ -704,6 +817,7 @@ def run(out, quick=False, scale=None):
     for name, obj in [
         ("evaluation.json", result),
         ("held-incidents.json", incidents),
+        ("held-spread.json", spread_list),
         ("held-sessions.json", sessions),
     ]:
         (out / name).write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
