@@ -65,24 +65,25 @@ def readme_block(report):
         ("Simple rate limit, 55 calls a minute", "naive_reference"),
     ]
     table = [
-        "| Method | Fast attacks caught | All attacks caught | False alarms per day "
-        "| Typical time to alert (CloudTrail) |",
-        "| --- | --- | --- | ---: | ---: |",
+        "| Method | Fast attacks caught | Slow attacks caught | All attacks caught "
+        "| False alarms per day |",
+        "| --- | --- | --- | --- | ---: |",
     ]
     for name, rule in rows:
         table.append(
-            f"| {name} | {cell(found['machine_pace'][rule])} | {cell(found['all'][rule])} "
-            f"| {report['metrics'][rule]['false_alerts_per_day']:.1f} | {wait(rule, 'cloudtrail')} |"
+            f"| {name} | {cell(found['machine_pace'][rule])} | {cell(found['slow_pace'][rule])} "
+            f"| {cell(found['all'][rule])} | {report['metrics'][rule]['false_alerts_per_day']:.1f} |"
         )
     note = (
         f"These numbers come from a test on {report['events'] / 1e6:.1f} million made-up log events "
         f"across 20 pretend cloud accounts, 30 days each. The rules were tuned on 10 accounts and "
-        f"scored on the other 10, which held {report['held_incidents']} planted attacks and "
-        f"{report['held_benign_sessions']:,} normal sessions. A fast attack leaves 2 seconds or "
-        f"less between actions, or copies the timing AWS published for a real case "
-        f"({report['machine_incidents']} of the attacks). False alarms per day "
-        "assumes the daily workload of a small company. CloudTrail logs arrive a few minutes late, "
-        "and that delay is included in the time to alert."
+        f"scored on 10 others that were never used for tuning, which held "
+        f"{report['held_incidents']} planted attacks and {report['held_benign_sessions']:,} normal "
+        f"sessions. A fast attack leaves 2 seconds or less between actions, or copies the timing "
+        f"AWS published for a real case. A slow attack waits a minute or more between actions. "
+        f"False alarms per day assumes the daily workload of a small company. "
+        f"For attacks seen in CloudTrail, the typical time to an alert is "
+        f"{wait('combined', 'cloudtrail')}, most of which is AWS delivering its logs."
     )
     return "\n".join(table) + "\n\n" + note
 
@@ -124,6 +125,10 @@ def report_tables(report, out):
     )
     for flag, cell in found["by_adaptive"].items():
         lines.append(f"| Retries after a denial: {flag} | {pct(cell)} |")
+    for flag, cell in found["by_inside"].items():
+        lines.append(f"| Runs from inside the victim's own network: {flag} | {pct(cell)} |")
+    lines.append(f"| Medium pace (5 to 15 s) | {pct(found['medium_pace']['combined'])} |")
+    lines.append(f"| Slow pace (60 s or more) | {pct(found['slow_pace']['combined'])} |")
     lines += [
         "",
         f"{found['labelled']} of {report['held_incidents']} incidents carried a self-label and "
@@ -138,6 +143,8 @@ def report_tables(report, out):
     for name in SIGNALS:
         cell = found["all"]["without_" + name]
         lines.append(f"| {name} | {cell['hits']} | {base - cell['hits']} |")
+    cell = found["all"]["session_only"]
+    lines.append(f"| the 24-hour view | {cell['hits']} | {base - cell['hits']} |")
     lines += [
         "",
         "## Legitimate jobs that paged",

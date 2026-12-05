@@ -2,7 +2,7 @@
 
 ## Goal
 
-Find a gateway credential used on several new networks together with unfamiliar model use or bulk reads.
+Find a cloud role or gateway key used from networks it has no history of using.
 
 ## ATT&CK hypothesis
 
@@ -10,11 +10,11 @@ Find a gateway credential used on several new networks together with unfamiliar 
 
 ## Strategy
 
-Compare distinct networks and model IDs against prior role context. Combine the network and gateway conditions inside a single credential session.
+Count distinct source networks in the session that the role has not used on two distinct days in 30. Raise the signal at the configured minimum. The source network does not depend on how fast the caller moves. Model use is a separate signal (unfamiliar_model_use).
 
 ## Blind spots
 
-Coverage requires a gateway observation and a usable network baseline.
+Coverage requires a usable network baseline. A caller routed through the role's usual network raises nothing. A static IP-to-network table stands in for real network enrichment.
 
 ## Expected false positives
 

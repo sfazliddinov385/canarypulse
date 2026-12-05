@@ -8,7 +8,8 @@ shared stage_for mapping and history flags come from the same enrichment benign 
 from random import Random
 
 from canarypulse.ingest.models import Event
-from canarypulse.ingest.normalize import stage_for
+from canarypulse.ingest.normalize import sensitive_for, stage_for
+from eval.benign.archetypes import NETS
 from eval.catalog import CATALOG
 from eval.lag_model import arrival
 
@@ -21,6 +22,9 @@ MACHINE_PACES = ("published", 0.1, 0.5, 2)
 # https://labs.cloudsecurityalliance.org/research/csa-research-note-artex-counter-exploitation-deception-20261/
 BAIT_PRESENT, BAIT_UPTAKE = 0.5, 0.25
 LABELLED = 0.35
+# Share of incidents run from inside the victim's own network: a poisoned CI job, malware on
+# the engineer's laptop, or a caller behind the tenant's gateway address.
+INSIDE = {"ci_role": 0.5, "developer": 0.2, "gateway": 0.1}
 TARGETS = [s for s in CATALOG if s not in ("sts", "gateway")]
 ACCESS = [
     "s3.GetObject", "secretsmanager.GetSecretValue", "ssm.GetParameter", "kms.Decrypt",
@@ -105,7 +109,9 @@ def incident(index, seed, start, actor, roles):
     gaps = published_gaps(rng) if profile == "published" else paced_gaps(rng, pace, count - 1)
     breadth = rng.randint(2, 8)
     overlap = rng.choice(OVERLAPS)
-    nets = rng.sample(range(1, 61), rng.randint(1, 10))
+    inside = rng.random() < INSIDE[entry]
+    proxies = [f"ext-net-{n}" for n in rng.sample(range(1, 61), rng.randint(1, 10))]
+    nets = list(role.networks) if inside else proxies
     label = rng.random() < LABELLED
     style = rng.choice(["agent", "session", "resource"])
     tag = rng.choice(["artex-verify-i%d", "pentest-i%03d", "probe-i%d"]) % rng.randrange(1, 9999)
@@ -147,12 +153,13 @@ def incident(index, seed, start, actor, roles):
             ingest_time=arrival(observed, source, rng),
             service=service,
             api=api,
-            source_ip=f"198.51.100.{net}",
+            source_ip=NETS[net],
             user_agent=tag if label and style == "agent" else agent,
             subject_name=tag
             if label and (style == "session" or (style == "resource" and stage_for(api) == "write"))
             else "",
             stage=stage_for(api),
+            sensitive=sensitive_for(service, api),
             denied=int(denied),
             arg_hash=f"{api}-{rng.randrange(40)}",
             model_id=(rng.choice(role.models) if familiar_model else "model-frontier")
@@ -182,7 +189,7 @@ def incident(index, seed, start, actor, roles):
                 ingest_time=at + n * 9000,
                 service="sts" if n else "mcp",
                 api="GetCallerIdentity" if n else "tools/call/sample_identity",
-                source_ip=f"198.51.100.{nets[0]}",
+                source_ip=NETS[nets[0]],
                 user_agent=agent,
                 stage="identity" if n else "other",
                 canary=1,
@@ -200,6 +207,7 @@ def incident(index, seed, start, actor, roles):
             breadth=breadth,
             overlap=overlap,
             networks=len(nets),
+            inside=inside,
             label=label,
             label_style=style if label else None,
             persistence=persistence,

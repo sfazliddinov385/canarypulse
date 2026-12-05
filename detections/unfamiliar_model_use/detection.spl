@@ -1,0 +1,3 @@
+@sessions@
+| where model_hit=1
+| table actor evidence

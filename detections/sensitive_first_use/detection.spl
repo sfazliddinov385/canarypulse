@@ -1,0 +1,3 @@
+@sessions@
+| where sensitive_hit=1
+| table actor evidence

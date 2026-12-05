@@ -408,5 +408,117 @@
         "api": "Action14"
       }
     ]
+  },
+  {
+    "name": "automation role that is always fast",
+    "actor": "pacedrole",
+    "positive": false,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "stage": "discovery",
+        "api": "Action0",
+        "paced_role": 1,
+        "warm": 1
+      },
+      {
+        "event_time": 1704067201000,
+        "stage": "identity",
+        "api": "Action1",
+        "paced_role": 1,
+        "warm": 1
+      },
+      {
+        "event_time": 1704067202000,
+        "stage": "enumeration",
+        "api": "Action2",
+        "paced_role": 1,
+        "warm": 1
+      },
+      {
+        "event_time": 1704067203000,
+        "stage": "write",
+        "api": "Action3",
+        "paced_role": 1,
+        "warm": 1
+      },
+      {
+        "event_time": 1704067204000,
+        "stage": "write",
+        "api": "Action4",
+        "paced_role": 1,
+        "warm": 1
+      },
+      {
+        "event_time": 1704067205000,
+        "stage": "write",
+        "api": "Action5",
+        "paced_role": 1,
+        "warm": 1
+      },
+      {
+        "event_time": 1704067235000,
+        "stage": "write",
+        "api": "Action6",
+        "paced_role": 1,
+        "warm": 1
+      },
+      {
+        "event_time": 1704067236000,
+        "stage": "write",
+        "api": "Action7",
+        "paced_role": 1,
+        "warm": 1
+      },
+      {
+        "event_time": 1704067237000,
+        "stage": "write",
+        "api": "Action8",
+        "paced_role": 1,
+        "warm": 1
+      },
+      {
+        "event_time": 1704067238000,
+        "stage": "write",
+        "api": "Action9",
+        "paced_role": 1,
+        "warm": 1
+      },
+      {
+        "event_time": 1704067239000,
+        "stage": "write",
+        "api": "Action10",
+        "paced_role": 1,
+        "warm": 1
+      },
+      {
+        "event_time": 1704067240000,
+        "stage": "write",
+        "api": "Action11",
+        "paced_role": 1,
+        "warm": 1
+      },
+      {
+        "event_time": 1704067241000,
+        "stage": "write",
+        "api": "Action12",
+        "paced_role": 1,
+        "warm": 1
+      },
+      {
+        "event_time": 1704067242000,
+        "stage": "write",
+        "api": "Action13",
+        "paced_role": 1,
+        "warm": 1
+      },
+      {
+        "event_time": 1704067243000,
+        "stage": "write",
+        "api": "Action14",
+        "paced_role": 1,
+        "warm": 1
+      }
+    ]
   }
 ]

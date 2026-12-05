@@ -70,37 +70,64 @@
     ]
   },
   {
-    "name": "failover",
-    "actor": "failover",
+    "name": "cold role on new networks",
+    "actor": "cold",
     "positive": false,
     "events": [
       {
-        "sensor": "gateway",
+        "sensor": "cloudtrail",
+        "network": "a",
+        "warm": 0,
+        "new_network": 0
+      },
+      {
+        "sensor": "cloudtrail",
+        "network": "b",
+        "warm": 0,
+        "new_network": 0
+      },
+      {
+        "sensor": "cloudtrail",
+        "network": "c",
+        "warm": 0,
+        "new_network": 0
+      },
+      {
+        "sensor": "cloudtrail",
+        "network": "d",
+        "warm": 0,
+        "new_network": 0
+      }
+    ]
+  },
+  {
+    "name": "cloud role on several new networks",
+    "actor": "cloudrole",
+    "positive": true,
+    "events": [
+      {
+        "sensor": "cloudtrail",
         "network": "a",
         "warm": 1,
-        "new_network": 1,
-        "new_model": 0
+        "new_network": 1
       },
       {
-        "sensor": "gateway",
+        "sensor": "cloudtrail",
         "network": "b",
         "warm": 1,
-        "new_network": 1,
-        "new_model": 0
+        "new_network": 1
       },
       {
-        "sensor": "gateway",
+        "sensor": "cloudtrail",
         "network": "c",
         "warm": 1,
-        "new_network": 1,
-        "new_model": 0
+        "new_network": 1
       },
       {
-        "sensor": "gateway",
+        "sensor": "cloudtrail",
         "network": "d",
         "warm": 1,
-        "new_network": 1,
-        "new_model": 0
+        "new_network": 1
       }
     ]
   }

@@ -1,0 +1,129 @@
+[
+  {
+    "name": "new model on a gateway key",
+    "actor": "newmodel",
+    "positive": true,
+    "events": [
+      {
+        "sensor": "gateway",
+        "service": "gateway",
+        "api": "InvokeModel",
+        "warm": 1,
+        "new_model": 1,
+        "model_id": "model-x"
+      },
+      {
+        "sensor": "gateway",
+        "service": "gateway",
+        "api": "InvokeModel",
+        "warm": 1,
+        "new_model": 1,
+        "model_id": "model-x"
+      },
+      {
+        "sensor": "gateway",
+        "service": "gateway",
+        "api": "InvokeModel",
+        "warm": 1,
+        "new_model": 1,
+        "model_id": "model-x"
+      }
+    ]
+  },
+  {
+    "name": "usual model",
+    "actor": "usual",
+    "positive": false,
+    "events": [
+      {
+        "sensor": "gateway",
+        "service": "gateway",
+        "api": "InvokeModel",
+        "warm": 1,
+        "new_model": 0,
+        "model_id": "model-a"
+      },
+      {
+        "sensor": "gateway",
+        "service": "gateway",
+        "api": "InvokeModel",
+        "warm": 1,
+        "new_model": 0,
+        "model_id": "model-a"
+      },
+      {
+        "sensor": "gateway",
+        "service": "gateway",
+        "api": "InvokeModel",
+        "warm": 1,
+        "new_model": 0,
+        "model_id": "model-a"
+      }
+    ]
+  },
+  {
+    "name": "cold key",
+    "actor": "coldkey",
+    "positive": false,
+    "events": [
+      {
+        "sensor": "gateway",
+        "service": "gateway",
+        "api": "InvokeModel",
+        "warm": 0,
+        "new_model": 0,
+        "bulk": 1,
+        "model_id": "model-a"
+      },
+      {
+        "sensor": "gateway",
+        "service": "gateway",
+        "api": "InvokeModel",
+        "warm": 0,
+        "new_model": 0,
+        "bulk": 1,
+        "model_id": "model-a"
+      },
+      {
+        "sensor": "gateway",
+        "service": "gateway",
+        "api": "InvokeModel",
+        "warm": 0,
+        "new_model": 0,
+        "bulk": 1,
+        "model_id": "model-a"
+      }
+    ]
+  },
+  {
+    "name": "bulk output on a gateway key",
+    "actor": "bulk",
+    "positive": true,
+    "events": [
+      {
+        "sensor": "gateway",
+        "service": "gateway",
+        "api": "InvokeModel",
+        "warm": 1,
+        "bulk": 1,
+        "model_id": "model-a"
+      },
+      {
+        "sensor": "gateway",
+        "service": "gateway",
+        "api": "InvokeModel",
+        "warm": 1,
+        "bulk": 1,
+        "model_id": "model-a"
+      },
+      {
+        "sensor": "gateway",
+        "service": "gateway",
+        "api": "InvokeModel",
+        "warm": 1,
+        "bulk": 1,
+        "model_id": "model-a"
+      }
+    ]
+  }
+]

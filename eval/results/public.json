@@ -14,7 +14,10 @@
         "machine_cadence_session": 0,
         "novel_service_fanout": 0,
         "pooled_key_egress_abuse": 0,
-        "self_label_fingerprint": 0
+        "self_label_fingerprint": 0,
+        "sensitive_first_use": 0,
+        "slow_correlation": 0,
+        "unfamiliar_model_use": 0
       }
     },
     {
@@ -29,7 +32,10 @@
         "machine_cadence_session": 0,
         "novel_service_fanout": 0,
         "pooled_key_egress_abuse": 0,
-        "self_label_fingerprint": 0
+        "self_label_fingerprint": 0,
+        "sensitive_first_use": 0,
+        "slow_correlation": 0,
+        "unfamiliar_model_use": 0
       }
     },
     {
@@ -44,7 +50,10 @@
         "machine_cadence_session": 0,
         "novel_service_fanout": 0,
         "pooled_key_egress_abuse": 0,
-        "self_label_fingerprint": 0
+        "self_label_fingerprint": 0,
+        "sensitive_first_use": 0,
+        "slow_correlation": 0,
+        "unfamiliar_model_use": 0
       }
     }
   ],
@@ -63,6 +72,9 @@
       "novel_service_fanout": 0,
       "pooled_key_egress_abuse": 0,
       "self_label_fingerprint": 0,
+      "sensitive_first_use": 0,
+      "slow_correlation": 0,
+      "unfamiliar_model_use": 0,
       "rate_rule_55_per_minute": 2
     },
     "busiest_credentials": [

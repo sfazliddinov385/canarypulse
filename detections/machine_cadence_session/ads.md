@@ -18,7 +18,7 @@ Incomplete telemetry can omit a stage. Whole-second trail timestamps limit resol
 
 ## Expected false positives
 
-Terraform deployments, CI jobs and controllers follow the same shape and raise this signal often. It is a vote, never a page on its own.
+Terraform deployments, CI jobs and controllers follow the same shape. The signal therefore does not count for a role whose own history is machine-paced: one with 20 or more rapid calls on two distinct days in 30. For such a role this signal says nothing new, so an intruder using a stolen automation role gets no cadence vote. New pipelines without history can still raise it. It is a vote, never a page on its own.
 
 ## Validation
 

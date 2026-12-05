@@ -1,26 +1,30 @@
 version: 1
 idle_ms: 300000
+day_ms: 86400000
 rate_window_ms: 60000
 rate_count: 15
 cloud_fast_ms: 2000
 owned_fast_ms: 950
-pause_ms: 12000
+pause_ms: 8000
 pivot_ms: 16000
 novel_services: 3
+novel_min: 6
 novel_ratio: 0.4
 min_denied: 2
 pivot_apis: 3
-pivot_ratio: 0.5
+pivot_ratio: 0.65
 min_events: 15
 min_recon_kinds: 2
 fast_ratio: 0.2
 max_span_ms: 900000
 min_networks: 2
+min_sensitive: 1
 label_pattern: '(^|[^a-z0-9])(artex-|pentest-|probe[-_ ])i[0-9]+([^a-z0-9]|$)'
 poll_ms: 60000
 owned_poll_ms: 1000
 gate_machine_recall: 0.4
 gate_false_alerts_per_day: 1.0
+gate_protected_page_rate: 0.001
 # Contract constants (idle split, CloudTrail clock, service minima and votes) come from the spec.
 agreement: 2
 # Each operating threshold is tested on tuning seeds only. First value is the fixed starting point.
@@ -28,13 +32,15 @@ tuning_grid:
   owned_fast_ms: [950, 500, 750]
   pause_ms: [8000, 5000, 12000]
   pivot_ms: [12000, 8000, 16000]
+  novel_min: [4, 3, 6]
   novel_ratio: [0.6, 0.4, 0.75]
   min_denied: [3, 2, 4]
   pivot_ratio: [0.5, 0.35, 0.65]
   min_events: [12, 8, 15]
   fast_ratio: [0.3, 0.2, 0.45]
   max_span_ms: [900000, 600000, 1200000]
-  min_networks: [3, 2, 4]
+  min_networks: [2, 1, 3]
+  min_sensitive: [1, 2, 3]
 reference_rate_count: 55
 rate_candidates: [55, 15, 30, 75, 100, 130]
 propagation_ms: 5000

@@ -20,10 +20,11 @@ def detector_names():
 def expand(detector, extension):
     root = ROOT / "detections"
     query = (root / detector / f"detection.{extension}").read_text()
-    common = root / f"sessions.{extension}"
-    return query.replace("@sessions@", common.read_text() if common.exists() else "").format_map(
-        config()
-    )
+    common = (root / f"sessions.{extension}").read_text()
+    # The day view is the same session logic with the idle split widened to day_ms, so a
+    # credential's slow activity over 24 hours is judged together.
+    query = query.replace("@sessions:day@", common.replace("{idle_ms}", "{day_ms}"))
+    return query.replace("@sessions@", common).format_map(config())
 
 
 def cases(detector):

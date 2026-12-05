@@ -6,21 +6,42 @@
     "events": [
       {
         "service": "s3",
-        "api": "List0",
+        "api": "ListBuckets",
         "warm": 1,
         "novel": 1,
         "subject_name": "artex-i72"
       },
       {
         "service": "iam",
-        "api": "List1",
+        "api": "ListUsers",
+        "warm": 1,
+        "novel": 1,
+        "subject_name": "artex-i72"
+      },
+      {
+        "service": "s3",
+        "api": "GetBucketAcl",
+        "warm": 1,
+        "novel": 1,
+        "subject_name": "artex-i72"
+      },
+      {
+        "service": "iam",
+        "api": "ListRoles",
+        "warm": 1,
+        "novel": 1,
+        "subject_name": "artex-i72"
+      },
+      {
+        "service": "s3",
+        "api": "GetBucketPolicy",
         "warm": 1,
         "novel": 1,
         "subject_name": "artex-i72"
       },
       {
         "service": "ec2",
-        "api": "List2",
+        "api": "DescribeInstances",
         "warm": 1,
         "novel": 1,
         "subject_name": "artex-i72"
@@ -34,19 +55,37 @@
     "events": [
       {
         "service": "s3",
-        "api": "List0",
+        "api": "ListBuckets",
         "warm": 1,
         "novel": 1
       },
       {
         "service": "iam",
-        "api": "List1",
+        "api": "ListUsers",
+        "warm": 1,
+        "novel": 1
+      },
+      {
+        "service": "s3",
+        "api": "GetBucketAcl",
+        "warm": 1,
+        "novel": 1
+      },
+      {
+        "service": "iam",
+        "api": "ListRoles",
+        "warm": 1,
+        "novel": 1
+      },
+      {
+        "service": "s3",
+        "api": "GetBucketPolicy",
         "warm": 1,
         "novel": 1
       },
       {
         "service": "ec2",
-        "api": "List2",
+        "api": "DescribeInstances",
         "warm": 1,
         "novel": 1
       }

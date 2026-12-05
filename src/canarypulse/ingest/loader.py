@@ -16,10 +16,22 @@ class History:
     undetected session can teach the baseline.
     """
 
+    PACED_GAP_MS = 2000
+    PACED_EVENTS = 20
+
     def __init__(self, min_days=2):
         self.first = {}
         self.last = defaultdict(dict)
         self.min_days = min_days
+        self.previous = {}
+        self.fast = defaultdict(int)
+
+    def mark(self, role, key, day):
+        days = self.last[role].setdefault(key, [])
+        if day not in days:
+            days.append(day)
+            days.sort()
+            del days[: -self.min_days]
 
     def observe(self, event):
         role = event.role_arn
@@ -29,12 +41,16 @@ class History:
             ("network", event.network),
             ("model", event.model_id),
         ):
+            self.mark(role, key, event.event_time // DAY)
+        # A role is machine-paced once it has produced many rapid calls on a day. Automation
+        # roles earn this quickly, and the cadence signal then stops counting for them.
+        before = self.previous.get(event.actor)
+        self.previous[event.actor] = event.event_time
+        if before is not None and 0 <= event.event_time - before <= self.PACED_GAP_MS:
             day = event.event_time // DAY
-            days = self.last[role].setdefault(key, [])
-            if day not in days:
-                days.append(day)
-                days.sort()
-                del days[: -self.min_days]
+            self.fast[role, day] += 1
+            if self.fast[role, day] == self.PACED_EVENTS:
+                self.mark(role, ("paced",), day)
 
     def enrich(self, event, as_of):
         role = event.role_arn
@@ -49,6 +65,7 @@ class History:
         event.new_network = int(
             bool(event.warm and event.network and unseen(("network", event.network)))
         )
+        event.paced_role = int(event.warm and not unseen(("paced",)))
         event.new_model = int(
             bool(event.warm and event.model_id and unseen(("model", event.model_id)))
         )

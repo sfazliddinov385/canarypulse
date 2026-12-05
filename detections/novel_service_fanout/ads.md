@@ -10,7 +10,7 @@ Surface broad API use outside a mature role’s 30-day history.
 
 ## Strategy
 
-Count distinct unfamiliar service/API pairs divided by all distinct pairs. Require the configured service minimum and a warm role baseline.
+Count distinct unfamiliar service/API pairs divided by all distinct pairs. Require the configured service minimum, the configured minimum number of unfamiliar pairs and a warm role baseline. The minimum count keeps an engineer trying two or three new calls from looking like fan-out.
 
 ## Blind spots
 

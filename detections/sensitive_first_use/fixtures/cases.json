@@ -1,0 +1,71 @@
+[
+  {
+    "name": "first access key creation",
+    "actor": "firstkey",
+    "positive": true,
+    "events": [
+      {
+        "service": "iam",
+        "api": "ListUsers",
+        "warm": 1
+      },
+      {
+        "service": "iam",
+        "api": "CreateAccessKey",
+        "warm": 1,
+        "novel": 1,
+        "sensitive": 1,
+        "stage": "write"
+      }
+    ]
+  },
+  {
+    "name": "routine key rotation",
+    "actor": "rotation",
+    "positive": false,
+    "events": [
+      {
+        "service": "iam",
+        "api": "ListUsers",
+        "warm": 1
+      },
+      {
+        "service": "iam",
+        "api": "CreateAccessKey",
+        "warm": 1,
+        "novel": 0,
+        "sensitive": 1,
+        "stage": "write"
+      }
+    ]
+  },
+  {
+    "name": "new but ordinary call",
+    "actor": "ordinary",
+    "positive": false,
+    "events": [
+      {
+        "service": "s3",
+        "api": "ListBuckets",
+        "warm": 1,
+        "novel": 1,
+        "sensitive": 0
+      }
+    ]
+  },
+  {
+    "name": "new pipeline",
+    "actor": "coldpipe",
+    "positive": false,
+    "events": [
+      {
+        "service": "iam",
+        "api": "CreateAccessKey",
+        "warm": 0,
+        "novel": 0,
+        "sensitive": 1,
+        "stage": "write"
+      }
+    ]
+  }
+]

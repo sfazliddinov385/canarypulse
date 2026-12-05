@@ -12,6 +12,21 @@ WRITE_PREFIXES = (
 )  # fmt: skip
 
 
+def _sensitive_operations():
+    from canarypulse import ROOT
+
+    data = json.loads((ROOT / "detections/sensitive_operations.json").read_text())
+    return frozenset(data["operations"])
+
+
+SENSITIVE = _sensitive_operations()
+
+
+def sensitive_for(service, api):
+    """1 when the operation is on the versioned high-impact list. Shared by every generator."""
+    return int(f"{service.split('.')[0]}.{api}" in SENSITIVE)
+
+
 def stage_for(api, read_only=None):
     """One stage mapping for imported trails and for every evaluation generator."""
     if api == "GetCallerIdentity":
@@ -83,6 +98,7 @@ def normalize(record, ingest_time):
         user_agent=record.get("userAgent") or "",
         subject_name=" ".join(x for x in [arn, *names] if x),
         stage=stage,
+        sensitive=sensitive_for(record["eventSource"], api),
         denied=int("AccessDenied" in code or "Unauthorized" in code),
         arg_hash=hashlib.sha256(args.encode()).hexdigest()[:20],
     )

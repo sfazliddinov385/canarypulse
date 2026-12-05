@@ -14,7 +14,7 @@
       "rows": [
         [
           "combined",
-          "combined-000,combined-001,combined-002"
+          "combined-000,combined-001,combined-002,combined-003,combined-004,combined-005"
         ],
         [
           "trip",
@@ -49,13 +49,17 @@
       "rows": [
         [
           "unusual",
-          "unusual-000,unusual-001,unusual-002"
+          "unusual-000,unusual-001,unusual-002,unusual-003,unusual-004,unusual-005"
         ]
       ],
       "negative_control_rejected": true
     },
     "pooled_key_egress_abuse": {
       "rows": [
+        [
+          "cloudrole",
+          "cloudrole-000,cloudrole-001,cloudrole-002,cloudrole-003"
+        ],
         [
           "gateway",
           "gateway-000,gateway-001,gateway-002,gateway-003"
@@ -68,6 +72,37 @@
         [
           "anchor",
           "anchor-000"
+        ]
+      ],
+      "negative_control_rejected": true
+    },
+    "sensitive_first_use": {
+      "rows": [
+        [
+          "firstkey",
+          "firstkey-000,firstkey-001"
+        ]
+      ],
+      "negative_control_rejected": true
+    },
+    "slow_correlation": {
+      "rows": [
+        [
+          "slowattack",
+          "slowattack-000,slowattack-001,slowattack-002,slowattack-003,slowattack-004,slowattack-005,slowattack-006"
+        ]
+      ],
+      "negative_control_rejected": true
+    },
+    "unfamiliar_model_use": {
+      "rows": [
+        [
+          "bulk",
+          "bulk-000,bulk-001,bulk-002"
+        ],
+        [
+          "newmodel",
+          "newmodel-000,newmodel-001,newmodel-002"
         ]
       ],
       "negative_control_rejected": true

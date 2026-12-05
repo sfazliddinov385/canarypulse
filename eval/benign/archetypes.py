@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from random import Random
 
 from canarypulse.ingest.models import Event
-from canarypulse.ingest.normalize import stage_for
+from canarypulse.ingest.normalize import sensitive_for, stage_for
 from eval.catalog import ALL, READS, calls
 from eval.lag_model import arrival
 
@@ -52,6 +52,9 @@ WORKLOADS = [
     Workload("region_failover", "ci", (30, 120), (300, 900), 0.04, 0.05),
     Workload("developer", "dev", (10, 40), (4000, 60000), 0.03, 20, human=True),
     Workload("gateway_tenant", "tenant", (20, 200), (500, 5000), 0.01, 20, sensor="gateway"),
+    # An application team ships a feature that uses services the role never used. Nobody
+    # registers it as a change. This is the honest hard case for the history-based signals.
+    Workload("feature_rollout", "app", (50, 300), (150, 600), 0.02, 0.3),
 ]
 
 KINDS = {
@@ -76,7 +79,15 @@ KINDS = {
     "tenant": (6, ["gateway.InvokeModel", "gateway.ListModels"], 2, "openai-python/1.51"),
 }  # fmt: skip
 
-CORP = [f"192.0.2.{10 + i}" for i in range(8)]
+# Static IP-to-network table for the synthetic addresses. A network stands for an ASN-level
+# label: office egress, hosted CI runner ranges, home and mobile providers, tenant NAT pools
+# and unrelated external networks. eval/benign/networks.json is written from this table.
+NETS = {f"corp-{i}": f"192.0.2.{10 + i}" for i in range(8)}
+NETS.update({f"runner-{i}": f"203.0.113.{10 + i}" for i in range(4)})
+NETS.update({f"isp-{i}": f"198.18.0.{10 + i}" for i in range(30)})
+NETS.update({f"nat-{i}": f"198.18.1.{10 + i}" for i in range(10)})
+NETS.update({f"ext-net-{i}": f"198.51.100.{i}" for i in range(1, 61)})
+CORP = [NETS[f"corp-{i}"] for i in range(8)]
 LOOKALIKE_NAMES = ["i18n-assets-deploy", "build-i386", "k8s-liveness-probe", "pentest-team-ro"]
 
 
@@ -96,6 +107,10 @@ def environment(seed):
                 networks=[f"corp-{rng.randrange(6)}"],
                 agent=agent,
             )
+            if kind == "ci" and n % 2 == 0:
+                role.networks = [f"runner-{i}" for i in range(4)]  # hosted runners
+            if kind == "dev":
+                role.networks.append(f"isp-{rng.randrange(10)}")  # the engineer's home provider
             if kind == "tenant":
                 role.models = rng.sample(["model-a", "model-b", "model-c", "model-d"], 2)
             if kind == "scanner":
@@ -106,10 +121,14 @@ def environment(seed):
 
 def warm_history(history, roles, start, day_ms, rng):
     """Thirty earlier days of each role's own calls, with realistic gaps for rare ones."""
+    automated = {w.role_kind for w in WORKLOADS if not w.human and w.gap_ms[1] <= 2000}
     for day in range(-30, 0):
         for group in roles.values():
             for role in group:
                 at = start + day * day_ms + rng.randrange(day_ms)
+                if role.kind in automated and rng.random() < 0.7:
+                    # The same summary observe() would reach from that day's rapid calls.
+                    history.mark(role.arn, ("paced",), at // day_ms)
                 for call, chance in [(c, 0.7) for c in role.calls] + [(c, 0.06) for c in role.rare]:
                     if rng.random() < chance:
                         service, api = call.split(".")
@@ -117,7 +136,7 @@ def warm_history(history, roles, start, day_ms, rng):
                             Event(
                                 event_id="h", event_time=at, ingest_time=at, actor="history",
                                 role_arn=role.arn, service=service, api=api,
-                                network=role.networks[0],
+                                network=rng.choice(role.networks),
                                 model_id=rng.choice(role.models) if role.models else "",
                             )
                         )  # fmt: skip
@@ -127,16 +146,27 @@ def benign_events(workload, role, start, actor, rng: Random):
     name = workload.name
     count = rng.randint(*workload.size)
     mean_gap = rng.uniform(*workload.gap_ms)
-    ip = CORP[int(role.networks[0].split("-")[1])]
+    # Where the session comes from. Most sessions use one familiar network. The rest are the
+    # ordinary reasons a role shows up somewhere new.
+    places = [rng.choice(role.networks)]
+    roll = rng.random()
     if name == "region_failover":
-        ip = CORP[7]
+        places = ["corp-7"] + rng.sample([f"nat-{i}" for i in range(10)], rng.randint(1, 2))
+    elif role.kind == "dev" and roll < 0.10:
+        places.append(f"isp-{rng.randrange(10, 30)}")  # hotspot or cafe alongside the usual one
+    elif role.kind == "dev" and roll < 0.15:
+        places = rng.sample([f"isp-{i}" for i in range(10, 30)], rng.randint(2, 3))  # travelling
+    elif role.kind == "tenant" and roll < 0.03:
+        places = [f"nat-{rng.randrange(10)}"]  # NAT address change
+    elif role.kind == "tenant" and roll < 0.05:
+        places = rng.sample([f"nat-{i}" for i in range(10)], rng.randint(2, 3))  # NAT pool move
     session = f"{role.kind}-run-{rng.randrange(10**6)}"
     if rng.random() < 0.08:
         session = rng.choice(LOOKALIKE_NAMES)
     if name == "posture_scanner" and rng.random() < 0.02:
         session = f"pentest-i{rng.randrange(2, 40)}-audit"
     module = []
-    if name == "terraform_new_module":
+    if name in ("terraform_new_module", "feature_rollout"):
         outside = sorted({c.split(".")[0] for c in ALL} - {c.split(".")[0] for c in role.calls})
         module = calls(*rng.sample(outside, 2))
     wide = rng.sample(READS, 25) if name == "incident_responder" else []
@@ -147,7 +177,6 @@ def benign_events(workload, role, start, actor, rng: Random):
     registered = int(name == "terraform_new_module" and rng.random() < 0.8)
     retry = rng.choice(role.calls)
     scan = sorted(READS)
-    tenant_net = rng.random() < 0.03
     tenant_model = rng.random() < 0.03
     batch = rng.random() < 0.1
     instant = start
@@ -193,12 +222,13 @@ def benign_events(workload, role, start, actor, rng: Random):
             sensor=workload.sensor,
             service=service,
             api=api,
-            source_ip="198.51.100.200" if tenant_net else ip,
+            source_ip=NETS[places[index // 8 % len(places)]],
             user_agent=role.agent,
             subject_name=session,
             denied=int(denied),
             arg_hash=arg,
             stage=stage_for(api),
+            sensitive=sensitive_for(service, api),
             model_id=("model-new" if tenant_model else rng.choice(role.models))
             if role.models
             else "",

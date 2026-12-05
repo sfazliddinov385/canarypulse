@@ -1,0 +1,242 @@
+[
+  {
+    "name": "slow unfamiliar calls then a first key",
+    "actor": "slowattack",
+    "positive": true,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "ingest_time": 1704067500000,
+        "warm": 1,
+        "service": "s3",
+        "api": "ListBuckets",
+        "novel": 1
+      },
+      {
+        "event_time": 1704068400000,
+        "ingest_time": 1704068700000,
+        "warm": 1,
+        "service": "iam",
+        "api": "ListUsers",
+        "novel": 1
+      },
+      {
+        "event_time": 1704069600000,
+        "ingest_time": 1704069900000,
+        "warm": 1,
+        "service": "ec2",
+        "api": "DescribeInstances",
+        "novel": 1
+      },
+      {
+        "event_time": 1704070800000,
+        "ingest_time": 1704071100000,
+        "warm": 1,
+        "service": "kms",
+        "api": "ListKeys",
+        "novel": 1
+      },
+      {
+        "event_time": 1704072000000,
+        "ingest_time": 1704072300000,
+        "warm": 1,
+        "service": "ssm",
+        "api": "DescribeParameters",
+        "novel": 1
+      },
+      {
+        "event_time": 1704073200000,
+        "ingest_time": 1704073500000,
+        "warm": 1,
+        "service": "rds",
+        "api": "DescribeDBInstances",
+        "novel": 1
+      },
+      {
+        "event_time": 1704075000000,
+        "ingest_time": 1704075300000,
+        "warm": 1,
+        "service": "iam",
+        "api": "CreateAccessKey",
+        "novel": 1,
+        "sensitive": 1,
+        "stage": "write"
+      }
+    ]
+  },
+  {
+    "name": "slow unfamiliar calls only",
+    "actor": "slowsingle",
+    "positive": false,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "ingest_time": 1704067500000,
+        "warm": 1,
+        "service": "s3",
+        "api": "ListBuckets",
+        "novel": 1
+      },
+      {
+        "event_time": 1704068400000,
+        "ingest_time": 1704068700000,
+        "warm": 1,
+        "service": "iam",
+        "api": "ListUsers",
+        "novel": 1
+      },
+      {
+        "event_time": 1704069600000,
+        "ingest_time": 1704069900000,
+        "warm": 1,
+        "service": "ec2",
+        "api": "DescribeInstances",
+        "novel": 1
+      },
+      {
+        "event_time": 1704070800000,
+        "ingest_time": 1704071100000,
+        "warm": 1,
+        "service": "kms",
+        "api": "ListKeys",
+        "novel": 1
+      },
+      {
+        "event_time": 1704072000000,
+        "ingest_time": 1704072300000,
+        "warm": 1,
+        "service": "ssm",
+        "api": "DescribeParameters",
+        "novel": 1
+      },
+      {
+        "event_time": 1704073200000,
+        "ingest_time": 1704073500000,
+        "warm": 1,
+        "service": "rds",
+        "api": "DescribeDBInstances",
+        "novel": 1
+      }
+    ]
+  },
+  {
+    "name": "two days apart",
+    "actor": "apart",
+    "positive": false,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "ingest_time": 1704067500000,
+        "warm": 1,
+        "service": "iam",
+        "api": "CreateAccessKey",
+        "novel": 1,
+        "sensitive": 1,
+        "stage": "write"
+      },
+      {
+        "event_time": 1704240000000,
+        "ingest_time": 1704240300000,
+        "warm": 1,
+        "service": "s3",
+        "api": "ListBuckets",
+        "novel": 1
+      },
+      {
+        "event_time": 1704241200000,
+        "ingest_time": 1704241500000,
+        "warm": 1,
+        "service": "iam",
+        "api": "ListUsers",
+        "novel": 1
+      },
+      {
+        "event_time": 1704242400000,
+        "ingest_time": 1704242700000,
+        "warm": 1,
+        "service": "ec2",
+        "api": "DescribeInstances",
+        "novel": 1
+      },
+      {
+        "event_time": 1704243600000,
+        "ingest_time": 1704243900000,
+        "warm": 1,
+        "service": "kms",
+        "api": "ListKeys",
+        "novel": 1
+      },
+      {
+        "event_time": 1704244800000,
+        "ingest_time": 1704245100000,
+        "warm": 1,
+        "service": "ssm",
+        "api": "DescribeParameters",
+        "novel": 1
+      },
+      {
+        "event_time": 1704246000000,
+        "ingest_time": 1704246300000,
+        "warm": 1,
+        "service": "rds",
+        "api": "DescribeDBInstances",
+        "novel": 1
+      }
+    ]
+  },
+  {
+    "name": "slow familiar work",
+    "actor": "slowfamiliar",
+    "positive": false,
+    "events": [
+      {
+        "event_time": 1704067200000,
+        "ingest_time": 1704067500000,
+        "warm": 1,
+        "service": "s3",
+        "api": "ListBuckets",
+        "novel": 0
+      },
+      {
+        "event_time": 1704068400000,
+        "ingest_time": 1704068700000,
+        "warm": 1,
+        "service": "iam",
+        "api": "ListUsers",
+        "novel": 0
+      },
+      {
+        "event_time": 1704069600000,
+        "ingest_time": 1704069900000,
+        "warm": 1,
+        "service": "ec2",
+        "api": "DescribeInstances",
+        "novel": 0
+      },
+      {
+        "event_time": 1704070800000,
+        "ingest_time": 1704071100000,
+        "warm": 1,
+        "service": "kms",
+        "api": "ListKeys",
+        "novel": 0
+      },
+      {
+        "event_time": 1704072000000,
+        "ingest_time": 1704072300000,
+        "warm": 1,
+        "service": "ssm",
+        "api": "DescribeParameters",
+        "novel": 0
+      },
+      {
+        "event_time": 1704073200000,
+        "ingest_time": 1704073500000,
+        "warm": 1,
+        "service": "rds",
+        "api": "DescribeDBInstances",
+        "novel": 0
+      }
+    ]
+  }
+]

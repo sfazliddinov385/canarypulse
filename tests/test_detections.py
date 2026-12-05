@@ -50,7 +50,7 @@ def test_cadence_does_not_need_describe_before_identity():
 def test_generators_take_stage_from_the_shared_mapping():
     from random import Random
 
-    from canarypulse.ingest.normalize import stage_for
+    from canarypulse.ingest.normalize import sensitive_for, stage_for
     from eval.attacks.families import incident
     from eval.benign.archetypes import WORKLOADS, benign_events, environment
 
@@ -60,6 +60,7 @@ def test_generators_take_stage_from_the_shared_mapping():
     benign = list(benign_events(job, roles[job.role_kind][0], 1706745600000, "b", Random(1)))
     for event in attack + benign:
         assert event.stage == stage_for(event.api)
+        assert event.sensitive == sensitive_for(event.service, event.api)
         assert event.novel == 0 and event.warm == 0  # set later by shared enrichment only
     assert "stage" not in detail
 

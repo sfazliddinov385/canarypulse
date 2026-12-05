@@ -67,10 +67,46 @@ def test_alerts_credit_one_session_despite_late_renumbering():
     with duckdb.connect() as db:
         prepare_snapshots(db, observations, cfg, True)
         attach_truth(db, truth)
-        scores = score(db, cfg, 0, 0)
+        scores = score(db, cfg, [0])
     assert scores[(actor, start)]["combined"] is None
     assert scores[(actor, start + 400000)]["combined"] >= start + 400000
     assert metrics(truth, scores, "combined", 1)["recall"] == 0.5
+
+
+def test_day_view_finds_a_slow_incident_the_session_view_misses():
+    from eval.run_eval import attach_truth, score, truth_sessions
+
+    cfg = config()
+    events = [e for e in cases("slow_correlation")[0] if e.actor == "slowattack"]
+    truth = truth_sessions(
+        [
+            dict(
+                actor="slowattack",
+                kind="incident",
+                family="developer",
+                source="cloudtrail",
+                seed=0,
+                times=sorted(e.event_time for e in events),
+            )
+        ],
+        cfg["idle_ms"],
+    )
+    assert len(truth) == len(events)  # every step is its own five-minute session
+    with duckdb.connect() as db:
+        prepare_snapshots(db, events, cfg, True)
+        attach_truth(db, truth)
+        scores = score(db, cfg, [0])
+    assert all(row["session_only"] is None for row in scores.values())
+    assert any(row["combined"] is not None for row in scores.values())
+
+
+def test_held_out_accounts_are_separate_and_fresh():
+    from eval.run_eval import HELD_SEEDS, RETIRED_SEEDS, TUNE_SEEDS
+
+    report = json.loads((ROOT / "eval/results/evaluation.json").read_text())
+    assert report["tune_seeds"] == TUNE_SEEDS and report["held_seeds"] == HELD_SEEDS
+    assert not set(TUNE_SEEDS) & set(HELD_SEEDS)
+    assert not set(HELD_SEEDS) & set(RETIRED_SEEDS)
 
 
 def test_report_matches_deployed_thresholds_and_session_units():

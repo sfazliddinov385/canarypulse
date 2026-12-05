@@ -25,11 +25,13 @@ class Event(BaseModel):
     network: str = ""
     model_id: str = ""
     bulk: int = Field(default=0, ge=0, le=1)
+    sensitive: int = Field(default=0, ge=0, le=1)
     canary: int = Field(default=0, ge=0, le=1)
     warm: int = Field(default=0, ge=0, le=1)
     novel: int = Field(default=0, ge=0, le=1)
     new_network: int = Field(default=0, ge=0, le=1)
     new_model: int = Field(default=0, ge=0, le=1)
+    paced_role: int = Field(default=0, ge=0, le=1)
     change_window: int = Field(default=0, ge=0, le=1)
 
     @model_validator(mode="after")

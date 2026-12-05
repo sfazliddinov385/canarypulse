@@ -26,15 +26,19 @@ WITH ordered AS (
       AND (operation<>previous_operation OR arg_hash<>previous_args)) AS pivots,
     count(DISTINCT CASE WHEN new_network=1 AND network<>'' THEN network END) AS networks,
     max(CASE WHEN sensor='gateway' AND (new_model=1 OR bulk=1) THEN 1 ELSE 0 END) AS gateway_hit,
+    count_if(sensitive=1 AND novel=1) AS sensitive_new,
     max(CASE WHEN regexp_matches(lower(subject_name||' '||user_agent),'{label_pattern}')
       THEN 1 ELSE 0 END) AS fingerprint, max(canary) AS trip,
-    max(change_window) AS change_window, min(change_window) AS change_all
+    max(change_window) AS change_window, min(change_window) AS change_all,
+    max(paced_role) AS paced_role
   FROM marked GROUP BY actor,role_arn,sid
 ), signals AS (
-  SELECT *, CAST(warm=1 AND services>={novel_services} AND novel_apis>={novel_ratio}*apis AS INT) AS fanout,
+  SELECT *, CAST(warm=1 AND services>={novel_services} AND novel_apis>={novel_min} AND novel_apis>={novel_ratio}*apis AS INT) AS fanout,
     CAST(novel_denials>={min_denied} AND apis>={pivot_apis} AND pivots>={pivot_ratio}*novel_denials AS INT) AS pivot_hit,
-    CAST(events_n>={min_events} AND recon_kinds>={min_recon_kinds} AND coalesce(last_write>first_recon,false) AND pauses>0 AND fast>={fast_ratio}*(events_n-1)
+    CAST(paced_role=0 AND events_n>={min_events} AND recon_kinds>={min_recon_kinds} AND coalesce(last_write>first_recon,false) AND pauses>0 AND fast>={fast_ratio}*(events_n-1)
       AND span_ms<={max_span_ms} AS INT) AS cadence,
-    CAST(warm=1 AND networks>={min_networks} AND gateway_hit=1 AS INT) AS pooled
+    CAST(warm=1 AND networks>={min_networks} AS INT) AS pooled,
+    CAST(warm=1 AND gateway_hit=1 AS INT) AS model_hit,
+    CAST(warm=1 AND sensitive_new>={min_sensitive} AS INT) AS sensitive_hit
   FROM features
 )

@@ -23,34 +23,41 @@ def packet(events):
         store_events(db, events)
         rules = {name: query_rows(db, name) for name in detector_names()}
     alerts = []
-    for actor, ids in rules["correlation"]:
-        keys = ids.split(",")
-        group = [evidence[key] for key in keys]
-        keyset = set(keys)
-        signals = [
-            name
-            for name, rows in rules.items()
-            if name != "correlation"
-            and any(a == actor and set(s.split(",")) <= keyset for a, s in rows)
-        ]
-        cold = not any(e.warm for e in group)
-        reduced = all(e.change_window for e in group) or cold
-        alerts.append(
-            dict(
-                actor=actor,
-                role=group[0].role_arn,
-                severity="medium" if reduced else "high",
-                evidence_ids=keys,
-                session_id=f"{actor}/{min(e.event_time for e in group)}",
-                baseline_state="cold" if cold else "established",
-                distinct_source_ips=len({e.source_ip for e in group if e.source_ip}),
-                distinct_user_agents=len({e.user_agent for e in group if e.user_agent}),
-                signals=signals,
-                first_event=min(e.event_time for e in group),
-                last_event=max(e.event_time for e in group),
-                all_evidence_arrived=max(e.ingest_time for e in group),
+    views = (("session", "correlation"), ("day", "slow_correlation"))
+    combined = {name for _, name in views}
+    for view, rule in views:
+        for actor, ids in rules[rule]:
+            keys = ids.split(",")
+            keyset = set(keys)
+            # A day-view alert that only repeats a session alert for the credential adds nothing.
+            if any(a["actor"] == actor and set(a["evidence_ids"]) <= keyset for a in alerts):
+                continue
+            group = [evidence[key] for key in keys]
+            signals = [
+                name
+                for name, rows in rules.items()
+                if name not in combined
+                and any(a == actor and set(s.split(",")) <= keyset for a, s in rows)
+            ]
+            cold = not any(e.warm for e in group)
+            reduced = all(e.change_window for e in group) or cold
+            alerts.append(
+                dict(
+                    actor=actor,
+                    role=group[0].role_arn,
+                    severity="medium" if reduced else "high",
+                    view=view,
+                    evidence_ids=keys,
+                    session_id=f"{actor}/{min(e.event_time for e in group)}",
+                    baseline_state="cold" if cold else "established",
+                    distinct_source_ips=len({e.source_ip for e in group if e.source_ip}),
+                    distinct_user_agents=len({e.user_agent for e in group if e.user_agent}),
+                    signals=signals,
+                    first_event=min(e.event_time for e in group),
+                    last_event=max(e.event_time for e in group),
+                    all_evidence_arrived=max(e.ingest_time for e in group),
+                )
             )
-        )
     return dict(
         records=len(events),
         alerts=alerts,

@@ -14,13 +14,13 @@ CanaryPulse asks a different question. It does not ask "is this fast?" It asks "
 
 <!-- results:start -->
 
-| Method | Fast attacks caught | All attacks caught | False alarms per day | Typical time to alert (CloudTrail) |
-| --- | --- | --- | ---: | ---: |
-| CanaryPulse (all rules together) | 150 of 239 (63%) | 285 of 600 (48%) | 0.7 | 6 min |
-| Simple rate limit, best setting | 186 of 239 (78%) | 186 of 600 (31%) | 84.9 | 6 min |
-| Simple rate limit, 55 calls a minute | 10 of 239 (4%) | 10 of 600 (2%) | 59.2 | 8 min |
+| Method | Fast attacks caught | Slow attacks caught | All attacks caught | False alarms per day |
+| --- | --- | --- | --- | ---: |
+| CanaryPulse (all rules together) | 206 of 238 (87%) | 204 of 242 (84%) | 518 of 600 (86%) | 0.7 |
+| Simple rate limit, best setting | 181 of 238 (76%) | 0 of 242 (0%) | 181 of 600 (30%) | 85.2 |
+| Simple rate limit, 55 calls a minute | 11 of 238 (5%) | 0 of 242 (0%) | 11 of 600 (2%) | 60.0 |
 
-These numbers come from a test on 6.4 million made-up log events across 20 pretend cloud accounts, 30 days each. The rules were tuned on 10 accounts and scored on the other 10, which held 600 planted attacks and 18,107 normal sessions. A fast attack leaves 2 seconds or less between actions, or copies the timing AWS published for a real case (239 of the attacks). False alarms per day assumes the daily workload of a small company. CloudTrail logs arrive a few minutes late, and that delay is included in the time to alert.
+These numbers come from a test on 7.0 million made-up log events across 20 pretend cloud accounts, 30 days each. The rules were tuned on 10 accounts and scored on 10 others that were never used for tuning, which held 600 planted attacks and 19,590 normal sessions. A fast attack leaves 2 seconds or less between actions, or copies the timing AWS published for a real case. A slow attack waits a minute or more between actions. False alarms per day assumes the daily workload of a small company. For attacks seen in CloudTrail, the typical time to an alert is 7 min, most of which is AWS delivering its logs.
 
 <!-- results:end -->
 
@@ -28,19 +28,20 @@ These numbers come from a test on 6.4 million made-up log events across 20 prete
 
 **How to read this**
 
-- CanaryPulse catches about two out of three fast attacks and raises less than one false alarm a day.
-- A rate limit can catch more fast attacks, but only by raising about 85 false alarms a day. No team can work with that.
-- The chart shows the weak spot. When an attacker waits a minute or more between actions, most attacks get through.
+- CanaryPulse catches about 86 of every 100 attacks, fast or slow, and raises less than one false alarm a day.
+- A rate limit catches about three quarters of fast attacks and none of the slow ones. It also raises about 85 false alarms a day. No team can work with that.
+- Slow attacks are caught because the project also looks at each credential over a full day, using signals that do not depend on speed.
 
 [Full results](eval/results/summary.md) · [One-minute demo video](docs/demo.mp4) · [Terminal recording](docs/demo.cast)
 
 ## What it does not do
 
 - All attack numbers come from made-up data. The rules for making that data are in the [test method](eval/README.md).
-- If the attacker leaves no name tag and does not touch a trap, it catches 67 of 136 fast attacks.
-- Slow attackers mostly get through.
-- Stolen AI gateway keys are caught in only 49 of 200 cases.
-- Some normal work sets it off. An engineer fixing a permission problem raised an alarm in 352 of 1519 sessions.
+- About 14 of every 100 attacks get through. Most of them use only the stolen account's normal calls and leave no name tag.
+- When the attacker works from inside the victim's own network, it catches 127 of 167. From outside it catches more.
+- Stolen AI gateway keys are the weakest case: 161 of 200 caught.
+- Some normal work sets it off. A team shipping a new feature without telling anyone raised an alarm in 402 of 1500 sessions. An engineer fixing a permission problem did so in 280 of 1514.
+- The test gives every session its own key. A real key shared all day by its owner and an attacker is not tested, so the daily view may raise more false alarms in real use.
 - On [one hour of real logs](eval/results/public.json) the rate limit fired on a real Terraform account. Most CanaryPulse rules could not run there, because they need 30 days of history.
 - The Splunk check uses small test files, not a full log index.
 - The AI agent timing test is one short run on one machine.
@@ -48,18 +49,22 @@ These numbers come from a test on 6.4 million made-up log events across 20 prete
 
 ## How it works
 
-**1. Six signals.** Each one looks for one kind of odd behavior.
+**1. Eight signals.** Each one looks for one kind of odd behavior.
 
-| Signal | What it looks for |
-| --- | --- |
-| Canary tripwire | Someone used a fake key that was planted as a trap |
-| New services | An account suddenly uses many services it never used in 30 days |
-| Error pivots | An account is refused, then at once tries something a little different |
-| Machine cadence | Looking around, then making changes, in fast bursts with pauses |
-| Pooled key | One AI gateway key is used from several new networks |
-| Name tags | Attack tools that label their own work, such as `pentest-i041` |
+| Signal | What it looks for | Works on slow attackers |
+| --- | --- | --- |
+| Canary tripwire | Someone used a fake key that was planted as a trap | Yes |
+| New services | An account suddenly uses many services it never used in 30 days | Yes |
+| New network | An account shows up from networks it has never used | Yes |
+| Sensitive first use | An account does something powerful for the first time, such as making a new key | Yes |
+| Unfamiliar model | An AI gateway key asks for a model its owner never uses | Yes |
+| Name tags | Attack tools that label their own work, such as `pentest-i041` | Yes |
+| Error pivots | An account is refused, then at once tries something a little different | No |
+| Machine cadence | Looking around, then making changes, in fast bursts with pauses | No |
 
-**2. Two must agree.** A trap being touched raises an alarm on its own. Anything else needs two signals on the same session. One signal alone is only a lead to look into.
+**2. Two must agree.** A trap being touched raises an alarm on its own. Anything else needs two signals on the same credential. One signal alone is only a lead to look into.
+
+**The daily view.** Signals are checked twice: inside short sessions, and across a full 24 hours for each credential. A patient attacker who waits an hour between steps is caught by the daily check.
 
 **3. History per role.** The project learns what each role normally does. A call counts as normal only after the role has used it on two different days.
 
@@ -96,9 +101,9 @@ More commands: `canarypulse --help`.
 
 ## How it was checked
 
-- **Tests.** 44 automated tests cover the signals, the response rules and the data generator.
-- **Splunk.** Every query was run in a real Splunk container and gave the same rows as the SQL version. A broken copy of each query was correctly rejected. [How to run it](docs/splunk-parity.md) · [Saved result](eval/results/parity.json)
-- **Fair scoring.** The test data never tells a signal the answer. Attacks and normal jobs are built from the same list of real AWS call names, and a test enforces this.
+- **Tests.** 49 automated tests cover the signals, the response rules and the data generator.
+- **Splunk.** All ten queries were run in a real Splunk container and gave the same rows as the SQL version. A broken copy of each query was correctly rejected. [How to run it](docs/splunk-parity.md) · [Saved result](eval/results/parity.json)
+- **Fair scoring.** The test data never tells a signal the answer. Attacks and normal jobs are built from the same list of real AWS call names, and a test enforces this. The final numbers come from 10 accounts that were never looked at while the rules were being designed. Two earlier sets were looked at and thrown out. [Details](eval/README.md)
 - **Repeatable.** Running the full test twice gives the same numbers.
 - **Response rules.** Random inputs are thrown at the policy to confirm it never auto-locks a protected account. Four incomplete response plans are each shown to leave the attacker a way in. Install OPA 1.23.0 and Regal 0.43.0, then run `python scripts/check_policy.py`.
 - **Traps.** `python scripts/check_bait.py` confirms the fake keys look real to two common secret scanners. [Trap setup, including a real AWS option](docs/deployment-notes.md)

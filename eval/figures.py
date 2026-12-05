@@ -17,8 +17,10 @@ NAMES = {
     "novel_service_fanout": "Unfamiliar APIs",
     "error_pivot_cadence": "Error pivots",
     "machine_cadence_session": "Cadence",
-    "pooled_key_egress_abuse": "Gateway networks",
+    "pooled_key_egress_abuse": "Unfamiliar networks",
     "self_label_fingerprint": "Anchored label",
+    "unfamiliar_model_use": "Unfamiliar model",
+    "sensitive_first_use": "Sensitive first use",
     "combined": "Combined",
 }
 
