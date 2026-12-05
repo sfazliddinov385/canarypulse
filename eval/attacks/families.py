@@ -12,6 +12,7 @@ OVERLAPS = [0, 0.25, 0.5, 0.75, 1]
 
 
 def published_gaps(rng):
+    # AWS MadPot (2026-12-03): https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence
     # Published aggregate shape, with synthetic ordering and exact duration.
     small = [rng.uniform(0.1, 0.49) for _ in range(23)]
     pauses = [30.0, 46.0, 68.0]
@@ -36,7 +37,7 @@ def incident(index, seed, start, actor, role, known):
             gaps[len(gaps) // 2] += rng.uniform(12, 32)
     breadth = rng.randint(2, 8)
     overlap = rng.choice(OVERLAPS)
-    networks = rng.choice([1, 2, 3, 5, 10])
+    networks = rng.randint(1, 10)
     label = rng.choice([True, False])
     artifact = rng.choice(["none", "scheduled-job", "extra-key", "both"])
     events = []
@@ -79,7 +80,12 @@ def incident(index, seed, start, actor, role, known):
         "extra-key": ["extra-key"],
         "both": ["scheduled-job", "extra-key"],
     }[artifact]
+    artifact_times = {}
     for event, name in zip(reversed(events), artifact_names):
+        artifact_times[name] = dict(
+            created=event.event_time, arrival=event.ingest_time, event_id=event.event_id
+        )
+        event.denied = 0
         event.subject_name = (event.subject_name + " fixture-" + name).strip()
     return events, dict(
         entry=entry,
@@ -89,5 +95,6 @@ def incident(index, seed, start, actor, role, known):
         networks=networks,
         label=label,
         persistence=artifact,
+        artifact_times=artifact_times,
         source=source,
     )

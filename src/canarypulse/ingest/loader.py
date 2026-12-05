@@ -52,7 +52,7 @@ def raw_records(path):
         yield from (obj if isinstance(obj, list) else obj.get("Records", [obj]))
 
 
-def import_trace(path, registered=(), as_of=None):
+def import_trace(path, registered=(), as_of=None, registered_arns=()):
     events = []
     seen = set()
     for raw in raw_records(path):
@@ -62,6 +62,9 @@ def import_trace(path, registered=(), as_of=None):
         seen.add(key)
         ts = int(datetime.fromisoformat(raw["eventTime"].replace("Z", "+00:00")).timestamp() * 1000)
         event = normalize(raw, ts if as_of is None else max(as_of, ts))
-        event.canary = int((raw.get("userIdentity") or {}).get("accessKeyId") in registered)
+        identity = raw.get("userIdentity") or {}
+        event.canary = int(
+            identity.get("accessKeyId") in registered or identity.get("arn") in registered_arns
+        )
         events.append(event)
     return events

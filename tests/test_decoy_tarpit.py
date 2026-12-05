@@ -46,3 +46,19 @@ def test_sensor_journal_replays_nested_gateway_path():
         assert event.sensor == "gateway" and event.canary == 1
         assert server.identifier not in journal.getvalue()
     assert len(packet([event, event])["alerts"]) == 1
+
+
+def test_delay_budget_is_per_source_and_globally_bounded(monkeypatch):
+    from canarypulse.deception import decoy_server
+
+    slept = []
+    monkeypatch.setattr(decoy_server.time, "sleep", slept.append)
+    with decoy_server.Sensor(delay=5) as sensor:
+        for _ in range(6):
+            sensor.hold("127.0.0.1")
+        sensor.hold("127.0.0.2")
+        assert slept == [1.0] * 5
+        sensor.delay_slots.acquire()
+        sensor.delay_slots.acquire()
+        sensor.hold("127.0.0.3")
+        assert len(slept) == 5

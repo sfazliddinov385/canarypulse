@@ -9,3 +9,8 @@ dist/
 .env
 .local/
 *.duckdb
+
+.terraform/
+*.tfstate*
+*.tfvars
+*.tfplan

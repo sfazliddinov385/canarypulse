@@ -1,7 +1,29 @@
-# novel service fanout
+# Unfamiliar APIs across cloud services
 
-Flag a mature role using a high share of previously unseen service/API pairs across multiple services.
+## Goal
 
-ATT&CK hypothesis: T1526. A new Terraform module can add legitimate operations. Cold roles lack enough history.
+Surface broad API use outside a mature role’s 30-day history.
 
-Validate with the positive and negative examples in fixtures/cases.json in both engines. The investigator reviews the returned event IDs, checks the role owner and deployment window, and requests a scoped dry-run response.
+## ATT&CK hypothesis
+
+[T1526](https://attack.mitre.org/techniques/T1526/). The mapping describes one possible behavior; the alert alone cannot establish intent.
+
+## Strategy
+
+Count distinct unfamiliar service/API pairs divided by all distinct pairs. Require the configured service minimum and a warm role baseline.
+
+## Blind spots
+
+Sparse historical coverage can distort novelty. Activity within established operations contributes no novelty.
+
+## Expected false positives
+
+A new Terraform module or an authorized scanner gaining a new scope.
+
+## Validation
+
+Run the positive and benign fixtures with `python scripts/parity.py --detector novel_service_fanout --negative-control`. The comparator checks actor and evidence IDs in both engines. Held-out results appear in eval/results/summary.md.
+
+## Response
+
+Review the deployment change and its role owner alongside the newly observed operations.

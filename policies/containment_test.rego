@@ -22,7 +22,17 @@ sample := {
 
 test_valid_registry if policies.decision == "auto_allow" with input as sample
 test_protected if policies.decision == "block" with input as object.union(sample, {"tier": "prod_cicd"})
-test_unknown if policies.decision == "needs_approval" with input as object.union(sample, {"tier": "unknown"})
+
+test_unknown if {
+	item := object.union(sample, {"subject": "user_key", "tier": "unknown"})
+	policies.decision == "needs_approval" with input as item
+}
+
+test_unregistered_canary_is_invalid if {
+	item := object.union(sample, {"registered": false})
+	policies.rule_id == "invalid" with input as item
+}
+
 test_missing if policies.decision == "block" with input as {}
 test_bad_time if policies.decision == "block" with input as object.union(sample, {"incident_end": 1})
 

@@ -20,13 +20,12 @@ default rule_id := "review"
 
 rule_id := "invalid" if {
 	not valid
+} else := "canary" if {
+	input.subject == "canary"
 } else := "protected" if {
 	input.tier in {"prod_cicd", "break_glass"}
 } else := "unknown" if {
 	input.tier == "unknown"
-} else := "canary" if {
-	input.subject == "canary"
-	input.registered
 } else := "artifact" if {
 	input.subject == "artifact"
 	count(input.evidence) > 0

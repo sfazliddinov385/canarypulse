@@ -29,10 +29,11 @@ def summary(report):
 
     return "\n".join(
         [
-            "| Rule | Held-out recall (95% Wilson interval) | False alerts/day | CloudTrail median | Decoy median | Gateway median |",
+            "| Rule | Held-out session recall (95% Wilson interval) | False alerts/day | CloudTrail median | Decoy median | Gateway median |",
             "| --- | --- | ---: | ---: | ---: | ---: |",
             row("Combined", combined),
-            row("Rate only", naive),
+            row("Rate only (tuned)", naive),
+            row("Rate only (55/min reference)", report["metrics"]["naive_reference"]),
         ]
     )
 
@@ -63,6 +64,45 @@ def report_tables(report, out):
     ]
     for family, count in result["combined"]["false_by_family"].items():
         lines.append(f"| {family} | {count} | {result['naive']['false_by_family'][family]} |")
+    lines += [
+        "",
+        "## Individual detectors",
+        "",
+        "| Detector | Detected sessions | Recall (95% Wilson interval) | False alerts/day |",
+        "| --- | ---: | --- | ---: |",
+    ]
+    for name in SIGNALS:
+        m = result[name]
+        lo, hi = m["ci95"]
+        lines.append(
+            f"| {name} | {m['hits']}/{m['total']} | {m['recall']:.1%} ({lo:.1%}–{hi:.1%}) | {m['false_alerts_per_day']:.3f} |"
+        )
+    lines += [
+        "",
+        "## Detection and response",
+        "",
+        "| Sensor | Detected sessions | Median detection | P95 detection |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for name, values in result["combined"]["detection_seconds"].items():
+        lines.append(f"| {name} | {values['n']} | {values['median']} s | {values['p95']} s |")
+    from statistics import median
+
+    records = json.loads((out / "held-incidents.json").read_text())
+    lines += [
+        "",
+        "| Incident outcome | Incidents | Median actions before containment or censoring |",
+        "| --- | ---: | ---: |",
+    ]
+    for status, n in report["response_status"].items():
+        values = [
+            r["actions_before_containment"] for r in records if r["response_status"] == status
+        ]
+        lines.append(f"| {status} | {n} | {median(values):g} |")
+    lines += [
+        "",
+        "An undetected incident is censored at its last observed action. Owner review and propagation use declared simulation times.",
+    ]
     (out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -75,6 +115,13 @@ def main():
     report = run(out, args.quick)
     report_tables(report, out)
     if not args.quick:
+        from canarypulse.detect.engine import config
+
+        settings = config()
+        if any(settings[key] != value for key, value in report["selected"].items()):
+            raise ValueError(
+                "Runtime thresholds differ from the tuning winner. Compare evaluation.json with detections/thresholds.yml."
+            )
         original = ROOT / "eval/results/local-model.json"
         if (out / "local-model.json").resolve() != original.resolve():
             shutil.copyfile(original, out / "local-model.json")
@@ -86,8 +133,24 @@ def main():
             body = readme.read_text(encoding="utf-8")
             before, tail = body.split(start, 1)
             _, after = tail.split(end, 1)
+            narrative = (
+                f"The replay used {report['events']:,} events across twenty 30-day environments. "
+                f"The ten held-out seeds contained {report['held_sessions']:,} incident sessions in {report['held_incidents']} incidents "
+                f"and {report['held_benign_sessions']:,} benign sessions. "
+                f"The combined detector identified {report['held_incident_hits']} incidents at least once. "
+                "The latency columns include delivery and polling delay for detected sessions."
+            )
             readme.write_text(
-                before + start + "\n\n" + summary(report) + "\n\n" + end + after, encoding="utf-8"
+                before
+                + start
+                + "\n\n"
+                + summary(report)
+                + "\n\n"
+                + narrative
+                + "\n\n"
+                + end
+                + after,
+                encoding="utf-8",
             )
         if not all(report["gates"].values()):
             raise SystemExit(f"Failed predeclared quality gates: {report['gates']}")

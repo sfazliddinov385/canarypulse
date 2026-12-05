@@ -4,6 +4,7 @@ import argparse
 import bisect
 import json
 import math
+import re
 import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -17,6 +18,7 @@ from canarypulse.detect.engine import config, store_events
 from canarypulse.ingest.loader import DAY, History
 from eval.attacks.families import incident
 from eval.benign.archetypes import WORKLOADS, benign_events
+from eval.response import response_outcome
 
 START = 1706745600000
 SIGNALS = {
@@ -57,6 +59,11 @@ def cohorts(seed, days, repeats):
                 history.enrich(e, cutoff)
             events.extend(group)
             times = sorted(e.event_time for e in group)
+            if metadata["kind"] == "incident":
+                ordered = sorted(group, key=lambda e: (e.event_time, e.event_id))
+                metadata["observed_context"] = [
+                    (e.network, bool(e.warm and not e.novel)) for e in ordered
+                ]
             truth.append(
                 dict(
                     actor=group[0].actor,
@@ -123,6 +130,21 @@ def prepare_snapshots(db, events, cfg, first):
     template = template.replace(
         "string_agg(event_id,',' ORDER BY event_id) AS evidence", "max(rate) AS max_rate"
     )
+    # Fit time cutoffs on the same visible prefix without rescanning the raw stream for each trial.
+    aggregates = []
+    for value in cfg["tuning_grid"]["owned_fast_ms"]:
+        aggregates.append(
+            f"count_if(gap BETWEEN 0 AND CASE WHEN sensor='cloudtrail' THEN {cfg['cloud_fast_ms']} ELSE {value} END) AS fast_{value}"
+        )
+    for value in cfg["tuning_grid"]["pause_ms"]:
+        aggregates.append(f"count_if(gap BETWEEN {value} AND {cfg['idle_ms']}) AS pauses_{value}")
+    for value in cfg["tuning_grid"]["pivot_ms"]:
+        aggregates.append(
+            f"count_if(previous_denied=1 AND gap BETWEEN 1 AND {value} AND (operation<>previous_operation OR arg_hash<>previous_args)) AS pivots_{value}"
+        )
+    template = template.replace(
+        "max(rate) AS max_rate", ", ".join(["max(rate) AS max_rate", *aggregates])
+    )
     statement = (
         template.format_map(cfg)
         + """ SELECT * EXCLUDE(actor),
@@ -133,33 +155,137 @@ def prepare_snapshots(db, events, cfg, first):
     )
 
 
-def score(db, cfg, seed_min, seed_max):
-    tail = (ROOT / "detections/sessions.sql").read_text().split(", signals AS (")[1]
-    tail = tail.replace("FROM features", "FROM features_all").format_map(cfg)
-    tail = (
-        tail.rsplit(")", 1)[0]
-        + f" WHERE CAST(regexp_extract(actor,'^s([0-9]+)',1) AS INT) BETWEEN {seed_min} AND {seed_max})"
-    )
-    expressions = dict(SIGNALS)
-    expressions["combined"] = "trip=1 OR " + "+".join(VOTES) + ">=2"
-    expressions["naive"] = f"max_rate>={cfg['rate_count']}"
-    for signal, field in SIGNALS.items():
-        others = [v for v in VOTES if v != field]
-        expressions["without_" + signal] = (
-            ("" if field == "trip" else "trip=1 OR ") + "+".join(others) + ">=2"
+def truth_sessions(records, idle_ms):
+    sessions = []
+    for record in records:
+        times = record["times"]
+        boundaries = (
+            [0]
+            + [i for i in range(1, len(times)) if times[i] - times[i - 1] > idle_ms]
+            + [len(times)]
         )
+        for begin, end in zip(boundaries, boundaries[1:]):
+            group = times[begin:end]
+            measured = {}
+            if "observed_context" in record:
+                context = record["observed_context"][begin:end]
+                measured = {
+                    "observed_networks": len({n for n, _ in context if n}),
+                    "observed_baseline_overlap": sum(familiar for _, familiar in context)
+                    / len(context),
+                }
+            sessions.append(
+                {
+                    **{k: v for k, v in record.items() if k != "observed_context"},
+                    **measured,
+                    "start": group[0],
+                    "end": group[-1],
+                    "times": group,
+                    "session_key": (record["actor"], group[0]),
+                }
+            )
+    return sessions
+
+
+def attach_truth(db, truth):
+    # Only the scorer sees these intervals. first_event identifies which complete session
+    # contains a visible fragment even when delayed events later renumber its SQL sid.
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "windows.ndjson"
+        with path.open("w", encoding="utf-8") as stream:
+            for row in truth:
+                stream.write(
+                    json.dumps({key: row[key] for key in ("actor", "start", "end", "seed")}) + "\n"
+                )
+        db.execute(
+            """CREATE TEMP TABLE truth_windows AS SELECT actor,start AS start_ms,"end" AS end_ms,seed
+                   FROM read_json(?,format='newline_delimited',columns={actor:'VARCHAR',start:'BIGINT','end':'BIGINT',seed:'INTEGER'})""",
+            [str(path)],
+        )
+    db.execute("""CREATE TABLE scored_features AS
+        SELECT f.*,t.start_ms,t.seed FROM features_all f JOIN truth_windows t
+        ON f.actor=t.actor AND f.first_event BETWEEN t.start_ms AND t.end_ms""")
+    counts = db.execute(
+        "SELECT (SELECT count(*) FROM features_all),(SELECT count(*) FROM scored_features)"
+    ).fetchone()
+    if counts[0] != counts[1]:
+        raise ValueError("A visible session failed unique ground-truth attribution")
+
+
+def score(db, cfg, seed_min, seed_max, all_rules=True):
+    tail = (ROOT / "detections/sessions.sql").read_text().split(", signals AS (")[1]
+    tail = tail.replace("FROM features", "FROM scored_features").format_map(cfg)
+    for field, setting in [
+        ("fast", "owned_fast_ms"),
+        ("pauses", "pause_ms"),
+        ("pivots", "pivot_ms"),
+    ]:
+        tail = re.sub(r"\b" + field + r"\b", f"{field}_{cfg[setting]}", tail)
+    tail = tail.rsplit(")", 1)[0] + f" WHERE seed BETWEEN {seed_min} AND {seed_max})"
+
+    def votes(fields):
+        return "+".join(fields) + f">={cfg['agreement']}"
+
+    expressions = {
+        "combined": "trip=1 OR " + votes(VOTES),
+        "naive": f"max_rate>={cfg['rate_count']}",
+    }
+    if all_rules:
+        expressions.update(SIGNALS)
+        expressions["naive_reference"] = f"max_rate>={cfg['reference_rate_count']}"
+        for signal, field in SIGNALS.items():
+            expressions["without_" + signal] = ("" if field == "trip" else "trip=1 OR ") + votes(
+                [v for v in VOTES if v != field]
+            )
     cols = ", ".join(
         f'min(tick) FILTER (WHERE {expr}) AS "{name}"' for name, expr in expressions.items()
     )
-    sql = "WITH signals AS (" + tail + " SELECT actor," + cols + " FROM signals GROUP BY actor"
-    return {row[0]: dict(zip(expressions, row[1:])) for row in db.execute(sql).fetchall()}
+    sql = (
+        "WITH signals AS ("
+        + tail
+        + " SELECT actor,start_ms,"
+        + cols
+        + " FROM signals GROUP BY actor,start_ms"
+    )
+    return {(row[0], row[1]): dict(zip(expressions, row[2:])) for row in db.execute(sql).fetchall()}
+
+
+def fit(db, cfg, train, split, days):
+    grid = cfg["tuning_grid"]
+    selected = {key: values[0] for key, values in grid.items()}
+    trials = []
+
+    def trial(params, rule):
+        scores = score(db, cfg | params, 0, split - 1, all_rules=False)
+        n = sum(r["kind"] == "incident" for r in train)
+        matches = Counter(r["kind"] for r in train if scores[r["session_key"]][rule] is not None)
+        false = matches["benign"]
+        return dict(
+            thresholds=params.copy(),
+            rule=rule,
+            recall=matches["incident"] / n,
+            false_alerts=false,
+            rate=false / (split * days),
+        )
+
+    def rank(row):
+        return (row["rate"] <= cfg["gate_false_alerts_per_day"], row["recall"], -row["rate"])
+
+    for key, values in grid.items():
+        tested = [trial(selected | {key: value}, "combined") for value in values]
+        trials.extend(tested)
+        selected[key] = max(tested, key=rank)["thresholds"][key]
+    rates = [trial({"rate_count": value}, "naive") for value in cfg["rate_candidates"]]
+    trials.extend(rates)
+    selected["rate_count"] = max(rates, key=rank)["thresholds"]["rate_count"]
+    return selected, trials
 
 
 def metrics(truth, scores, rule, exposure):
     inc = [r for r in truth if r["kind"] == "incident"]
     ben = [r for r in truth if r["kind"] == "benign"]
-    hits = sum(scores[r["actor"]][rule] is not None for r in inc)
-    fp = Counter(r["family"] for r in ben if scores[r["actor"]][rule] is not None)
+    hits = sum(scores[r["session_key"]][rule] is not None for r in inc)
+    fp = Counter(r["family"] for r in ben if scores[r["session_key"]][rule] is not None)
     n = len(inc)
     p = hits / n
     z = 1.96
@@ -168,7 +294,7 @@ def metrics(truth, scores, rule, exposure):
     delay = defaultdict(list)
     completed = []
     for r in inc:
-        at = scores[r["actor"]][rule]
+        at = scores[r["session_key"]][rule]
         if at is not None:
             delay[r["source"]].append((at - r["start"]) / 1000)
             completed.append(bisect.bisect_right(r["times"], at))
@@ -218,53 +344,57 @@ def run(out, quick=False):
                     prepare_snapshots(db, batch, cfg, first=seed == 0 and day == min(4, days - 1))
                     batch = []
             print(f"Prepared cohort {seed + 1}/{seeds}: {count:,} events", flush=True)
-        tune = [r for r in truth if r["seed"] < split]
-        held = [r for r in truth if r["seed"] >= split]
-        trials = []
-        for overrides in cfg["tuning_candidates"]:
-            scores = score(db, cfg | overrides, 0, split - 1)
-            result = metrics(tune, scores, "combined", split * days)
-            trials.append(
-                dict(
-                    thresholds=overrides,
-                    recall=result["recall"],
-                    false_alerts=result["false_alerts"],
-                    rate=result["false_alerts_per_day"],
-                )
-            )
-        best = max(
-            trials,
-            key=lambda r: (r["rate"] <= cfg["gate_false_alerts_per_day"], r["recall"], -r["rate"]),
-        )
-        selected = cfg | best["thresholds"]
+        split_truth = truth_sessions(truth, cfg["idle_ms"])
+        attach_truth(db, split_truth)
+        tune = [r for r in split_truth if r["seed"] < split]
+        held = [r for r in split_truth if r["seed"] >= split]
+        chosen, trials = fit(db, cfg, tune, split, days)
+        selected = cfg | chosen
         scores = score(db, selected, split, seeds - 1)
     by_rule = {
         name: metrics(held, scores, name, (seeds - split) * days)
         for name in next(iter(scores.values()))
     }
-    incidents = []
+    sessions = []
+    incident_ticks = defaultdict(list)
     for r in held:
         if r["kind"] != "incident":
             continue
-        ticks = scores[r["actor"]]
-        at = ticks["combined"]
-        # Only registered canaries have an automatic response time in this benchmark.
-        containment = at + 5000 if at is not None and r["entry"] == "canary" else None
-        incidents.append(
+        ticks = scores[r["session_key"]]
+        incident_ticks[r["actor"]].append(ticks)
+        sessions.append(
             {
-                **{k: v for k, v in r.items() if k != "times"},
+                **{k: v for k, v in r.items() if k not in ("times", "session_key")},
                 "actions": len(r["times"]),
                 "detected": {k: v for k, v in ticks.items() if not k.startswith("without_")},
-                "actions_before_detection": bisect.bisect_right(r["times"], at)
-                if at is not None
-                else None,
-                "simulated_containment_time": containment,
-                "actions_before_containment": bisect.bisect_right(r["times"], containment)
-                if containment is not None
-                else None,
             }
         )
-    machine = [r for r in incidents if r["pace"] == "published" or r["pace"] in (0.1, 0.5, 2)]
+    incidents = []
+    for r in truth:
+        if r["seed"] < split or r["kind"] != "incident":
+            continue
+        rows = incident_ticks[r["actor"]]
+        ticks = {
+            key: min((row[key] for row in rows if row[key] is not None), default=None)
+            for key in rows[0]
+            if not key.startswith("without_")
+        }
+        at = ticks["combined"]
+        outcome = response_outcome(r, at, cfg)
+        incidents.append(
+            {
+                **{k: v for k, v in r.items() if k not in ("times", "observed_context")},
+                "actions": len(r["times"]),
+                "sessions": len(rows),
+                "detected": ticks,
+                "delay_seconds": (at - r["start"]) / 1000 if at is not None else None,
+                "actions_before_detection": bisect.bisect_right(r["times"], at)
+                if at is not None
+                else len(r["times"]),
+                **outcome,
+            }
+        )
+    machine = [r for r in sessions if r["pace"] == "published" or r["pace"] in (0.1, 0.5, 2)]
     machine_recall = (
         sum(r["detected"]["combined"] is not None for r in machine) / len(machine)
         if machine
@@ -280,7 +410,10 @@ def run(out, quick=False):
         held_benign_sessions=sum(r["kind"] == "benign" for r in held),
         held_incidents=len(incidents),
         threshold_trials=trials,
-        selected=best["thresholds"],
+        selected=chosen,
+        held_sessions=len(sessions),
+        held_incident_hits=sum(r["detected"]["combined"] is not None for r in incidents),
+        response_status=dict(Counter(r["response_status"] for r in incidents)),
         metrics=by_rule,
         machine_recall=machine_recall,
         machine_sessions=len(machine),
@@ -294,7 +427,11 @@ def run(out, quick=False):
             ),
         ),
     )
-    for name, obj in [("evaluation.json", result), ("held-incidents.json", incidents)]:
+    for name, obj in [
+        ("evaluation.json", result),
+        ("held-incidents.json", incidents),
+        ("held-sessions.json", sessions),
+    ]:
         (out / name).write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
     return result
 

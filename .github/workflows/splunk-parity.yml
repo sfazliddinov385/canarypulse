@@ -15,4 +15,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -e ".[dev]"
-      - run: python scripts/parity.py --negative-control
+      - run: python scripts/parity.py --negative-control --out parity-results.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ !env.ACT }}
+        with:
+          name: splunk-parity-results
+          path: parity-results.json

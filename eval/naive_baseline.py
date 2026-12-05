@@ -14,6 +14,7 @@ from .benign.archetypes import WORKLOADS, benign_events
 
 def baseline(seed=19, days=30):
     config = yaml.safe_load((ROOT / "detections/thresholds.yml").read_text())
+    config["rate_count"] = config["reference_rate_count"]
     rows = []
     rng = Random(seed)
     for day in range(days):

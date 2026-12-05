@@ -43,6 +43,23 @@ def normalize(record, ingest_time):
     else:
         stage = "other"
     args = json.dumps(record.get("requestParameters"), sort_keys=True, separators=(",", ":"))
+    resources = record.get("resources") or []
+    names = [r.get("ARN") or r.get("resourceName") or "" for r in resources if isinstance(r, dict)]
+    params = record.get("requestParameters") or {}
+    if isinstance(params, dict):
+        names.extend(
+            params.get(k, "")
+            for k in (
+                "roleSessionName",
+                "roleName",
+                "userName",
+                "bucketName",
+                "functionName",
+                "policyName",
+                "groupName",
+            )
+            if isinstance(params.get(k), str)
+        )
     return Event(
         event_id=event_id,
         event_time=ts,
@@ -53,7 +70,7 @@ def normalize(record, ingest_time):
         api=api,
         source_ip=record.get("sourceIPAddress") or "",
         user_agent=record.get("userAgent") or "",
-        subject_name=arn,
+        subject_name=" ".join(x for x in [arn, *names] if x),
         stage=stage,
         denied=int("AccessDenied" in code or "Unauthorized" in code),
         arg_hash=hashlib.sha256(args.encode()).hexdigest()[:20],

@@ -33,15 +33,18 @@ def packet(events):
             if name != "correlation"
             and any(a == actor and set(s.split(",")) <= keyset for a, s in rows)
         ]
-        reduced = all(e.change_window for e in group) or (
-            not any(e.warm for e in group) and "canary_tripwire" not in signals
-        )
+        cold = not any(e.warm for e in group)
+        reduced = all(e.change_window for e in group) or cold
         alerts.append(
             dict(
                 actor=actor,
                 role=group[0].role_arn,
                 severity="medium" if reduced else "high",
                 evidence_ids=keys,
+                session_id=f"{actor}/{min(e.event_time for e in group)}",
+                baseline_state="cold" if cold else "established",
+                distinct_source_ips=len({e.source_ip for e in group if e.source_ip}),
+                distinct_user_agents=len({e.user_agent for e in group if e.user_agent}),
                 signals=signals,
                 first_event=min(e.event_time for e in group),
                 last_event=max(e.event_time for e in group),

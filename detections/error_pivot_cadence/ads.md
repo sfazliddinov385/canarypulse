@@ -1,7 +1,29 @@
-# error pivot cadence
+# Changes after a denied request
 
-Flag denied calls followed promptly by a changed operation or changed arguments across multiple operations.
+## Goal
 
-ATT&CK hypothesis: T1087.004. An engineer diagnosing permissions can generate identical evidence. Equal timestamps do not establish the order of two calls.
+Identify a sequence of denied operations followed by changes in the next observed call.
 
-Validate with the positive and negative examples in fixtures/cases.json in both engines. The investigator reviews the returned event IDs, checks the role owner and deployment window, and requests a scoped dry-run response.
+## ATT&CK hypothesis
+
+[T1087.004](https://attack.mitre.org/techniques/T1087/004/). The mapping describes one possible behavior; the alert alone cannot establish intent.
+
+## Strategy
+
+Within one credential session, compare the API and argument digest to the preceding denied request. Count eligible changes across multiple APIs. Use the configured time bound and rate.
+
+## Blind spots
+
+Equal CloudTrail timestamps cannot establish order. An isolated denied call gives insufficient context.
+
+## Expected false positives
+
+Engineers debugging permissions and cloud posture scanners.
+
+## Validation
+
+Run the positive and benign fixtures with `python scripts/parity.py --detector error_pivot_cadence --negative-control`. The comparator checks actor and evidence IDs in both engines. Held-out results appear in eval/results/summary.md.
+
+## Response
+
+Review changed requests in event order and compare with a documented IAM change or support investigation.

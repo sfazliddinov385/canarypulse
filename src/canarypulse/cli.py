@@ -10,7 +10,7 @@ from . import ROOT
 from .containment.playbook import plan
 from .containment.policy import decide, example
 from .containment.simulator import verify
-from .deception.canary_forge import bait
+from .deception.canary_forge import bait, write_bait
 from .deception.decoy_server import serving
 from .deception.scripted_client import measured_demo
 from .detect.engine import cases, detector_names, expand
@@ -33,8 +33,8 @@ def sensor_demo():
             ingest_time=r["ingest_time"],
             actor="registered-local-client",
             role_arn="local-decoy",
-            sensor="decoy",
-            service="mcp",
+            sensor="gateway" if r["method"] == "gateway" else "decoy",
+            service="mcp" if r["method"].startswith(("initialize", "tools/")) else r["method"],
             api=r["method"],
             canary=r["canary"],
         )
@@ -108,6 +108,9 @@ def main(argv=None):
         "serve", help="Start a temporary local sensor and print endpoint-pinned bait settings"
     )
     p.add_argument("--delay", type=float, default=0.12)
+    p.add_argument(
+        "--bait-file", type=Path, help="Write endpoint-pinned settings to a new .env file"
+    )
     p.add_argument("--events", type=Path, default=Path(".local/sensor.ndjson"))
     p = subs.add_parser(
         "verify", help="Simulate a proposed containment plan on an explicit inventory graph"
@@ -127,7 +130,11 @@ def main(argv=None):
                 parser.error(
                     "Historical CloudTrail files do not include arrival time; supply normalized records for an as-of query"
                 )
-            events = import_trace(a.path, inventory.get("canary_ids", []))
+            events = import_trace(
+                a.path,
+                inventory.get("canary_ids", []),
+                registered_arns=inventory.get("canary_arns", []),
+            )
         else:
             events = [
                 Event.model_validate_json(line)
@@ -144,8 +151,16 @@ def main(argv=None):
                     hist.observe(e)
             for e in events:
                 hist.enrich(e, cutoff)
+        allowlist = json.loads((ROOT / "detections/allowlist.json").read_text())
+        overrides = inventory.get("allowlist", {})
+        roles = set(
+            allowlist["role_arns"]
+            + overrides.get("role_arns", [])
+            + inventory.get("change_roles", [])
+        )
+        agents = set(allowlist["user_agents"] + overrides.get("user_agents", []))
         for e in events:
-            if e.role_arn in inventory.get("change_roles", []):
+            if e.role_arn in roles or e.user_agent in agents:
                 e.change_window = 1
         result = packet(events)
         if a.out:
@@ -168,7 +183,12 @@ def main(argv=None):
         ):
             print("Loopback sensor listening at", url, flush=True)
             print("Normalized event journal:", a.events.resolve(), flush=True)
-            for key, value in bait(url, sensor.identifier).items():
+            settings = (
+                write_bait(a.bait_file, url, sensor.identifier)
+                if a.bait_file
+                else bait(url, sensor.identifier)
+            )
+            for key, value in settings.items():
                 print(f"{key}={value}", flush=True)
             print("Press Ctrl-C to stop.", flush=True)
             try:

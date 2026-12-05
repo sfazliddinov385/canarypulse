@@ -1,0 +1,65 @@
+{
+  "execution": "local",
+  "runner": "act 0.2.99",
+  "runner_image": "catthehacker/ubuntu:act-22.04",
+  "event": "push",
+  "workflow": ".github/workflows/splunk-parity.yml",
+  "job": "parity",
+  "splunk_version": "10.0.1",
+  "workflow_sha256_lf": "316168073f7664d97c637a4783661897835367e4409e631fa42dddf68d19c1b9",
+  "runs": [
+    {
+      "variant": "original",
+      "finished_utc": "2026-12-04T22:27:02+00:00",
+      "source_change": null,
+      "job_status": "Job succeeded",
+      "exit_code": 0,
+      "matched_searches": [
+        {
+          "search": "canary_tripwire",
+          "matched_rows": 1,
+          "negative_control_rejected": true
+        },
+        {
+          "search": "correlation",
+          "matched_rows": 2,
+          "negative_control_rejected": true
+        },
+        {
+          "search": "error_pivot_cadence",
+          "matched_rows": 1,
+          "negative_control_rejected": true
+        },
+        {
+          "search": "machine_cadence_session",
+          "matched_rows": 1,
+          "negative_control_rejected": true
+        },
+        {
+          "search": "novel_service_fanout",
+          "matched_rows": 1,
+          "negative_control_rejected": true
+        },
+        {
+          "search": "pooled_key_egress_abuse",
+          "matched_rows": 1,
+          "negative_control_rejected": true
+        },
+        {
+          "search": "self_label_fingerprint",
+          "matched_rows": 1,
+          "negative_control_rejected": true
+        }
+      ]
+    },
+    {
+      "variant": "mutated",
+      "finished_utc": "2026-12-04T22:28:23+00:00",
+      "source_change": "canary_tripwire SPL predicate inverted in a separate checkout",
+      "job_status": "Job failed",
+      "exit_code": 1,
+      "matched_searches": [],
+      "error": "AssertionError: SPL evidence differs from SQL"
+    }
+  ]
+}

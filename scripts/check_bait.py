@@ -1,8 +1,10 @@
 """Check only the static AWS identifier patterns from two pinned scanner releases."""
 
 import re
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from canarypulse.deception.canary_forge import bait, token
+from canarypulse.deception.canary_forge import token, write_bait
 
 # https://github.com/gitleaks/gitleaks/blob/v8.24.2/config/gitleaks.toml
 # https://github.com/Yelp/detect-secrets/blob/v1.5.0/detect_secrets/plugins/aws.py
@@ -13,8 +15,10 @@ PATTERNS = {
 
 
 def main():
-    values = bait("http://127.0.0.1:1", token())
-    contents = "\n".join(f"{k}={v}" for k, v in values.items())
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / ".env"
+        write_bait(path, "http://127.0.0.1:1", token())
+        contents = path.read_text()
     for name, pattern in PATTERNS.items():
         if not re.search(pattern, contents):
             raise AssertionError(name)

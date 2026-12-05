@@ -4,20 +4,25 @@ Terraform, CI jobs and suspicious credential use can all move at machine speed. 
 
 <!-- results:start -->
 
-| Rule | Held-out recall (95% Wilson interval) | False alerts/day | CloudTrail median | Decoy median | Gateway median |
+| Rule | Held-out session recall (95% Wilson interval) | False alerts/day | CloudTrail median | Decoy median | Gateway median |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Combined | 335/600 (55.8%, 51.8%–59.8%) | 0.33 | 336.5 s | 12.4 s | 26.1 s |
-| Rate only | 0/600 (0.0%, 0.0%–0.6%) | 39.96 | — | — | — |
+| Combined | 358/4325 (8.3%, 7.5%–9.1%) | 0.29 | 344.0 s | 2.6 s | 32.9 s |
+| Rate only (tuned) | 0/4325 (0.0%, 0.0%–0.1%) | 0.00 | — | — | — |
+| Rate only (55/min reference) | 0/4325 (0.0%, 0.0%–0.1%) | 39.96 | — | — | — |
+
+The replay used 2,301,774 events across twenty 30-day environments. The ten held-out seeds contained 4,325 incident sessions in 600 incidents and 15,000 benign sessions. The combined detector identified 358 incidents at least once. The latency columns include delivery and polling delay for detected sessions.
 
 <!-- results:end -->
-
-The full replay contains 2,301,774 events over twenty simulated 30-day environments. The table covers ten held-out environments, 600 injected incidents and 15,000 legitimate jobs. A day is one observed environment-day. Latencies cover detected incidents only and include modeled delivery and polling. The decoy and gateway columns describe the replay; measured loopback timing lives in a separate trace.
 
 ![Held-out recall by nominal gap](eval/results/recall-by-delay.png)
 
 [Watch the one-minute terminal demo](docs/demo.mp4) · [Terminal recording](docs/demo.cast) · [Ablation and false alerts by workload](eval/results/summary.md)
 
-**Limits.** All 100 combined false alerts came from the changed Terraform module. The combined detector missed 265 held-out incidents. Three published CloudTrail traces produced zero correlated alerts across 161 recorded events. They lack role history and registered-canary context. This build evaluates credential behavior. Attribution to an autonomous agent and production containment performance remain open questions.
+**Limits**
+- A changed Terraform module can page. The workload breakdown reports how often.
+- The three public CloudTrail traces contain 161 events and have no matching local canary registry or 30-day role history. See the external-data report for detector coverage.
+- Response and approval times in the benchmark are simulated. The timing trace from the loopback MCP server is measured.
+- The detector identifies credential behavior. Attribution to an autonomous agent needs independent evidence.
 
 ## Run it
 
@@ -49,9 +54,11 @@ The sensor demo starts and stops its own loopback endpoint. The other demo cases
 - **Detection.** The editable query templates live in detections/. Historical context is keyed to the role, sessions to the credential, with a five-minute idle split. A registered tripwire or two signal families can produce an alert. The case packet returns evidence IDs.
 - **Validation.** The official Splunk container ran all six detector searches and the correlation search against DuckDB fixtures. Every deliberate dropped-result mutation failed comparison. The local run used Splunk 10.0.1. The repository includes a GitHub Actions parity job. [Run the harness](docs/splunk-parity.md).
 - **Evaluation.** Ten seeds tune thresholds and ten independent seeds score them. The benchmark records per-incident evidence availability, detection time and action counts before detection and simulated containment. [Protocol](eval/README.md) · [Held-out JSON](eval/results/evaluation.json) · [External trace results](eval/results/public.json) · [Network count](eval/results/recall-by-networks.png) · [Baseline overlap](eval/results/recall-by-overlap.png).
-- **Deception.** The local MCP sensor and endpoint-pinned AWS/gateway demo use inert identifiers. An optional monitored-account deployment recipe lives in docs/live-canary/. The benign local model only chooses read-only status tools. [Modes](docs/deployment-notes.md) · [Observed timing](eval/results/local-model-gaps.png).
-- **Response.** The policy returns explicit rule IDs and reasons. Protected identities and invalid inputs take precedence. The graph verifier reports a witness path when an incomplete plan leaves a resource reachable. The demo counts two interrupted jobs under the hypothetical owner-approved shared-role revocation. Actions stay in dry run. [Policy and graph](docs/containment.md).
+- **Deception.** The local MCP sensor and endpoint-pinned AWS/gateway demo use inert identifiers. An optional monitored-account deployment recipe lives in docs/live-canary/. The benign local model only chooses read-only status tools. The scripted demo also presents the endpoint-pinned credential to local STS and gateway endpoints. [Modes](docs/deployment-notes.md) · [Observed timing](eval/results/local-model-gaps.png).
+- **Response.** The policy returns explicit rule IDs and reasons. The schema distinguishes a registered decoy from a protected identity. Malformed requests block. The graph verifier reports a witness path when an incomplete plan leaves a resource reachable. The demo counts two interrupted jobs under the hypothetical owner-approved shared-role revocation. Actions stay in dry run. [Policy and graph](docs/containment.md).
 - **Scope and evidence.** [Threat model](docs/threat-model.md) · [Telemetry fields](docs/data-sources.md) · [Claims ledger](docs/claims-and-sources.md).
+
+[Specification checkpoints and execution scope](docs/spec-checkpoints.md)
 
 ## Local validation
 
@@ -59,4 +66,4 @@ The Python suite covers role normalization, event visibility, detector fixtures,
 
 A local build can exercise every query engine without publishing the repository. Hosted Actions and live-account canaries require their own environment.
 
-The local verification passed 31 Python tests on both Windows and Linux, eight OPA tests and 35 Python/OPA decision comparisons. A second checkout reproduced the metrics, per-incident scores and external-data results. [Splunk row comparisons](eval/results/parity.json) · [OPA results](eval/results/policy.json) · [Example evidence packet](eval/results/example-case/case.json).
+Verification records include [Splunk row comparisons](eval/results/parity.json), [OPA results](eval/results/policy.json), and an [example evidence packet](eval/results/example-case/case.json).

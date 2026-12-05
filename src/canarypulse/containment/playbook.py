@@ -4,7 +4,11 @@ from .policy import decide
 def plan(item, entry_vector):
     decision = decide(item)
     options = {
-        "canary": ["deactivate the registered decoy", "apply bounded delay at the local sensor"],
+        "canary": [
+            "deactivate the registered decoy",
+            "block the source at the local decoy",
+            "apply bounded delay at the local sensor",
+        ],
         "artifact": ["remove only the artifact identified by verified lineage"],
         "preapproved": [
             "disable the named key",
@@ -22,6 +26,16 @@ def plan(item, entry_vector):
         "gateway": "rotate the affected gateway token",
         "decoy": "retire the registered identifier",
     }
+    if decision["rule_ids"] == ["protected"]:
+        options["protected"] = (
+            ["page a human; preserve break-glass access"]
+            if item["tier"] == "break_glass"
+            else [
+                "preserve the shared CI role",
+                "review separately proven incident artifacts",
+                "request owner approval for session revocation",
+            ]
+        )
     return {
         **decision,
         "dry_run": True,

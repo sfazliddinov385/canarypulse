@@ -37,3 +37,12 @@ def test_baseline_expires_and_new_role_is_cold():
     history.observe(event)
     assert history.enrich(event, event.event_time + 8 * DAY).novel == 0
     assert history.enrich(event, event.event_time + 31 * DAY).novel == 1
+
+
+def test_all_query_templates_render_and_return_evidence():
+    from canarypulse.detect.engine import expand
+
+    for name in detector_names():
+        for lang in ("sql", "spl"):
+            query = expand(name, lang)
+            assert "@sessions@" not in query and "evidence" in query

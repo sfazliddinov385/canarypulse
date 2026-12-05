@@ -18,12 +18,12 @@ def configuration():
 def rule_id(item, validator):
     if not validator.is_valid(item) or item["incident_start"] > item["incident_end"]:
         return "invalid"
+    if item["subject"] == "canary":
+        return "canary"
     if item["tier"] in ("prod_cicd", "break_glass"):
         return "protected"
     if item["tier"] == "unknown":
         return "unknown"
-    if item["subject"] == "canary" and item["registered"]:
-        return "canary"
     if (
         item["subject"] == "artifact"
         and item["evidence"]

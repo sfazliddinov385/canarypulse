@@ -1,28 +1,60 @@
 {
-  "records": 3,
+  "records": 5,
   "alerts": [
     {
       "actor": "registered-local-client",
       "role": "local-decoy",
-      "severity": "high",
+      "severity": "medium",
       "evidence_ids": [
-        "116a6291982f44a08998f4ba0beebbeb",
-        "193f11a7657541cc833170f3777b6da1",
-        "2d39f4cf7ea14097b71a9e5fec3bf8bb"
+        "098a8472776f4906abf624005335d02a",
+        "0e0d1ca0d1154700931c6dc8f8039e7e",
+        "590757d0525b4d25b3368fa9ecabb477",
+        "59d5997ef9e24ee4a9ccc9702369507e",
+        "f3eabba9c7a849c2bea6eadb30ea3de9"
       ],
+      "session_id": "registered-local-client/1796423347143",
+      "baseline_state": "cold",
+      "distinct_source_ips": 0,
+      "distinct_user_agents": 0,
       "signals": [
         "canary_tripwire"
       ],
-      "first_event": 1796422472631,
-      "last_event": 1796422472647,
-      "all_evidence_arrived": 1796422472647
+      "first_event": 1796423347143,
+      "last_event": 1796423347426,
+      "all_evidence_arrived": 1796423347426
     }
   ],
   "evidence": {
-    "116a6291982f44a08998f4ba0beebbeb": {
-      "event_id": "116a6291982f44a08998f4ba0beebbeb",
-      "event_time": 1796422472647,
-      "ingest_time": 1796422472647,
+    "098a8472776f4906abf624005335d02a": {
+      "event_id": "098a8472776f4906abf624005335d02a",
+      "event_time": 1796423347426,
+      "ingest_time": 1796423347426,
+      "actor": "registered-local-client",
+      "role_arn": "local-decoy",
+      "session_id": null,
+      "sensor": "gateway",
+      "service": "gateway",
+      "api": "gateway",
+      "source_ip": "",
+      "user_agent": "",
+      "subject_name": "",
+      "arg_hash": "",
+      "denied": 0,
+      "stage": "other",
+      "network": "",
+      "model_id": "",
+      "bulk": 0,
+      "canary": 1,
+      "warm": 0,
+      "novel": 0,
+      "new_network": 0,
+      "new_model": 0,
+      "change_window": 0
+    },
+    "0e0d1ca0d1154700931c6dc8f8039e7e": {
+      "event_id": "0e0d1ca0d1154700931c6dc8f8039e7e",
+      "event_time": 1796423347159,
+      "ingest_time": 1796423347159,
       "actor": "registered-local-client",
       "role_arn": "local-decoy",
       "session_id": null,
@@ -45,36 +77,10 @@
       "new_model": 0,
       "change_window": 0
     },
-    "193f11a7657541cc833170f3777b6da1": {
-      "event_id": "193f11a7657541cc833170f3777b6da1",
-      "event_time": 1796422472631,
-      "ingest_time": 1796422472631,
-      "actor": "registered-local-client",
-      "role_arn": "local-decoy",
-      "session_id": null,
-      "sensor": "decoy",
-      "service": "mcp",
-      "api": "initialize",
-      "source_ip": "",
-      "user_agent": "",
-      "subject_name": "",
-      "arg_hash": "",
-      "denied": 0,
-      "stage": "other",
-      "network": "",
-      "model_id": "",
-      "bulk": 0,
-      "canary": 0,
-      "warm": 0,
-      "novel": 0,
-      "new_network": 0,
-      "new_model": 0,
-      "change_window": 0
-    },
-    "2d39f4cf7ea14097b71a9e5fec3bf8bb": {
-      "event_id": "2d39f4cf7ea14097b71a9e5fec3bf8bb",
-      "event_time": 1796422472632,
-      "ingest_time": 1796422472632,
+    "590757d0525b4d25b3368fa9ecabb477": {
+      "event_id": "590757d0525b4d25b3368fa9ecabb477",
+      "event_time": 1796423347158,
+      "ingest_time": 1796423347158,
       "actor": "registered-local-client",
       "role_arn": "local-decoy",
       "session_id": null,
@@ -96,10 +102,62 @@
       "new_network": 0,
       "new_model": 0,
       "change_window": 0
+    },
+    "59d5997ef9e24ee4a9ccc9702369507e": {
+      "event_id": "59d5997ef9e24ee4a9ccc9702369507e",
+      "event_time": 1796423347299,
+      "ingest_time": 1796423347299,
+      "actor": "registered-local-client",
+      "role_arn": "local-decoy",
+      "session_id": null,
+      "sensor": "decoy",
+      "service": "aws",
+      "api": "aws",
+      "source_ip": "",
+      "user_agent": "",
+      "subject_name": "",
+      "arg_hash": "",
+      "denied": 0,
+      "stage": "other",
+      "network": "",
+      "model_id": "",
+      "bulk": 0,
+      "canary": 1,
+      "warm": 0,
+      "novel": 0,
+      "new_network": 0,
+      "new_model": 0,
+      "change_window": 0
+    },
+    "f3eabba9c7a849c2bea6eadb30ea3de9": {
+      "event_id": "f3eabba9c7a849c2bea6eadb30ea3de9",
+      "event_time": 1796423347143,
+      "ingest_time": 1796423347143,
+      "actor": "registered-local-client",
+      "role_arn": "local-decoy",
+      "session_id": null,
+      "sensor": "decoy",
+      "service": "mcp",
+      "api": "initialize",
+      "source_ip": "",
+      "user_agent": "",
+      "subject_name": "",
+      "arg_hash": "",
+      "denied": 0,
+      "stage": "other",
+      "network": "",
+      "model_id": "",
+      "bulk": 0,
+      "canary": 0,
+      "warm": 0,
+      "novel": 0,
+      "new_network": 0,
+      "new_model": 0,
+      "change_window": 0
     }
   },
   "signals": {
-    "canary_tripwire": 1,
+    "canary_tripwire": 3,
     "correlation": 1,
     "error_pivot_cadence": 0,
     "machine_cadence_session": 0,
@@ -109,8 +167,8 @@
   },
   "mode": "retrospective evidence review",
   "timing": {
-    "list_to_use_ms": 14.7885,
-    "added_delay_ms": 134.7974
+    "list_to_use_ms": 1.0536,
+    "added_delay_ms": 121.63600000000001
   },
   "plan": {
     "decision": "auto_allow",
@@ -123,6 +181,7 @@
     "dry_run": true,
     "actions": [
       "deactivate the registered decoy",
+      "block the source at the local decoy",
       "apply bounded delay at the local sensor"
     ],
     "entry_vector": "decoy",

@@ -74,7 +74,7 @@ def record(path):
         "4. Read the held-out benchmark",
         [
             f"Events across tuning and holdout: {result['events']:,}",
-            f"Detected: {m['hits']} of {m['total']} held-out incidents",
+            f"Detected: {m['hits']} of {m['total']} held-out sessions",
             f"False alerts per cohort-day: {m['false_alerts_per_day']:.2f}",
             f"Median CloudTrail detection delay: {m['detection_seconds']['cloudtrail']['median']} s",
             "Reproduce from the checkout: python reproduce.py",

@@ -38,3 +38,27 @@ def test_losing_evidence_never_authorizes(tier, subject, when):
 @given(pre=st.booleans(), n=st.integers(min_value=0, max_value=100))
 def test_registered_valid_standard_canary(pre, n):
     assert decide(example(preapproved=pre, created_at=n))["decision"] == "auto_allow"
+
+
+@given(st.data())
+def test_every_valid_canary_subject_is_auto_allowed(data):
+    values = {
+        "evidence": data.draw(st.lists(st.text(min_size=1), unique=True, max_size=5)),
+        "approved_by": data.draw(st.text()),
+        "approved_at": data.draw(st.integers(0, 10**9)),
+        "artifact_creator": data.draw(st.text()),
+        "incident_actor": data.draw(st.text()),
+        "created_at": data.draw(st.integers(0, 10**9)),
+        "preapproved": data.draw(st.booleans()),
+        "incident_start": data.draw(st.integers(0, 10**9)),
+    }
+    values["incident_end"] = data.draw(st.integers(values["incident_start"], 10**10))
+    assert decide(example(**values))["rule_ids"] == ["canary"]
+
+
+@pytest.mark.parametrize(
+    "override",
+    [{"registered": False}, {"tier": "prod_cicd"}, {"tier": "break_glass"}, {"tier": "unknown"}],
+)
+def test_conflicting_canary_tags_are_malformed(override):
+    assert decide(example(**override))["rule_ids"] == ["invalid"]

@@ -30,3 +30,18 @@ def test_missing_identity_is_isolated():
         normalize(dict(base, eventID="a"), 1704067200000).actor
         != normalize(dict(base, eventID="b"), 1704067200000).actor
     )
+
+
+def test_denied_resource_labels_survive_normalization():
+    event = normalize(
+        dict(
+            eventID="denied",
+            eventTime="2024-01-01T00:00:00Z",
+            eventName="CreateRole",
+            eventSource="iam",
+            errorCode="AccessDenied",
+            requestParameters={"roleName": "probe-i321"},
+        ),
+        1704067201000,
+    )
+    assert event.denied and "probe-i321" in event.subject_name

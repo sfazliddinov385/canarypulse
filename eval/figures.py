@@ -24,17 +24,29 @@ NAMES = {
 
 
 def render(out):
-    rows = json.loads((out / "held-incidents.json").read_text())
+    rows = json.loads((out / "held-sessions.json").read_text())
+    for row in rows:
+        row["overlap_bin"] = min(1.0, int(row["observed_baseline_overlap"] * 4 + 0.5) / 4)
     for field, xlabel, filename in [
         ("pace", "Nominal gap between actions (seconds)", "recall-by-delay"),
-        ("overlap", "Requested share of calls drawn from the role baseline", "recall-by-overlap"),
         (
-            "networks",
-            "Distinct source networks requested per injected session",
+            "overlap_bin",
+            "Observed call overlap with baseline (nearest 25 percentage points)",
+            "recall-by-overlap",
+        ),
+        (
+            "observed_networks",
+            "Distinct source networks observed in the session",
             "recall-by-networks",
         ),
     ]:
-        xs = sorted({r[field] for r in rows if isinstance(r[field], (int, float))})
+        xs = sorted(
+            {
+                r[field]
+                for r in rows
+                if isinstance(r[field], (int, float)) and (field != "pace" or r[field] <= 600)
+            }
+        )
         fig, ax = plt.subplots(figsize=(9, 4.6), layout="constrained")
         for detector in [*SIGNALS, "combined"]:
             points = []

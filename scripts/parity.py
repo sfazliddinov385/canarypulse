@@ -44,6 +44,35 @@ class Lab:
         ).strip()
 
     def request(self, path, fields=None):
+        if os.environ.get("ACT") == "true":
+            # A containerized Actions runner has its own loopback interface.
+            # Send the same authenticated HTTPS request from the Splunk container.
+            client = """import sys,json,urllib.request,urllib.parse,ssl,base64,os
+path,fields=json.load(sys.stdin)
+auth=base64.b64encode(('admin:'+os.environ['SPLUNK_PASSWORD']).encode()).decode()
+data=urllib.parse.urlencode(fields).encode() if fields is not None else None
+req=urllib.request.Request('https://127.0.0.1:8089'+path,data,headers={'Authorization':'Basic '+auth})
+with urllib.request.urlopen(req,context=ssl._create_unverified_context(),timeout=40) as response:
+    sys.stdout.write(response.read().decode())"""
+            command = [
+                "docker",
+                "compose",
+                "-p",
+                self.project,
+                "-f",
+                str(ROOT / "docker-compose.splunk.yml"),
+                "exec",
+                "-T",
+                "splunk",
+                "/opt/splunk/bin/splunk",
+                "cmd",
+                "python3",
+                "-c",
+                client,
+            ]
+            return subprocess.check_output(
+                command, env=self.env, input=json.dumps([path, fields]), text=True
+            )
         data = urllib.parse.urlencode(fields).encode() if fields is not None else None
         auth = base64.b64encode(f"admin:{self.password}".encode()).decode()
         req = urllib.request.Request(
@@ -54,12 +83,22 @@ class Lab:
 
     def ready(self):
         self.compose("up", "-d")
+        container = self.compose("ps", "-q", "splunk")
+        for _ in range(120):
+            status = subprocess.check_output(
+                ["docker", "inspect", "--format", "{{.State.Health.Status}}", container], text=True
+            ).strip()
+            if status == "healthy":
+                break
+            time.sleep(3)
+        else:
+            raise TimeoutError("Splunk container health check failed")
         self.url = "https://" + self.compose("port", "splunk", "8089")
         for _ in range(120):
             try:
                 self.request("/services/server/info?output_mode=json")
                 return
-            except OSError:
+            except (OSError, subprocess.CalledProcessError):
                 time.sleep(3)
         raise TimeoutError("Splunk management API failed to become ready")
 

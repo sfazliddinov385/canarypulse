@@ -71,5 +71,26 @@
       },
       "uniqueItems": true
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "subject": {
+            "const": "canary"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "registered": {
+            "const": true
+          },
+          "tier": {
+            "const": "standard"
+          }
+        }
+      }
+    }
+  ]
 }

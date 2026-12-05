@@ -19,7 +19,8 @@ WITH ordered AS (
   FROM identity_stage WINDOW w AS (PARTITION BY actor,role_arn,sid ORDER BY event_time,event_id ROWS UNBOUNDED PRECEDING)
 ), features AS (
   SELECT actor,role_arn,sid, string_agg(event_id,',' ORDER BY event_id) AS evidence,
-    count(*) AS events_n, count(DISTINCT service) AS services, count(DISTINCT operation) AS apis,
+    min(event_time) AS first_event, count(DISTINCT nullif(source_ip,'')) AS source_ips,
+    count(DISTINCT nullif(user_agent,'')) AS user_agents, count(*) AS events_n, count(DISTINCT service) AS services, count(DISTINCT operation) AS apis,
     count(DISTINCT CASE WHEN novel=1 THEN operation END) AS novel_apis,min(warm) AS warm,
     count_if(gap BETWEEN 0 AND CASE WHEN sensor='cloudtrail' THEN {cloud_fast_ms} ELSE {owned_fast_ms} END) AS fast,
     count_if(gap BETWEEN {pause_ms} AND {idle_ms}) AS pauses, max(event_time)-min(event_time) AS span_ms,
