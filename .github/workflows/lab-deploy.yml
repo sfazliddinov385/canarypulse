@@ -1,0 +1,22 @@
+name: Lab deploy
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::151790885388:role/lab-ci
+          aws-region: us-east-2
+      - run: aws sts get-caller-identity
+      - run: aws s3api get-bucket-tagging --bucket lab-data-151790885388 || true
+      - run: aws s3api put-bucket-tagging --bucket lab-data-151790885388 --tagging "TagSet=[{Key=release,Value=$GITHUB_SHA}]"
+      - run: aws ssm put-parameter --name /lab/ci --value "$GITHUB_SHA" --type String --overwrite
